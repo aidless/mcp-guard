@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.ci.lock
+      - run: python -m pytest tests/ -q
+      - name: Stdio proxy integration tests
+        run: python -m pytest tests/test_proxy.py -q
+      - name: Capability rulepack agrees with agent-desktop case ledger
+        run: python scripts/capability_crosscheck.py
+      - name: Every rule in the pack demonstrably fires (prove-red battery)
+        run: python scripts/rule_prove_red.py
+      - run: python run_eval.py --offline
+      - name: README ablation numbers stay recomputable
+        run: python scripts/measure_rule_ablation.py --check
+      - name: Benign corpus stays false-positive free (and the bound is reported)
+        run: python scripts/fp_upper_bound.py --corpus examples/benign_corpus.json --corpus examples/smithery_tool_corpus.json --out fp_bound.json --check
+      - name: Cross-tool checks stay silent on real published servers
+        run: python -m pytest tests/test_cross_tool.py -q
