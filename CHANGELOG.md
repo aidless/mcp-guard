@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0 — 2026-12-11
+
+### Added
+- **Discovery coverage**: OpenCode (`.config/opencode/opencode.json`, incl.
+  its `mcp` schema and `enabled: false` handling), Zed
+  (`.config/zed/settings.json`, JSONC-tolerant parsing via a comment/
+  trailing-comma-tolerant loader), and Cline
+  (`cline_mcp_settings.json`) join the audited client configs.
+- **Remediation hints**: every static finding now carries a `fix` line
+  (what to do about it), rendered in `--format text` reports and in JSONL.
+- **`--format text` for tool scans**: human-readable hit lines for tools
+  files as well as `--discover` (JSONL remains the default; SARIF mode
+  unchanged).
+
+发布状态（诚实口径）：代码随本仓提交并打 tag v0.5.0；PyPI 上传仍待账号侧
+pending publisher 登记完成（同 0.4.1/0.4.2）。
+
 ## 0.4.2 — 2026-12-11
 
 ### Added
