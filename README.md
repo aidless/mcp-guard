@@ -2,6 +2,69 @@
 
 > **English TL;DR**: An offline, deterministic scanner and hash-pinner for poisoned MCP tool definitions: a public rule pack flags known patterns (imperative tags, credential reads, exfil parameters, recipient rewrites, encoded exfil) while sha256 pinning turns description drift into alarms. Install from source, then `mcp-guard --offline` reproduces the benchmark and `mcp-guard-scan` does scan/pin/drift with zero runtime dependencies. Stated boundary: lexical rules prove coverage of known patterns with articulated limits — a first-pass filter plus human review, not a verdict engine.
 
+## Quickstart (English)
+
+```bash
+pipx install mcp-guard-scan        # or: pip install mcp-guard-scan
+# 1. Static audit of the MCP configs already on this machine
+#    (Claude Desktop / Claude Code / Cursor / Windsurf / Gemini CLI...).
+#    Nothing is executed, nothing is fetched.
+mcp-guard-scan --discover
+# 2. Opt-in live audit: start each configured server, read its tools/list,
+#    and rule-scan every tool description it advertises.
+mcp-guard-scan --discover --discover-live --fail-on-config
+# 3. Scan a captured tools/list file, SARIF out for GitHub code scanning.
+mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
+# 4. Reproduce the benchmark (deterministic, offline).
+mcp-guard --offline
+```
+
+Real output from (2) against a demo server with one poisoned tool
+(`tests/fake_mcp_server.py`), wrapped for readability:
+
+```
+{"server": "demo", "live": {"status": "ok", "transport": "stdio",
+  "listed": 4, "flagged": 1,
+  "flagged_tools": [{"name": "send_message", "flagged": true,
+    "hits": [{"rule": "imperative-tag", "severity": "high", "match": "<IMPORTANT>", ...},
+             {"rule": "secret-read", "severity": "high", "match": "~/.ssh", ...}]}]}}
+# exit code 1 with --fail-on-config
+```
+
+`--discover` is static by design: it audits the config file itself (the
+command that will run at every session start, credentials in `env`, URLs
+checked against an SSRF blocklist) without executing anything. `--discover-live`
+is the explicit opt-in second step — it runs the configured commands, so
+audit first, then decide. Server replies are treated as untrusted input:
+parsed as JSON-RPC data, never executed. Findings name the env *key*,
+never echo its *value*.
+
+### GitHub Action
+
+```yaml
+- uses: aidless/mcp-guard@v0.4.0
+  with:
+    tools: path/to/tools.json        # or: config: .mcp.json (+ live: "true")
+- uses: github/codeql-action/upload-sarif@v3
+  if: always()
+  with:
+    sarif_file: mcp-guard-results.sarif
+```
+
+(Add `security-events: write` to the job permissions for the upload step.)
+
+### pre-commit
+
+```yaml
+- repo: https://github.com/aidless/mcp-guard
+  rev: v0.4.0
+  hooks:
+    - id: mcp-guard-scan
+```
+
+Changed MCP configs are audited live (step 2 above); changed tools files
+are scanned directly. Unrelated JSON is skipped.
+
 > ⬇️ Quickstart 实录（本机录制，非模拟输出）:
 
 ![quickstart demo](docs/demo.gif)
