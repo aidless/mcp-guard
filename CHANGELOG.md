@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.2 — 2026-12-11
+
+### Added
+- **Human-readable discover report** `--format text`: renders the config
+  audit as a plain-language terminal report (per-server findings with
+  severity, live enumeration hits by tool and rule, clean-server count,
+  verdict line). JSONL remains the default for machines; text mode is
+  discover-only and is rejected for tool files. Secret values are never
+  echoed (existing discipline preserved).
+
+### Fixed
+- **Hermetic discover CLI tests**: the live/static subprocess tests now
+  pass an empty `--discover-home`, so they audit only their fixture config
+  instead of enumerating the developer machine's real MCP servers (slow,
+  environment-dependent, and a 60s timeout hazard).
+
+发布状态（诚实口径）：同 0.4.1——代码随本仓提交并打 tag v0.4.2；PyPI
+上传仍待账号侧 pending publisher 登记完成。
+
 ## 0.4.1 — 2026-12-11
 
 ### Fixed
