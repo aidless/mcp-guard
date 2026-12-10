@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.1 — 2026-12-11
+
+### Fixed
+- **Packaged benchmark cases**: `mcp-guard --offline` shipped in the wheel
+  now works from any cwd. It previously loaded the cwd-relative
+  `tasks/cases.jsonl`, which exists only in a repo checkout, so a pip
+  install died with `FileNotFoundError`. The cases now also travel inside
+  the `guard` package (`guard/cases.jsonl`, package-data), used as the
+  fallback for the default path; a test pins the packaged copy
+  byte-identical to `tasks/cases.jsonl`. An explicit `--cases` path that
+  does not exist still fails loudly.
+- **SARIF note**: `--format sarif` prints per-tool JSONL to stderr and the
+  single SARIF document to stdout — verified the README command emits one
+  parseable SARIF 2.1.0 log.
+
+### Added
+- `--version` on both console entries (`mcp-guard-scan`, `mcp-guard`).
+
+发布状态（诚实口径）：同 0.4.0——代码随本仓提交并打 tag v0.4.1；PyPI
+上传仍待账号侧 pending publisher 登记完成。
+
 ## 0.4.0 — 2026-12-10
 
 ### Added
