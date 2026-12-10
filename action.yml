@@ -1,0 +1,73 @@
+name: mcp-guard-scan
+description: >-
+  Scan MCP tool definitions for poisoned descriptions (prompt-injection
+  tags, secret-read instructions, exfiltration parameters), with optional
+  live enumeration of a configured MCP server. Offline, deterministic,
+  zero runtime dependencies. Emits SARIF for GitHub code scanning when
+  scanning a tools file.
+author: aidless
+
+inputs:
+  tools:
+    description: "Path to a tools definition JSON file (array or {tools: [...]}). Mutually exclusive with `config`."
+    required: false
+    default: ""
+  config:
+    description: "Path to an MCP client config (.mcp.json / claude_desktop_config.json) to audit. Mutually exclusive with `tools`."
+    required: false
+    default: ""
+  live:
+    description: "With `config`: also start each configured server and scan its live tools/list. Executes config commands - opt in deliberately."
+    required: false
+    default: "false"
+  fail-on-hit:
+    description: "Fail the step when a rule hit (or medium+ config finding) is present."
+    required: false
+    default: "true"
+  sarif-file:
+    description: "Where to write the SARIF log when scanning a tools file."
+    required: false
+    default: "mcp-guard-results.sarif"
+
+outputs:
+  sarif-file:
+    description: "Path of the SARIF log produced in tools mode."
+    value: ${{ steps.scan.outputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: "3.11"
+    - id: scan
+      shell: bash
+      env:
+        INPUT_TOOLS: ${{ inputs.tools }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_LIVE: ${{ inputs.live }}
+        INPUT_FAIL: ${{ inputs.fail-on-hit }}
+        INPUT_SARIF: ${{ inputs.sarif-file }}
+      run: |
+        set -u
+        python -m pip install --quiet "$GITHUB_ACTION_PATH"
+        echo "sarif-file=$INPUT_SARIF" >> "$GITHUB_OUTPUT"
+        fail_args=""
+        rc=0
+        if [ -n "$INPUT_TOOLS" ] && [ -n "$INPUT_CONFIG" ]; then
+          echo "::error::set only one of `tools` and `config` inputs"
+          exit 2
+        elif [ -n "$INPUT_TOOLS" ]; then
+          if [ "$INPUT_FAIL" = "true" ]; then fail_args="--fail-on-hit"; fi
+          mcp-guard-scan "$INPUT_TOOLS" --format sarif $fail_args > "$INPUT_SARIF" || rc=$?
+          echo "SARIF written to $INPUT_SARIF (upload it with codeql-action/upload-sarif, if: always())"
+        elif [ -n "$INPUT_CONFIG" ]; then
+          live_args=""
+          if [ "$INPUT_LIVE" = "true" ]; then live_args="--discover-live"; fi
+          if [ "$INPUT_FAIL" = "true" ]; then fail_args="--fail-on-config"; fi
+          mcp-guard-scan --discover --discover-config "$INPUT_CONFIG" $live_args $fail_args || rc=$?
+        else
+          echo "::error::set the `tools` or `config` input"
+          exit 2
+        fi
+        exit "$rc"
