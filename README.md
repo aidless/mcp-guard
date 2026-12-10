@@ -19,10 +19,11 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI currently serves 0.3.0; the 0.4.0 upload is pending
-> publisher registration on PyPI's side. Step 2 (`--discover-live`) needs
-> 0.4.0 — until the PyPI publish lands, install that version from the
-> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.4.0"`.
+> **Version note**: PyPI currently serves 0.3.0; the latest release upload
+> is pending publisher registration on PyPI's side. Step 2 (`--discover-live`)
+> and a working step 4 (`mcp-guard --offline` from any directory) need the
+> current release — until the PyPI publish lands, install it from the
+> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.4.1"`.
 
 Real output from (2) against a demo server with one poisoned tool
 (`tests/fake_mcp_server.py`), wrapped for readability:
