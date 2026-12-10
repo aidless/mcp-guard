@@ -93,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "tools", nargs="?", help="工具定义 JSON（数组，或 {tools: [...]}）；用 --discover 时可省略"
     )
+    ap.add_argument("--version", action="version", version=f"mcp-guard-scan {_version()}")
     ap.add_argument("--pin", default=None, help="钉选快照文件（不存在则新建，存在则用于漂移比对）")
     ap.add_argument(
         "--fail-on-hit", action="store_true", help="只要有工具被命中，退出码就是 1（CI 门禁用）"
