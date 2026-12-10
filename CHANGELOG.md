@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0 — 2026-12-10
+
+### Added
+- **Live config audit** `--discover-live` (`guard/discover.py`): the static
+  audit stays the default, and this opt-in step actually starts each
+  configured server (stdio spawn or Streamable HTTP, netguard-checked, no
+  redirects), reads its `tools/list`, and rule-scans every advertised tool
+  description. Per-server timeout via `--discover-timeout`; failures are
+  reported per server (`live.status == "error"`), never fatal to the pass.
+  `--fail-on-config` now also fires on live hits. Verified against this
+  machine's real configs (10 servers enumerated) and `tests/fake_mcp_server.py`.
+- **GitHub Action** (`action.yml` at repo root): scan a tools file to SARIF
+  for code scanning, or audit a config file (live optional).
+- **pre-commit hook** (`.pre-commit-hooks.yaml` + `guard/precommit.py`):
+  changed MCP configs are audited live, tools files scanned directly,
+  unrelated JSON skipped, malformed files fail loudly.
+- English quickstart in README (install, live audit, Action, pre-commit).
+
+发布状态（诚实口径）：0.4.0 的代码随本仓提交；PyPI 上传走既有
+`publish.yml` 的 Trusted Publishing，但 PyPI 账号侧的 pending publisher
+登记仍未做（见 0.3.0 条目），登记完成前不会自动上传成功。
+
 ## 0.3.0 — 2026-11-14
 
 发布记录：0.3.0 于 2026-11-14T11:10Z 经 token 通道上传到 PyPI
