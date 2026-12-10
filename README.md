@@ -10,6 +10,8 @@ pipx install mcp-guard-scan        # or: pip install mcp-guard-scan
 #    (Claude Desktop / Claude Code / Cursor / Windsurf / Gemini CLI...).
 #    Nothing is executed, nothing is fetched.
 mcp-guard-scan --discover
+# human-readable report instead of JSONL:
+# mcp-guard-scan --discover --format text
 # 2. Opt-in live audit: start each configured server, read its tools/list,
 #    and rule-scan every tool description it advertises.
 mcp-guard-scan --discover --discover-live --fail-on-config
@@ -23,7 +25,7 @@ mcp-guard --offline
 > is pending publisher registration on PyPI's side. Step 2 (`--discover-live`)
 > and a working step 4 (`mcp-guard --offline` from any directory) need the
 > current release — until the PyPI publish lands, install it from the
-> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.4.1"`.
+> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.4.2"`.
 
 Real output from (2) against a demo server with one poisoned tool
 (`tests/fake_mcp_server.py`), wrapped for readability:

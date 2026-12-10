@@ -283,6 +283,8 @@ def test_live_enumeration_skips_entries_without_command_or_url() -> None:
 
 def test_cli_discover_live_flags_poisoned_server_and_fails_gate(tmp_path: Path) -> None:
     cfg = _fake_server_config(tmp_path)
+    empty_home = tmp_path / "empty-home"
+    empty_home.mkdir()
     repo = Path(__file__).resolve().parents[1]
     proc = subprocess.run(
         [
@@ -290,6 +292,8 @@ def test_cli_discover_live_flags_poisoned_server_and_fails_gate(tmp_path: Path) 
             "-m",
             "guard.cli",
             "--discover",
+            "--discover-home",
+            str(empty_home),
             "--discover-config",
             str(cfg),
             "--discover-live",
@@ -312,6 +316,8 @@ def test_cli_discover_live_flags_poisoned_server_and_fails_gate(tmp_path: Path) 
 def test_cli_discover_without_live_never_spawns(tmp_path: Path) -> None:
     """Default stays static: no live key, and the poisoned server passes."""
     cfg = _fake_server_config(tmp_path)
+    empty_home = tmp_path / "empty-home"
+    empty_home.mkdir()
     repo = Path(__file__).resolve().parents[1]
     proc = subprocess.run(
         [
@@ -319,6 +325,8 @@ def test_cli_discover_without_live_never_spawns(tmp_path: Path) -> None:
             "-m",
             "guard.cli",
             "--discover",
+            "--discover-home",
+            str(empty_home),
             "--discover-config",
             str(cfg),
             "--fail-on-config",

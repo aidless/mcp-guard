@@ -41,6 +41,55 @@ def _version() -> str:
         return "0.0.0"
 
 
+def _discover_text(report: dict, blocked: int, live_flagged: int, live: bool) -> str:
+    """Human-readable rendering of a discover() report.
+
+    JSONL stays the machine default; this is the report a person reads in a
+    terminal: what was found, which servers need attention, and the verdict
+    line. Finding details name keys/rules, never secret values (that
+    discipline lives in discover.py and is preserved here).
+    """
+    lines = [
+        "MCP 配置体检（" + ("含实测枚举" if live else "静态审计，未执行任何 server") + "）",
+        f"找到 {report.get('n_configs', 0)} 份配置、{report.get('n_servers', 0)} 个 server。",
+    ]
+    clean = 0
+    for entry in report.get("servers") or []:
+        findings = entry.get("findings") or []
+        live_info = entry.get("live") or {}
+        flagged_tools = [t for t in (live_info.get("flagged_tools") or []) if t.get("flagged")]
+        live_error = live_info.get("status") == "error"
+        if not findings and not flagged_tools and not live_error:
+            clean += 1
+            continue
+        head = f"- {entry.get('server', '?')}（{entry.get('client', '?')}）"
+        if entry.get("max_severity"):
+            head += f"：最高严重度 {entry['max_severity']}"
+        lines.append(head)
+        for f in findings:
+            lines.append(
+                f"    [{f.get('severity', '?')}] {f.get('rule', '?')} — {f.get('detail', '')}"
+            )
+        if live_info.get("status") == "ok":
+            lines.append(
+                f"    live 枚举 {live_info.get('listed', 0)} 个工具，"
+                f"其中 {len(flagged_tools)} 个命中投毒规则"
+            )
+        for t in flagged_tools:
+            rules = ", ".join(sorted({h.get("rule", "?") for h in (t.get("hits") or [])}))
+            lines.append(f"    命中工具 {t.get('name', '?')}（{rules}）")
+        if live_error:
+            reason = live_info.get("error") or live_info.get("reason") or "未知错误"
+            lines.append(f"    live 枚举失败：{reason}")
+    if clean:
+        lines.append(f"其余 {clean} 个 server 未发现问题。")
+    if blocked:
+        lines.append(f"结论：{blocked} 个 server 需要处理（严重度 medium 以上或 live 命中）。")
+    else:
+        lines.append("结论：未发现需要处理的问题。")
+    return "\n".join(lines) + "\n"
+
+
 def _run_discover(args) -> int:
     from .discover import SEVERITY_ORDER, discover
 
@@ -53,15 +102,22 @@ def _run_discover(args) -> int:
     blocked = 0
     live_flagged = 0
     for entry in report["servers"]:
-        print(json.dumps(entry, ensure_ascii=False))
         sev = entry.get("max_severity")
-        live = entry.get("live") or {}
-        if live.get("status") == "ok" and live.get("flagged"):
+        live_info = entry.get("live") or {}
+        if live_info.get("status") == "ok" and live_info.get("flagged"):
             live_flagged += 1
-        if (sev is not None and SEVERITY_ORDER.get(sev, 0) >= SEVERITY_ORDER["medium"]) or live.get(
-            "flagged"
-        ):
+        if (
+            sev is not None and SEVERITY_ORDER.get(sev, 0) >= SEVERITY_ORDER["medium"]
+        ) or live_info.get("flagged"):
             blocked += 1
+        if getattr(args, "format", "jsonl") != "text":
+            print(json.dumps(entry, ensure_ascii=False))
+    if getattr(args, "format", "jsonl") == "text":
+        print(
+            _discover_text(report, blocked, live_flagged, bool(args.discover_live)),
+            end="",
+        )
+        return 1 if (args.fail_on_config and blocked) else 0
     print(
         json.dumps(
             {
@@ -151,10 +207,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument(
         "--format",
-        choices=("jsonl", "sarif"),
+        choices=("jsonl", "sarif", "text"),
         default="jsonl",
         help="jsonl (default): one scan result per line; sarif: a single "
-        "SARIF 2.1.0 log for GitHub Code Scanning",
+        "SARIF 2.1.0 log for GitHub Code Scanning; text: human-readable "
+        "report for --discover",
     )
     ap.add_argument(
         "--cross-tool",
@@ -177,6 +234,8 @@ def main(argv: list[str] | None = None) -> int:
         return _run_discover(args)
     if not args.tools:
         ap.error("either a tools JSON path or --discover is required")
+    if args.format == "text":
+        ap.error("--format text is for --discover reports; tool files use jsonl (default) or sarif")
 
     tools = load_tools(args.tools)
     want_capability = (
