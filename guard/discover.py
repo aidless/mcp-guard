@@ -54,6 +54,12 @@ CANDIDATES: list[tuple[str, str]] = [
     ("gemini-cli", ".gemini/settings.json"),
     ("continue", ".continue/config.json"),
     ("vscode", ".config/Code/User/mcp.json"),
+    ("opencode", ".config/opencode/opencode.json"),
+    ("zed", ".config/zed/settings.json"),
+    (
+        "cline",
+        ".config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+    ),
 ]
 
 #: env keys that hold a live credential rather than a path or a flag.
@@ -75,6 +81,55 @@ _FETCHER_RE = re.compile(r"^(?:curl|wget)$")
 SEVERITY_ORDER = {"high": 3, "medium": 2, "low": 1}
 
 
+def _strip_jsonc(text: str) -> str:
+    """Remove // and /* */ comments outside strings, then trailing commas.
+
+    Zed's settings.json is JSONC (comments are idiomatic there); a strict
+    json.loads would silently drop the whole config from the audit.
+    """
+    out: list[str] = []
+    i, n = 0, len(text)
+    in_str = False
+    esc = False
+    while i < n:
+        ch = text[i]
+        if in_str:
+            out.append(ch)
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "/" and i + 1 < n and text[i + 1] == "/":
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if ch == "/" and i + 1 < n and text[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (text[i] == "*" and text[i + 1] == "/"):
+                i += 1
+            i += 2
+            continue
+        out.append(ch)
+        i += 1
+    return re.sub(r",(\s*[}\]])", r"\1", "".join(out))
+
+
+def _loads_lenient(text: str):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return json.loads(_strip_jsonc(text))
+
+
 def find_configs(home: Path | None = None, extra: list[Path] | None = None) -> list[dict]:
     """Existing, parseable config files.  A broken file is skipped, not fatal."""
     base = Path(home) if home is not None else Path.home()
@@ -84,7 +139,7 @@ def find_configs(home: Path | None = None, extra: list[Path] | None = None) -> l
         if not path.is_file():
             continue
         try:
-            json.loads(path.read_text(encoding="utf-8"))
+            _loads_lenient(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError, UnicodeDecodeError):
             continue
         out.append({"client": client, "path": str(path)})
@@ -93,20 +148,63 @@ def find_configs(home: Path | None = None, extra: list[Path] | None = None) -> l
         if not path.is_file():
             continue
         try:
-            json.loads(path.read_text(encoding="utf-8"))
+            _loads_lenient(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError, UnicodeDecodeError):
             continue
         out.append({"client": "explicit", "path": str(path)})
     return out
 
 
+def _normalize_opencode_entry(cfg: dict) -> dict:
+    """OpenCode schema -> the common {command, args, env, url} shape.
+
+    OpenCode: {"type": "local", "command": ["prog", "arg"], "environment": {...}}
+    or {"type": "remote", "url": "...", "enabled": false}.
+    """
+    out = dict(cfg)
+    cmd = cfg.get("command")
+    if isinstance(cmd, list) and cmd:
+        out["command"] = str(cmd[0])
+        out["args"] = [str(a) for a in cmd[1:]]
+    if isinstance(cfg.get("environment"), dict):
+        out["env"] = cfg["environment"]
+    out.pop("environment", None)
+    if cfg.get("enabled") is False:
+        out["disabled"] = True
+    return out
+
+
 def load_servers(path: Path) -> dict[str, dict]:
-    """`mcpServers` at top level, or the `{"mcp": {"servers": ...}}` variant."""
-    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    """Servers across client schemas.
+
+    Claude/Cursor/Windsurf/Cline: `mcpServers`; VSCode variant:
+    `{"mcp": {"servers": ...}}`; OpenCode: `{"mcp": {name: {...}}}`;
+    Zed: `context_servers` (JSONC file, parsed leniently).
+    """
+    doc = _loads_lenient(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(doc, dict):
+        return {}
     servers = doc.get("mcpServers")
-    if servers is None:
-        servers = (doc.get("mcp") or {}).get("servers")
-    return dict(servers or {})
+    if isinstance(servers, dict):
+        return dict(servers)
+    mcp = doc.get("mcp")
+    if isinstance(mcp, dict):
+        inner = mcp.get("servers")
+        if isinstance(inner, dict):
+            return dict(inner)
+        if mcp and all(isinstance(v, dict) for v in mcp.values()):
+            return {k: _normalize_opencode_entry(v) for k, v in mcp.items()}
+    ctx = doc.get("context_servers")
+    if isinstance(ctx, dict):
+        out: dict[str, dict] = {}
+        for name, cfg in ctx.items():
+            if isinstance(cfg, dict):
+                entry = dict(cfg)
+                if "env" not in entry and isinstance(entry.get("environment"), dict):
+                    entry["env"] = entry["environment"]
+                out[name] = entry
+        return out
+    return {}
 
 
 def _url_findings(cfg: dict) -> list[dict]:
@@ -219,17 +317,44 @@ def _env_findings(cfg: dict) -> list[dict]:
     return out
 
 
+#: One-line remediation per static rule, rendered in text reports and
+#: carried in JSONL so a finding is actionable without looking the rule up.
+FIX_HINTS: dict[str, str] = {
+    "secret-in-env": "把值移到环境变量或密钥管理器，不要明文写进配置文件；并轮换该密钥（已落盘即视为已泄露）",
+    "metadata-url": "删除该配置项或改到可信地址；元数据端点是云凭据的外泄通道",
+    "plaintext-http": "改用 https://；本机/局域网调试地址（127.0.0.1、内网段）可保留 http",
+    "unresolvable-url": "核对拼写与 DNS 后重跑；在无 DNS 环境下这条只是「测不了」，不是通过",
+    "malformed-server": "按客户端格式修正该条目（command/args/env 或 url 字段类型）",
+    "shell-wrapper": "改成直接可执行文件路径 + 参数列表，不要经 shell -c 拼命令",
+    "remote-fetch-exec": "把下载的脚本落盘审计后再执行，或改用包管理器固定版本安装",
+    "unpinned-npx": "钉版本（如 pkg@1.2.3），避免每次启动拉到不同的上游代码",
+}
+
+
+def _attach_fix(findings: list[dict]) -> list[dict]:
+    for f in findings:
+        hint = FIX_HINTS.get(f.get("rule", ""))
+        if hint and "fix" not in f:
+            f["fix"] = hint
+    return findings
+
+
 def audit_server(name: str, cfg: dict) -> list[dict]:
     """Static findings for one server entry.  Never executes, never fetches."""
     if not isinstance(cfg, dict):
-        return [
-            {
-                "rule": "malformed-server",
-                "severity": "low",
-                "detail": f"server entry is {type(cfg).__name__}, expected an object",
-            }
-        ]
-    return _url_findings(cfg) + _command_findings(cfg) + _env_findings(cfg)
+        return _attach_fix(
+            [
+                {
+                    "rule": "malformed-server",
+                    "severity": "low",
+                    "detail": f"server entry is {type(cfg).__name__}, expected an object",
+                }
+            ]
+        )
+    if cfg.get("disabled"):
+        # Explicitly disabled in the client config: not a live risk surface.
+        return []
+    return _attach_fix(_url_findings(cfg) + _command_findings(cfg) + _env_findings(cfg))
 
 
 def max_severity(findings: list[dict]) -> str | None:
@@ -463,6 +588,8 @@ def live_audit_server(name: str, cfg: dict, timeout: float = 10.0) -> dict:
     base = {"server": name}
     if not isinstance(cfg, dict):
         return {**base, "live": {"status": "skipped", "reason": "malformed server entry"}}
+    if cfg.get("disabled"):
+        return {**base, "live": {"status": "skipped", "reason": "disabled in config"}}
     if isinstance(cfg.get("command"), str) and cfg.get("command"):
         transport, fn = "stdio", enumerate_tools_stdio
     elif isinstance(cfg.get("url") or cfg.get("serverUrl"), str):

@@ -70,6 +70,8 @@ def _discover_text(report: dict, blocked: int, live_flagged: int, live: bool) ->
             lines.append(
                 f"    [{f.get('severity', '?')}] {f.get('rule', '?')} — {f.get('detail', '')}"
             )
+            if f.get("fix"):
+                lines.append(f"        修复建议：{f['fix']}")
         if live_info.get("status") == "ok":
             lines.append(
                 f"    live 枚举 {live_info.get('listed', 0)} 个工具，"
@@ -211,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
         default="jsonl",
         help="jsonl (default): one scan result per line; sarif: a single "
         "SARIF 2.1.0 log for GitHub Code Scanning; text: human-readable "
-        "report for --discover",
+        "report (discover audits and tool scans)",
     )
     ap.add_argument(
         "--cross-tool",
@@ -234,8 +236,6 @@ def main(argv: list[str] | None = None) -> int:
         return _run_discover(args)
     if not args.tools:
         ap.error("either a tools JSON path or --discover is required")
-    if args.format == "text":
-        ap.error("--format text is for --discover reports; tool files use jsonl (default) or sarif")
 
     tools = load_tools(args.tools)
     want_capability = (
@@ -255,11 +255,17 @@ def main(argv: list[str] | None = None) -> int:
         snapshots = data.get("tools", {})
 
     # --format sarif must emit exactly ONE json document on stdout, so anything that
-    # is not the SARIF log is diverted to stderr in that mode.
+    # is not the SARIF log is diverted to stderr in that mode. Text mode keeps
+    # stdout human-readable the same way: per-tool JSON lines are suppressed and
+    # auxiliary machine emits are diverted to stderr.
     as_sarif = args.format == "sarif"
+    as_text = args.format == "text"
 
     def emit(obj) -> None:
-        print(json.dumps(obj, ensure_ascii=False), file=sys.stderr if as_sarif else sys.stdout)
+        print(
+            json.dumps(obj, ensure_ascii=False),
+            file=sys.stderr if (as_sarif or as_text) else sys.stdout,
+        )
 
     flagged = 0
     scan_results: list[dict] = []
@@ -268,7 +274,8 @@ def main(argv: list[str] | None = None) -> int:
         scan_results.append(result)
         if result["flagged"]:
             flagged += 1
-        emit(result)
+        if not as_text:
+            emit(result)
         if want_capability:
             capability = scan_capability(t)
             capability_results.append(capability)
@@ -343,6 +350,19 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
     print(json.dumps(summary, ensure_ascii=False), file=sys.stderr)
+
+    if as_text:
+        print(f"扫描 {len(scan_results)} 个工具，{flagged} 个命中投毒规则。")
+        for r in scan_results:
+            if not r["flagged"]:
+                continue
+            print(f"- {r['name']}：{len(r['hits'])} 条命中")
+            for h in r["hits"]:
+                print(
+                    f"    [{h.get('severity', '?')}] {h.get('rule', '?')} — {h.get('detail', '')}"
+                )
+        if not flagged:
+            print("未发现命中。")
 
     destructive = summary.get("capability", {}).get("destructive", [])
     fail = (

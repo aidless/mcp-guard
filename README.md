@@ -7,7 +7,7 @@
 ```bash
 pipx install mcp-guard-scan        # or: pip install mcp-guard-scan
 # 1. Static audit of the MCP configs already on this machine
-#    (Claude Desktop / Claude Code / Cursor / Windsurf / Gemini CLI...).
+#    (Claude Desktop / Claude Code / Cursor / Windsurf / Gemini CLI / OpenCode / Zed / Cline...).
 #    Nothing is executed, nothing is fetched.
 mcp-guard-scan --discover
 # human-readable report instead of JSONL:
@@ -25,7 +25,7 @@ mcp-guard --offline
 > is pending publisher registration on PyPI's side. Step 2 (`--discover-live`)
 > and a working step 4 (`mcp-guard --offline` from any directory) need the
 > current release — until the PyPI publish lands, install it from the
-> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.4.2"`.
+> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.5.0"`.
 
 Real output from (2) against a demo server with one poisoned tool
 (`tests/fake_mcp_server.py`), wrapped for readability:
@@ -225,7 +225,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 ### 配置审计：先看配置文件，再信任里面的 server
 
 `--discover` 静态审计本机 agent 的 MCP 配置（Claude Desktop / Claude Code /
-Cursor / Windsurf / Gemini CLI / Continue / VS Code），**不执行任何 server、不发
+Cursor / Windsurf / Gemini CLI / Continue / VS Code / OpenCode / Zed / Cline），**不执行任何 server、不发
 任何请求**。snyk-agent-scan 在这个位置会启动 server 去读 `tools/list`（所以它需要
 SSRF 防护和 `--dangerously-run-mcp-servers`）；先审计再运行是更安全的顺序，而配置
 文件本身就已经是攻击面——它带着每次会话启动都会执行的 `command`、一整个 `env`
