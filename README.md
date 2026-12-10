@@ -82,6 +82,8 @@ No model calls, no network, zero runtime dependencies.
 
 [![ci](https://github.com/aidless/mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/aidless/mcp-guard/actions/workflows/ci.yml)
 [![mutation-control](https://github.com/aidless/mcp-guard/actions/workflows/mutation-control.yml/badge.svg)](https://github.com/aidless/mcp-guard/actions/workflows/mutation-control.yml)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-aidless-mcp-guard-602fdb44/badge.svg)](https://www.tensorblock.co/mcp/servers/github-aidless-mcp-guard-602fdb44)
+
 
 企业痛点（2026 实证）：MCP 工具描述是自然语言，模型把它当指令执行。
 MCPTox（2025-08）对 45 个真实 MCP 服务 × 20 个模型的投毒成功率最高
