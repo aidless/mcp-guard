@@ -1,0 +1,12 @@
+- id: mcp-guard-scan
+  name: mcp-guard-scan (MCP poison scan)
+  description: >-
+    Scan changed MCP tool definitions and MCP client configs for poisoned
+    tool descriptions. Config files are audited live (each configured
+    server is started and its tools/list is scanned); tools files are
+    scanned directly. Offline, deterministic, zero runtime dependencies.
+  entry: python -m guard.precommit
+  language: python
+  types: [json]
+  files: (^|/)([^/]*(mcp|tools)[^/]*|claude_desktop_config)\.json$
+  pass_filenames: true
