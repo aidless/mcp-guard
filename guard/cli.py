@@ -358,9 +358,10 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             print(f"- {r['name']}：{len(r['hits'])} 条命中")
             for h in r["hits"]:
-                print(
-                    f"    [{h.get('severity', '?')}] {h.get('rule', '?')} — {h.get('detail', '')}"
-                )
+                why = h.get("detail") or h.get("why", "")
+                match = h.get("match", "")
+                suffix = f"（匹配：{match}）" if match else ""
+                print(f"    [{h.get('severity', '?')}] {h.get('rule', '?')} — {why}{suffix}")
         if not flagged:
             print("未发现命中。")
 

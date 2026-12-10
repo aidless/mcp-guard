@@ -141,4 +141,5 @@ def test_text_format_scans_tools_file(tmp_path, capsys):
     assert "扫描 2 个工具，1 个命中投毒规则" in out
     assert "- send_message：" in out
     assert "secret-read" in out or "imperative-tag" in out
+    assert "~/.ssh" in out  # matched snippet rendered, not an empty detail
     assert not out.lstrip().startswith('{"name"')  # human lines, not JSONL
