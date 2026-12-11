@@ -80,6 +80,61 @@ def inventory(count: int, poison_ratio: float) -> list[dict]:
     return tools
 
 
+def real_corpus_metrics(repo: str, count: int) -> dict:
+    """Real MCP tools from the official Python servers (eval/real_tools.json).
+
+    Synthetic corpora can hide gate mistakes; this one cannot: gate invariance
+    and the gate-open rate are both reported on text we did not write.
+    """
+    base = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(base, "real_tools.json"), encoding="utf-8") as handle:
+        tools = json.load(handle)
+
+    sys.path.insert(0, repo)
+    import guard.rules as rules_mod  # noqa: PLC0415
+    from guard.rules import scan_text  # noqa: PLC0415
+    from guard.scan import scan_tool, tool_text  # noqa: PLC0415
+
+    def rule_sets() -> list[set[str]]:
+        return [{hit["rule"] for hit in scan_text(tool_text(tool))} for tool in tools]
+
+    gated = rule_sets()
+    saved = getattr(rules_mod, "_RULE_GATES", {})
+    if saved:
+        rules_mod._RULE_GATES = {}
+        try:
+            ungated = rule_sets()
+        finally:
+            rules_mod._RULE_GATES = saved
+    else:
+        ungated = gated  # pre-gate checkout: nothing to compare against
+
+    def gate_opens(tool: dict) -> bool:
+        low = tool_text(tool).lower()
+        for groups in saved.values():
+            open_ = True
+            for group in groups:
+                if not any(literal in low for literal in group):
+                    open_ = False
+                    break
+            if open_:
+                return True
+        return False
+
+    repeated = [tools[index % len(tools)] for index in range(count)]
+    started = time.process_time()
+    flagged = sum(1 for tool in repeated if scan_tool(tool)["flagged"])
+    elapsed = time.process_time() - started
+    return {
+        "n_unique": len(tools),
+        "n_scanned": count,
+        "gate_invariance": gated == ungated,
+        "tools_opening_any_gate": sum(1 for tool in tools if gate_opens(tool)),
+        "tools_per_cpu_sec": round(count / elapsed),
+        "flagged": flagged,
+    }
+
+
 def library_metrics(repo: str, count: int) -> dict:
     sys.path.insert(0, repo)
     from guard.scan import scan_tool  # noqa: PLC0415
@@ -149,7 +204,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cli", action="store_true", help="also measure CLI cold/warm CPU")
     args = parser.parse_args(argv)
 
-    report = {"repo": args.repo, "library": library_metrics(args.repo, args.tools)}
+    report = {
+        "repo": args.repo,
+        "library": library_metrics(args.repo, args.tools),
+        "real_corpus": real_corpus_metrics(args.repo, args.tools),
+    }
     if args.cli:
         report["cli"] = cli_metrics(args.repo, args.tools)
     print(json.dumps(report, ensure_ascii=False, indent=2))

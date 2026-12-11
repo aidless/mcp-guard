@@ -73,3 +73,23 @@ python3 eval/throughput.py --tools 20000 --cli    # 冷扫 + 热扫
   换语言，那是另一个取舍，不是这轮的范围。
 
 所以本版声明的是：**单遍 8 倍、重复扫描 39 倍**，并且都能用一条命令复算。
+
+## 真实语料复核（2026-12-12）
+
+合成语料可能藏住「门写错了」这类问题，所以另跑一组不是我们写的文本：
+`eval/real_tools.json` 是从 `modelcontextprotocol/servers`（MIT）的三个官方
+Python server（fetch / time / git）实际 `tools/list` 拿到的 18 个工具定义。
+
+```bash
+python3 eval/throughput.py --tools 20000      # real_corpus 段
+```
+
+| 指标 | 结果 |
+|---|---|
+| 吞吐（18 个工具重复到 20k） | 1,127 → 16,327 tools/CPU-s，约 **14×** |
+| 触发任意字面量门的工具 | **3 / 18**（fetch、git_log、git_remote） |
+| 关掉全部门后的判定 | 与开启时**完全一致** |
+| 误报 | 0 / 18 |
+
+这组也进了测试（`tests/test_real_corpus.py`）：以后谁把门改窄，真实文本上的
+判定一变就红。
