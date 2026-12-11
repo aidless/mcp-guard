@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.3 — 2026-12-12
+
+### Added
+- **`--quiet`**: print only the summary and exit code, no per-tool JSONL. Intended
+  for CI gates; with `--cache` the cache entry is tiny, so a repeat scan is CPU
+  ~0.10s on a 20k inventory. The cache key includes the quiet flag.
+
+### Changed
+- Cache-hit path no longer imports `guard.scan` or `guard.capability`; the rule
+  pack (30 regexes) is compiled only when a scan actually runs. Warm CLI CPU
+  dropped from ~0.18s to ~0.11s (quiet ~0.10s) on 20k tools.
+- `eval/throughput.py --cli` now also measures the `--cache --quiet` path.
+
+### Measured (20k tools, same-window interleaved medians)
+- CLI cold: 6.352 -> 0.976 CPU-s (6.5x).
+- CLI warm `--cache`: 0.113 CPU-s (56x vs v0.6.0 cold in this window; 33–61x
+  depending on load — old version is regex-bound and degrades faster).
+- CLI warm `--cache --quiet`: 0.104 CPU-s (61x). Conservative claim: 30x+.
+- Library numbers unchanged from 0.7.0/0.7.2: 10.0x mixed, 12.9x benign.
+- Correctness unchanged: flagged set 1,975, recall_case 0.9762, FPR 0.
+
+
 ## 0.7.2 — 2026-12-12
 
 ### Changed

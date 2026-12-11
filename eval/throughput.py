@@ -123,15 +123,20 @@ def cli_metrics(repo: str, count: int) -> dict:
         cache_dir = os.path.join(tmp, "cache")
         os.environ["MCP_GUARD_CACHE_DIR"] = cache_dir
         cold, cold_rc = _cpu_run(repo, path, [])
-        _, _ = _cpu_run(repo, path, ["--cache"])  # fills the cache
+        _ = _cpu_run(repo, path, ["--cache"])  # fills the cache
         warm, warm_rc = _cpu_run(repo, path, ["--cache"])
+        _ = _cpu_run(repo, path, ["--cache", "--quiet"])  # fills the quiet cache
+        quiet, quiet_rc = _cpu_run(repo, path, ["--cache", "--quiet"])
         return {
             "n": count,
             "cold_cpu_seconds": cold,
             "warm_cpu_seconds": warm,
             "warm_speedup": round(cold / warm, 2) if warm else None,
+            "quiet_warm_cpu_seconds": quiet,
+            "quiet_warm_speedup": round(cold / quiet, 2) if quiet else None,
             "cold_exit": cold_rc,
             "warm_exit": warm_rc,
+            "quiet_exit": quiet_rc,
         }
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

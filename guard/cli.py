@@ -23,13 +23,10 @@ import pathlib
 import sys
 
 from . import cache as scan_cache
-from .scan import check_drift, digest_tool, scan_tool
-from .capability import (
-    annotation_violations,
-    scan_capability,
-    summarise,
-    tier_mismatches,
-)
+
+# 扫描器与能力分层按需导入：缓存命中时不需要它们，而导入 rules 会编译
+# 整个规则包（30 条正则）。这一条能把 `--cache --quiet` 的命中路径
+# 从 130ms+ 压到更低。
 
 
 def _version() -> str:
@@ -233,6 +230,12 @@ def main(argv: list[str] | None = None) -> int:
         "report (discover audits and tool scans)",
     )
     ap.add_argument(
+        "--quiet",
+        action="store_true",
+        help="只输出摘要与退出码，不逐工具打印（给 CI 门禁用；配合 --cache 时"
+        "重复扫描只需读一个极小的缓存条目）",
+    )
+    ap.add_argument(
         "--cache",
         action="store_true",
         help="复用未变化输入的扫描结果（内容哈希 + 规则集指纹；仅默认 jsonl 路径，"
@@ -283,12 +286,26 @@ def main(argv: list[str] | None = None) -> int:
         except OSError:
             raw = None
         if raw is not None:
-            cache_key = scan_cache.key_for(raw, fail_on_hit=args.fail_on_hit)
+            cache_key = scan_cache.key_for(
+                raw, fail_on_hit=args.fail_on_hit, quiet=args.quiet
+            )
             hit = scan_cache.load(cache_key)
             if hit is not None:
                 sys.stdout.write(hit["stdout"])
                 sys.stderr.write(hit["summary"] + "\n")
                 return hit["exit"]
+
+    from .scan import check_drift, digest_tool, scan_tool
+
+    if want_capability:
+        from .capability import (
+            annotation_violations,
+            scan_capability,
+            summarise,
+            tier_mismatches,
+        )
+    else:
+        annotation_violations = scan_capability = summarise = tier_mismatches = None
 
     tools = load_tools(args.tools)
     capability_results: list[dict] = []
@@ -323,8 +340,9 @@ def main(argv: list[str] | None = None) -> int:
         if result["flagged"]:
             flagged += 1
         if cache_key is not None:
-            captured.append(json.dumps(result, ensure_ascii=False))
-        elif not as_text:
+            if not args.quiet:
+                captured.append(json.dumps(result, ensure_ascii=False))
+        elif not as_text and not args.quiet:
             emit(result)
         if want_capability:
             capability = scan_capability(t)

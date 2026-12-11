@@ -43,11 +43,12 @@ def rulepack_fingerprint() -> str:
     return digest.hexdigest()[:16]
 
 
-def key_for(data: bytes, *, fail_on_hit: bool) -> str:
-    """文件字节 + 规则集指纹 + 退出码相关开关 → 缓存键。"""
+def key_for(data: bytes, *, fail_on_hit: bool, quiet: bool = False) -> str:
+    """文件字节 + 规则集指纹 + 影响输出的开关 → 缓存键。"""
     digest = hashlib.sha256()
     digest.update(rulepack_fingerprint().encode())
     digest.update(b"|fail-on-hit" if fail_on_hit else b"|no-fail")
+    digest.update(b"|quiet" if quiet else b"|verbose")
     digest.update(hashlib.sha256(data).digest())
     return digest.hexdigest()
 
