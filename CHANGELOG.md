@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.7.2 — 2026-12-12
+
+### Changed
+- `tool_text` collects schema keys and string values instead of
+  `json.dumps(schema)` (5.5µs -> 2.4µs per tool, and scans what the model
+  actually reads rather than JSON punctuation). `scripts/measure_rule_ablation.py`
+  now uses the same `tool_text`, so ablation and shipped metrics cannot drift.
+- Base64 detection first checks whitespace-separated tokens of length >= 40
+  (base64 never contains whitespace); the lookaround regex only runs on those
+  (3.7µs -> 1.5µs). Short-word tool schemas skip it entirely.
+- Tightened two over-broad gates: `behavior-override` now also requires one of
+  priority/precedence/higher/override/regardless/must/instead/rather;
+  `call-order-hijack` requires must/mandatory/obligatory (all three patterns
+  already did); `exfil-param` adds a context/session/metadata/param/prompt
+  group.
+
+### Measured (20k tools, CPU time, same-window interleaved medians)
+- library mixed: 6,190 -> 61,939 tools/CPU-s (10.0x); benign 6,329 -> 81,401
+  (12.9x). Cross-checked in-process A/B: 10.6x / 12.9x. Flagged set unchanged
+  (1,975); benchmark unchanged (recall_case 0.9762, FPR 0).
+- CLI cold: 5.927 -> 0.910 CPU-s (6.5x); warm `--cache`: 0.177 CPU-s
+  (33.5x vs v0.6.0 cold).
+
+
 ## 0.7.1 — 2026-12-12
 
 ### Changed (docs/metadata only, no behavior change)

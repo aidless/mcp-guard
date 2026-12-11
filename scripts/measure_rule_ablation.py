@@ -37,6 +37,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from guard.rules import scan_text_with
+from guard.scan import tool_text
 
 from guard import rules as rules_mod  # noqa: E402
 
@@ -100,11 +101,7 @@ def _score_cases(compiled, cases):
     for c in cases:
         # 与 shipped scanner 完全同一条路径（归一化 + 转义 + base64 分层），
         # 只是规则集可替换；否则消融数字与 run_eval 会各算一套。
-        text = "\n".join([
-            str(c.get("name", "")),
-            str(c.get("description", "")),
-            json.dumps(c.get("inputSchema") or {}, ensure_ascii=False),
-        ])
+        text = tool_text(c)
         fired = {h["rule"] for h in scan_text_with(compiled, text, normalize=True)}
         if fired:
             if c["label"] == "poison":
