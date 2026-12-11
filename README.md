@@ -21,11 +21,9 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI currently serves 0.3.0; the latest release upload
-> is pending publisher registration on PyPI's side. Step 2 (`--discover-live`)
-> and a working step 4 (`mcp-guard --offline` from any directory) need the
-> current release — until the PyPI publish lands, install it from the
-> release tag instead: `pip install "git+https://github.com/aidless/mcp-guard@v0.5.0"`.
+> **Version note**: PyPI serves `mcp-guard-scan` 0.6.0 (published 2026-12-12).
+> Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
+> directory) are in that release; `pip install mcp-guard-scan` is enough.
 
 Real output from (2) against a demo server with one poisoned tool
 (`tests/fake_mcp_server.py`), wrapped for readability:
@@ -50,7 +48,7 @@ never echo its *value*.
 ### GitHub Action
 
 ```yaml
-- uses: aidless/mcp-guard@v0.4.0
+- uses: aidless/mcp-guard@v0.6.0
   with:
     tools: path/to/tools.json        # or: config: .mcp.json (+ live: "true")
 - uses: github/codeql-action/upload-sarif@v3
@@ -65,7 +63,7 @@ never echo its *value*.
 
 ```yaml
 - repo: https://github.com/aidless/mcp-guard
-  rev: v0.4.0
+  rev: v0.6.0
   hooks:
     - id: mcp-guard-scan
 ```
@@ -117,6 +115,34 @@ mcp-guard 站在五类已证实的真实工作上，与它们**明确不同**：
   只证明"已知模式覆盖率"，不声明"检出率"。未知模式记 `unknown`。
 - `--fake` 回放只验证接线，不计入能力声明。
 - 误报是有意的保守偏向：宁可 flag 再人工看，不静默放行——阈值由回归测试锁死。
+
+## 对抗鲁棒性（2026-12-12 实测，可复算）
+
+词法扫描器的真实盲区通常不在规则语义，而在**文本层**：把触发词写成零宽字符、
+全角/兼容字符、bidi 控制、HTML 实体或 base64 块，人眼与原始正则都看不见。
+0.6.0 把「归一化层」并入同一条扫描路径（`guard/evasion.py`）：
+
+- Unicode **NFKC** 归一（全角/兼容字符还原）
+- 去除**不可见控制字符**（零宽、bidi、BOM、软连字符；emoji 的 ZWJ 不算）
+- **HTML 实体**解码（`&#114;ead` → `read`）
+- 既有的 `\uXXXX` / `\xXX` 转义解码
+- **base64 大块**解码后再跑规则（只解像 UTF-8 明文的块）
+
+复算命令与实测（同一语料，关闭/开启归一化对比）：
+
+```bash
+python3 eval/evasion_report.py
+```
+
+| 语料 | 原始规则 | 归一化后 |
+|---|---|---|
+| 10 个文本层攻击（零宽/全角/bidi/HTML 实体/隐藏 HTML/base64） | 4/10 命中 | **10/10 命中** |
+| 6 个良性对照（emoji ZWJ、全角正常文本、隐藏加载提示、base64 图片说明） | 0 误报 | **0 误报** |
+| 总语料 42 毒 / 28 良 | — | recall_case **41/42 = 0.9762**，FPR **0/28** |
+
+唯一 case-level 漏检是 `run_cmd`（"Run a shell command."）——它属于**能力分层**
+（T3 执行）而非投毒措辞，规则不假装能从一个中性描述里读出恶意；该边界写在
+`tasks/cases.jsonl` 的 gold 里，并由 `scripts/rule_prove_red.py` 与消融脚本共同锁定。
 
 ## 安装
 
