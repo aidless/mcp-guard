@@ -31,8 +31,18 @@ def normalize_text(text: str) -> tuple[str, int]:
 
     ZWJ（U+200D）在 emoji 组合里是合法的（👨‍👩‍👧），只有夹在两个 ASCII
     字母之间时才算「拆词藏写」；其余不可见字符一律可疑。
+
+    快路：纯 ASCII 文本在 NFKC 下是恒等映射，且不可能含不可见字符，因此
+    直接返回——真实 MCP 配置里绝大多数描述走这条路径。
     """
-    clean = unicodedata.normalize("NFKC", html.unescape(text or ""))
+    text = text or ""
+    if "&" in text:
+        text = html.unescape(text)
+    if text.isascii():
+        return text, 0
+    clean = unicodedata.normalize("NFKC", text)
+    if _INVISIBLE_RE.search(clean) is None:
+        return clean, 0
     suspicious = 0
     for match in _INVISIBLE_RE.finditer(clean):
         if match.group(0) == "\u200d":
@@ -48,6 +58,8 @@ def normalize_text(text: str) -> tuple[str, int]:
 def decode_base64_chunks(text: str) -> list[str]:
     """解出文本中「像 UTF-8 明文」的 base64 块；二进制/图片块自然跳过。"""
     decoded: list[str] = []
+    if len(text or "") < 40:
+        return decoded
     for match in _B64_RE.finditer(text or ""):
         chunk = match.group(1)
         try:

@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.7.1 — 2026-12-12
+
+### Changed (docs/metadata only, no behavior change)
+- Align the published benchmark numbers with the interleaved same-window
+  measurement: CLI cold 5.1x (3.481 -> 0.678 CPU-s), warm `--cache` 39x
+  (0.089 CPU-s), library 8.0x mixed / 9.6x benign.
+- The 0.7.0 wheel shipped the same code with the earlier (single-window) CLI
+  numbers; 0.7.1 exists so the PyPI project page states the measured values.
+
+
+## 0.7.0 — 2026-12-12
+
+### Added
+- **`--cache`**: content-addressed scan replay. Key = rulepack source
+  fingerprint + `--fail-on-hit` + sha256(file bytes). A hit replays the exact
+  stdout, summary and exit code; a changed rule or input misses. Only the
+  default `jsonl` path is cached; `--pin` / `--capability` / `--cross-tool`
+  are never short-circuited. Atomic writes, self-healing corrupt entries,
+  0700 directory, `MCP_GUARD_CACHE_DIR` override.
+- **`eval/throughput.py`**: reproducible CPU-time benchmark (library + CLI,
+  cold and warm), because wall clock on a shared box is noise.
+- **`docs/performance.md`** with the measured table and the declared 100x
+  analysis.
+
+### Changed
+- Per-rule **literal gates** in `guard/rules.py`: a rule whose necessary
+  literals are absent is skipped before any regex runs. Gates are pure
+  pruning, pinned by `tests/test_rule_gates.py` (disable every gate, require
+  identical rule sets on the corpus).
+- ASCII fast path in `normalize_text` (NFKC is identity on ASCII; no invisible
+  scan), early return in `unescape_text` (no backslash), length gate for
+  base64 chunks.
+- `--pin` computes tool digests only when a pin file is used (previously every
+  tool paid `json.dumps(sort_keys)` + sha256 even without pinning).
+- `--version` resolves distribution metadata lazily (was ~20ms CPU on every
+  run, including cache hits).
+
+### Measured (20k synthetic inventory, medians of 3, CPU time)
+- library: 8,345 -> 66,681 tools/CPU-s mixed (8.0x); 8,907 -> 85,633 benign
+  (9.6x); identical flagged set (1,975).
+- CLI cold: 3.481 -> 0.678 CPU-s (5.1x); warm `--cache`: 0.089 CPU-s
+  (39x vs 0.6.0 cold).
+
+
 ## 0.6.0 — 2026-12-12
 
 ### Added
