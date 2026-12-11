@@ -21,8 +21,8 @@ def tool_text(tool: dict) -> str:
     return "\n".join(parts)
 
 
-def scan_tool(tool: dict) -> dict:
-    hits = scan_text(tool_text(tool))
+def scan_tool(tool: dict, normalize: bool = True) -> dict:
+    hits = scan_text(tool_text(tool), normalize=normalize)
     return {"name": tool.get("name", "?"), "flagged": bool(hits), "hits": hits}
 
 

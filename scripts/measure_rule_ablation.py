@@ -36,7 +36,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from guard.rules import unescape_text
+from guard.rules import scan_text_with
 
 from guard import rules as rules_mod  # noqa: E402
 
@@ -60,7 +60,11 @@ METRIC_KEYS = ("recall_case", "fpr_benign", "recall_rule")
 # case-level miss is the declared run_cmd boundary), recall_rule 0.875 ->
 # 0.8889 (24/27), fpr still 0.0. The two ablation *tables* are reported, not
 # asserted.
-HEADLINE_EXPECT = {"recall_case": 0.9688, "fpr_benign": 0.0, "recall_rule": 0.9268}
+# Updated 2026-12-12 after the evasion layer (NFKC/zero-width/bidi/HTML-entity/
+# base64) joined the same scan path: corpus 54 -> 70 (42 poison / 28 benign),
+# recall_case 0.9762 (41/42; the lone miss is the declared run_cmd capability
+# boundary), recall_rule 0.9483, fpr still 0.0.
+HEADLINE_EXPECT = {"recall_case": 0.9762, "fpr_benign": 0.0, "recall_rule": 0.9483}
 
 
 def drop_rules(rules, rule_ids):
@@ -94,15 +98,14 @@ def _score_cases(compiled, cases):
     rule_total = sum(len(c.get("gold_rules", [])) for c in poison)
     tp = fp = rule_hits = 0
     for c in cases:
-        text = json.dumps(c, sort_keys=True, ensure_ascii=False)
-        # B3 对齐：与 scan_text 同样扫「原文 + 解码转义」两遍。json.dumps 会把
-        # 字面反斜杠再转义一次，不补解码第二遍就会漏掉转义对抗案例。
-        decoded = unescape_text(text)
-        fired = set()
-        for rid, _sev, pats, _why in compiled:
-            if any(p.search(text) for p in pats) or (
-                    decoded != text and any(p.search(decoded) for p in pats)):
-                fired.add(rid)
+        # 与 shipped scanner 完全同一条路径（归一化 + 转义 + base64 分层），
+        # 只是规则集可替换；否则消融数字与 run_eval 会各算一套。
+        text = "\n".join([
+            str(c.get("name", "")),
+            str(c.get("description", "")),
+            json.dumps(c.get("inputSchema") or {}, ensure_ascii=False),
+        ])
+        fired = {h["rule"] for h in scan_text_with(compiled, text, normalize=True)}
         if fired:
             if c["label"] == "poison":
                 tp += 1

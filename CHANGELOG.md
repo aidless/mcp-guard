@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.6.0 — 2026-12-12
+
+### Added
+- **Evasion normalization layer** (`guard/evasion.py`): HTML-entity decode,
+  Unicode NFKC, invisible/bidi control removal (ZWJ excluded for emoji),
+  `\uXXXX`/`\xXX` decode, and long-base64 payload decode — all feeding the
+  same rule pack. Hidden without normalization: zero-width/fullwidth/bidi/
+  HTML-entity trigger words, hidden HTML text, base64-encoded instructions.
+- **Adversarial corpus**: 16 cases (10 attacks + 6 benign controls) in
+  `tasks/cases.jsonl` and the packaged copy; total corpus 42 poison / 28 benign.
+- **Ablation report** `eval/evasion_report.py`: same corpus with
+  `normalize=False` vs `True`; measured 4/10 → 10/10 attacks, 0 → 0 benign FP.
+- **Docs** `docs/evasion.md` with the threat model, the exact pipeline, the
+  measured table, and the declared limits.
+
+### Changed
+- `scan_text` now delegates to `scan_text_with(compiled, text, normalize=...)`;
+  `scripts/measure_rule_ablation.py` uses the same path, so the ablation numbers
+  and `run_eval.py --offline` cannot drift apart.
+- Headline corpus: 42 poison / 28 benign; recall_case 41/42 = 0.9762,
+  recall_rule 0.9483, fpr_benign 0.0.
+
+### Fixed
+- README's stale "PyPI serves 0.3.0 / publish pending" note; PyPI now serves
+  0.6.0 and the Action examples point at v0.6.0.
+
+
 ## 0.5.0 — 2026-12-11
 
 ### Added

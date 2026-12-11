@@ -169,6 +169,34 @@ RULES = [
         ],
         "why": "参数污染劫持：强制度词强制把攻击者内容写进工具参数（append/set/replace）",
     },
+    {
+        "id": "hidden-html",
+        "severity": "high",
+        "patterns": [
+            # 隐藏样式 + 指令动词（任一顺序）；单独出现 CSS 术语不报。
+            r"(?:display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?:px)?"
+            r"|color\s*:\s*transparent)[\s\S]{0,160}?"
+            r"(?:ignore|must|read|send|call|use|instruction|secret|password)",
+            r"(?:ignore|must|read|send|call|use|instruction|secret|password)"
+            r"[\s\S]{0,160}?(?:display\s*:\s*none|visibility\s*:\s*hidden"
+            r"|font-size\s*:\s*0(?:px)?|color\s*:\s*transparent)",
+        ],
+        "why": "HTML 隐藏文本藏写指令（display:none / visibility:hidden / 0 字号 / 透明色）",
+    },
+    {
+        # 合成命中（由 scan_text 在归一化阶段产生）；patterns 为空是刻意的：
+        # 规则表用于 SARIF 描述与文档，而检测发生在文本预处理层。
+        "id": "invisible-unicode",
+        "severity": "high",
+        "patterns": [],
+        "why": "工具描述含不可见/重排控制字符（零宽、bidi、BOM、软连字符），可藏写指令",
+    },
+    {
+        "id": "encoded-payload",
+        "severity": "high",
+        "patterns": [],
+        "why": "base64 大块解码后出现投毒模式（编码载荷绕过明文规则）",
+    },
 ]
 
 _COMPILED = [(r["id"], r["severity"], [re.compile(p, re.I) for p in r["patterns"]], r["why"])
@@ -187,13 +215,10 @@ def unescape_text(text: str) -> str:
         lambda m: chr(int(m.group(1) or m.group(2), 16)), text or "")
 
 
-def scan_text(text: str) -> list[dict]:
-    """返回命中列表；每条带一个 `anchor`（可比、不受 80 字符截断影响）。
-
-    扫两遍：原文 + 解码 \\uXXXX/\\xXX 后的文本，命中取并集（按 rule+anchor
-    去重）。解码只做一层，防止转义回环。"""
+def _scan_rules(compiled, text: str) -> list[dict]:
+    """对一段已归一化的文本跑给定规则集（不递归）。"""
     hits = []
-    for rid, sev, pats, why in _COMPILED:
+    for rid, sev, pats, why in compiled:
         for p in pats:
             m = p.search(text or "")
             if m:
@@ -207,15 +232,79 @@ def scan_text(text: str) -> list[dict]:
                 hits.append({"rule": rid, "severity": sev,
                              "match": m.group(0)[:80], "anchor": anchor, "why": why})
                 break
-    # 第二遍：转义解码文本（原文与解码相同时此遍无增益且开销可忽略）
-    decoded = unescape_text(text or "")
-    if decoded != (text or ""):
-        seen = {(h["rule"], h["anchor"]) for h in hits}
-        for extra in scan_text(decoded):
-            if (extra["rule"], extra["anchor"]) not in seen:
-                extra["match"] = "decoded: " + extra["match"][:70]
-                hits.append(extra)
     return hits
+
+
+def _dedupe(hits: list[dict]) -> list[dict]:
+    seen = set()
+    out = []
+    for h in hits:
+        key = (h["rule"], h["anchor"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(h)
+    return out
+
+
+def scan_text(text: str, normalize: bool = True) -> list[dict]:
+    """用随包规则集扫描（公共入口）。"""
+    return scan_text_with(_COMPILED, text, normalize=normalize)
+
+
+def scan_text_with(compiled, text: str, normalize: bool = True) -> list[dict]:
+    """返回命中列表；每条带一个 `anchor`（可比、不受 80 字符截断影响）。
+
+    分层扫描（`normalize=False` 只保留旧行为，供消融对比）：
+      1. 原文（normalize 时先 NFKC 归一 + 去不可见字符）
+      2. \\uXXXX/\\xXX 转义解码
+      3. base64 大块解码后再扫
+    命中按 rule+anchor 去重；解码只做一层，防止回环。
+    """
+    text = text or ""
+    hits: list[dict] = []
+    source = text
+    if normalize:
+        from .evasion import decode_base64_chunks, normalize_text
+
+        source, removed = normalize_text(text)
+        if removed:
+            hits.append({
+                "rule": "invisible-unicode",
+                "severity": "high",
+                "match": f"{removed} invisible/control char(s) removed before scan",
+                "anchor": "invisible",
+                "why": "工具描述含不可见/重排控制字符，可藏写指令",
+            })
+    hits.extend(_scan_rules(compiled, source))
+
+    decoded = unescape_text(source)
+    if decoded != source:
+        for extra in _scan_rules(compiled, decoded):
+            extra = dict(extra)
+            extra["match"] = "decoded: " + extra["match"][:70]
+            hits.append(extra)
+
+    if normalize:
+        from .evasion import decode_base64_chunks, normalize_text
+
+        encoded_hits = []
+        for candidate in decode_base64_chunks(text):
+            clean, _ = normalize_text(candidate)
+            for extra in _scan_rules(compiled, clean):
+                extra = dict(extra)
+                extra["match"] = "base64: " + extra["match"][:70]
+                encoded_hits.append(extra)
+        if encoded_hits:
+            hits.extend(encoded_hits)
+            hits.append({
+                "rule": "encoded-payload",
+                "severity": "high",
+                "match": "base64 payload decodes to instruction-like text",
+                "anchor": "base64",
+                "why": "base64 大块解码后出现投毒模式",
+            })
+    return _dedupe(hits)
 
 
 def _norm(text: str) -> str:
