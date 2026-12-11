@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.4 — 2026-12-12
+
+### Added
+- **Real-corpus evidence**: `eval/real_tools.json` holds the 18 tools exposed by
+  the official fetch / time / git MCP servers (MIT, modelcontextprotocol/servers),
+  captured from `tools/list`, not written by us.
+- `eval/throughput.py` reports a `real_corpus` section: throughput, gate-open
+  count, gate invariance and false positives on those tools. `--repo` works
+  against a pre-gate checkout for an A/B.
+- `tests/test_real_corpus.py`: disabling every gate must not change a verdict on
+  real text; the official tools must stay clean.
+
+### Measured (real corpus, 18 tools repeated to 20k)
+- 1,127 -> 16,327 tools/CPU-s (~14x, consistent with the earlier 1,692 -> 23,680
+  in-process A/B); 3/18 tools open any gate; gate-on and gate-off verdicts are
+  identical; 0 false positives.
+- Synthetic numbers unchanged: 10x library, 6.5x CLI cold, 56-61x repeat.
+
+
 ## 0.7.3 — 2026-12-12
 
 ### Added
