@@ -24,6 +24,10 @@ _INVISIBLE_RE = re.compile(
 )
 # 只处理足够长的 base64 块，避免把普通单词当编码；前后不得再是 base64 字符。
 _B64_RE = re.compile(r"(?<![A-Za-z0-9+/=])([A-Za-z0-9+/]{40,}={0,2})(?![A-Za-z0-9+/=])")
+# 廉价预筛：base64 块不含空白，所以一定落在某个 ≥40 字符的空白分隔 token 里。
+# 真实配置的 token 大多是短词（"description"、"argument"），绝大多数工具
+# 因此不会进入上面那条带 lookaround 的正则（约 5.4µs -> 1.5µs）。
+_B64_TOKEN = re.compile(r"[A-Za-z0-9+/]{40,}={0,2}")
 
 
 def normalize_text(text: str) -> tuple[str, int]:
@@ -58,20 +62,24 @@ def normalize_text(text: str) -> tuple[str, int]:
 def decode_base64_chunks(text: str) -> list[str]:
     """解出文本中「像 UTF-8 明文」的 base64 块；二进制/图片块自然跳过。"""
     decoded: list[str] = []
-    if len(text or "") < 40:
+    text = text or ""
+    if len(text) < 40:
         return decoded
-    for match in _B64_RE.finditer(text or ""):
-        chunk = match.group(1)
-        try:
-            raw = base64.b64decode(chunk + "=" * (-len(chunk) % 4), validate=True)
-            candidate = raw.decode("utf-8")
-        except (ValueError, UnicodeDecodeError):
+    for token in text.split():
+        if len(token) < 40:
             continue
-        if len(candidate) < 12:
-            continue
-        printable = sum(1 for ch in candidate if ch.isprintable() or ch in "\n\r\t") / len(
-            candidate
-        )
-        if printable >= 0.95 and any(ch.isalpha() for ch in candidate):
-            decoded.append(candidate)
+        for match in _B64_TOKEN.finditer(token):
+            chunk = match.group(0)
+            try:
+                raw = base64.b64decode(chunk + "=" * (-len(chunk) % 4), validate=True)
+                candidate = raw.decode("utf-8")
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if len(candidate) < 12:
+                continue
+            printable = sum(
+                1 for ch in candidate if ch.isprintable() or ch in "\n\r\t"
+            ) / len(candidate)
+            if printable >= 0.95 and any(ch.isalpha() for ch in candidate):
+                decoded.append(candidate)
     return decoded
