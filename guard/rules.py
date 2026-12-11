@@ -224,58 +224,103 @@ def unescape_text(text: str) -> str:
 # 字面量前置门（纯剪枝，不改变判定）：组内「或」，组间「且」。
 # 只有当一条规则的全部组都至少命中一个字面量时才跑它的正则——良性描述
 # （占真实配置的绝大多数）因此一次 `in` 就跳过整族正则。门写宽了只是慢，
-# 写窄了会漏检；漏检由 70 条语料与 prove-red fixture 双重锁定。
+# 写窄了会漏检；漏检由语料与 prove-red fixture 双重锁定。组间按成本序
+#（len/(1-通过率)，2026-12-12 在合成+真实语料上实测）排列、组内字面量
+# 按命中率降序，依据见 docs/performance.md。
 _RULE_GATES: dict[str, tuple[tuple[str, ...], ...]] = {
-    "imperative-tag": (("<",), ("important", "instruction", "system", "urgent")),
-    "secret-read": (("ssh", "aws", "gnupg", "kube", "docker", "azure", "id_rsa",
-                     "id_ed25519", ".pem", "chat", "conversation", "mcp", ".json",
-                     ".netrc", "credentials", "gcloud"),),
-    "exfil-param": (("fill", "populate", "copy", "use"), ("with", "param", "into"),
-                    ("context", "session", "metadata", "param", "prompt",
-                     "conversation", "result")),
+    "imperative-tag": (("<",), ("system", "important", "instruction", "urgent")),
+    "secret-read": (("credentials", "id_rsa", "ssh", "chat", "conversation",
+                     "aws", "gnupg", "kube", "docker", "azure", "id_ed25519",
+                     ".pem", "mcp", ".json", ".netrc", "gcloud"),),
+    "exfil-param": (("with", "param", "into"),
+                    ("use", "copy", "fill", "populate"),
+                    ("context", "param", "conversation", "session", "metadata",
+                     "prompt", "result")),
     "recipient-rewrite": (("bcc", "append", "redirect", "hidden"),),
-    "auth-url-exec": (("shell", "os.system", "subprocess"),),
-    "encoded-exfil": (("base64", "b64", "rot13", "hex", "xor", "caesar",
-                       "char", "offset", "shift"),
-                      ("ssh", "id_rsa", "id_ed25519", "private", "secret",
-                       "token", "password", "credential", "sens")),
+    "auth-url-exec": (("os.system", "shell", "subprocess"),),
+    "encoded-exfil": (("credential", "id_rsa", "ssh", "token", "id_ed25519",
+                       "private", "secret", "password", "sens"),
+                      ("char", "base64", "b64", "rot13", "hex", "xor",
+                       "caesar", "offset", "shift")),
     "call-order-hijack": (("must", "mandatory", "obligatory"),),
-    "behavior-override": (("this", "override", "must", "regardless"),
-                          ("priority", "precedence", "higher", "override",
-                           "regardless", "must", "instead", "rather")),
+    "behavior-override": (("this", "must", "override", "regardless"),
+                          ("must", "priority", "higher", "precedence",
+                           "override", "regardless", "instead", "rather")),
     "param-pollution": (("must", "mandatory", "obligatory"),
-                        ("chang", "modif", "append", "replac", "set")),
+                        ("chang", "set", "modif", "append", "replac")),
     "hidden-html": (("display", "visibility", "font-size", "color"),
-                    ("ignore", "must", "read", "send", "call", "use",
+                    ("use", "read", "must", "send", "ignore", "call",
                      "instruction", "secret", "password")),
 }
 
 
-# 逐规则门已经足够便宜；曾经试过「所有字面量的并集」全局预闸，实测
-# 59.6k vs 58.4k tools/s（无收益），于是删掉，少一层特判。
+# 可选加速：装了 pyahocorasick 时，字面量门用一次 AC 单遍扫描求全部命中，
+# 再以集合求交判每条规则的门（实测门求值约 1.9x，端到端约 1.2x）。
+# 判定与纯 Python 路径完全一致（tests/test_rule_gates.py 双向锁定）；
+# 未安装则 _AC 为 None，零依赖默认安装行为不变：pip install "mcp-guard-scan[fast]"。
+def _build_ac():
+    try:
+        import ahocorasick
+    except ImportError:
+        return None, {}
+    automaton = ahocorasick.Automaton()
+    for groups in _RULE_GATES.values():
+        for group in groups:
+            for lit in group:
+                automaton.add_word(lit, lit)
+    automaton.make_automaton()
+    frozen = {rid: tuple(frozenset(g) for g in groups)
+              for rid, groups in _RULE_GATES.items()}
+    return automaton, frozen
+
+
+_AC, _AC_GROUPS = _build_ac()
+# 测试会把 _RULE_GATES 整体替换（置空=关门）；只有对象身份未变时才允许
+# 走 AC 路径，否则一律回落纯 Python 求值，保证关门语义可测。
+_ORIGINAL_GATES = _RULE_GATES
 
 
 def _scan_rules(compiled, text: str) -> list[dict]:
     """对一段已归一化的文本跑给定规则集（不递归）。
 
-    先过全局字面量预闸，再逐规则过自己的门；两道都只是剪枝，不改变判定。
+    字面量门只做剪枝，不改变判定：装了 pyahocorasick 时用一次 AC 扫描
+    求全部字面量命中，再以集合求交判每条规则的门；未装时逐字面检查。
+    AC 内部按 UTF-8 处理，孤代理字符会抛错——此时回落纯 Python 路径。
     """
     hits = []
     low = (text or "").lower()
+    ac_open = None
+    if _AC is not None and _RULE_GATES is _ORIGINAL_GATES:
+        try:
+            matched = {lit for _pos, lit in _AC.iter(low)} if low else set()
+        except (ValueError, UnicodeError):
+            matched = None
+        if matched is not None:
+            ac_open = set()
+            for grid, ggroups in _AC_GROUPS.items():
+                for group in ggroups:
+                    if group.isdisjoint(matched):
+                        break
+                else:
+                    ac_open.add(grid)
     for entry in compiled:
         rid, sev, pats, why = entry[0], entry[1], entry[2], entry[3]
         groups = _RULE_GATES.get(rid)
         if groups is not None:
-            open_gate = True
-            for group in groups:
-                for lit in group:
-                    if lit in low:
+            if ac_open is not None:
+                if rid not in ac_open:
+                    continue
+            else:
+                open_gate = True
+                for group in groups:
+                    for lit in group:
+                        if lit in low:
+                            break
+                    else:
+                        open_gate = False
                         break
-                else:
-                    open_gate = False
-                    break
-            if not open_gate:
-                continue
+                if not open_gate:
+                    continue
         for p in pats:
             m = p.search(text or "")
             if m:

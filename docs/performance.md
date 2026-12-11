@@ -67,12 +67,12 @@ python3 eval/throughput.py --tools 20000 --cli    # 冷扫 + 热扫
 
 - 一个空的 Python 进程启动就要 **15ms CPU**；`python -m guard.cli` 还要
   导入 argparse/json/re 与 `guard` 包。热扫的 ~90ms 里，启动与导入占了大头。
-- 单工具下限还包括 `json.dumps(schema)`（~7µs）与内容哈希。20k 清单即使
+- 单工具下限还包括 schema 字符串收集（真实语料约 5.6µs）与内容哈希。20k 清单即使
   一个正则都不跑，也要 ~0.2s。
-- 8 倍来自「不跑不必要的正则」；再往上就是换引擎（Rust/RE2 扩展）或
+- 10 倍来自「不跑不必要的正则」；再往上就是换引擎（Rust/RE2 扩展）或
   换语言，那是另一个取舍，不是这轮的范围。
 
-所以本版声明的是：**单遍 8 倍、重复扫描 39 倍**，并且都能用一条命令复算。
+所以当前声明的是：**单遍约 10×、重复扫描保守 30×+**，并且都能用一条命令复算。
 
 ## 真实语料复核（2026-12-12）
 
@@ -93,3 +93,35 @@ python3 eval/throughput.py --tools 20000      # real_corpus 段
 
 这组也进了测试（`tests/test_real_corpus.py`）：以后谁把门改窄，真实文本上的
 判定一变就红。
+
+## 可选 AC 快路（0.7.5）
+
+0.7.3 时曾在合成语料上测过 pyahocorasick（5.3µs vs 纯 Python 6.9µs，只省
+1.6µs）并否掉。但在真实语料上结论变了：真实文本平均 524 字符（合成 111），
+逐字面 `in` 要对每个字面量扫完整条文本，门求值 24.0µs/工具；AC 单遍扫描
+12.9µs/工具（分组求交用 `frozenset.isdisjoint` 在 C 里做）。端到端约 1.2×。
+
+```bash
+pip install "mcp-guard-scan[fast]"
+python3 eval/throughput.py --tools 20000   # AC 装在当前环境时自动生效
+```
+
+| 语料（20k，中位数） | 纯 Python | +AC | 对 v0.6.0 |
+|---|---|---|---|
+| 库内合成（10% 投毒） | 81,655 tools/CPU-s（10.1×） | 94,939（11.7×） | — |
+| 真实 18 工具重复 | 25,930 tools/CPU-s（15.1×） | 33,474（19.5×） | — |
+
+实现要点：`guard/rules.py` 里 `_build_ac()` 在 import 时尝试导入
+pyahocorasick，未装则 `_AC=None` 走原路径；判定一致性由
+`tests/test_rule_gates.py::test_ac_and_python_gate_paths_agree` 双向锁定
+（含孤代理字符探针——AC 按 UTF-8 处理，遇孤代理回落纯 Python）。
+门对象的身份哨兵 `_ORIGINAL_GATES` 保证测试替换 `_RULE_GATES` 时不会误走 AC。
+
+### 本轮实测否掉的改法（不留死路复活）
+
+- 字面量存在性记忆化：0.6×（字典操作比重复 `in` 贵）；
+- 组重排（不带记忆化）：门求值 1.04–1.10×，已采纳为成本序门定义；
+- 迭代式 schema 遍历：10.2µs vs 递归 5.6µs（元组分配吃掉收益），否掉；
+- 正则长 token 预检（`\S{40,}` 及 lookbehind 版）：20µs/15.8µs vs
+  `split()` token 循环 6.1µs，CPython re 逐位置重试太贵，否掉；
+- `max(map(len, tokens))` 预检：只省 0.35µs，洗掉不值得，否掉。

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-guard-scan"
-version = "0.7.4"
+version = "0.7.6"
 description = "Offline scanner for poisoned MCP tool descriptions, with version pinning and drift detection"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -17,6 +17,9 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = []
+
+[project.optional-dependencies]
+fast = ["pyahocorasick>=2.0"]
 
 [project.urls]
 Homepage = "https://github.com/aidless/mcp-guard"

@@ -125,3 +125,20 @@ def test_quiet_replays_the_same_summary_and_exit(tmp_path, monkeypatch):
     assert out_plain == "" and out_hit == "", "quiet mode must not print per-tool lines"
     assert err_plain == err_hit
     assert rc_plain == rc_hit == 1
+
+
+def test_schema_log_mode_is_never_short_circuited(tmp_path, monkeypatch):
+    """--schema-log (radar W4) appends to a file every run; a cache hit must
+    never skip it, and the mode must not populate the cache either."""
+    monkeypatch.setenv("MCP_GUARD_CACHE_DIR", str(tmp_path / "cache"))
+    inventory = _write_inventory(tmp_path)
+    log = tmp_path / "schema.jsonl"
+
+    _run([str(inventory), "--schema-log", str(log), "--cache"])
+    first = log.read_text(encoding="utf-8").splitlines()
+    _run([str(inventory), "--schema-log", str(log), "--cache"])
+    second = log.read_text(encoding="utf-8").splitlines()
+
+    assert first and len(second) > len(first), "--schema-log must append on every run"
+    cache_root = tmp_path / "cache"
+    assert not cache_root.exists() or not any(cache_root.glob("*/meta.json"))

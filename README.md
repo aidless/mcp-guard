@@ -21,7 +21,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.7.4 (published 2026-12-12).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.7.6 (published 2026-12-12).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -168,16 +168,25 @@ python3 eval/throughput.py --tools 20000 --cli
 预筛。命中集合始终是 1,975，基准指标不变。
 
 **真实语料复核**（`eval/real_tools.json`，官方 fetch/time/git 三个 server 的 18 个
-工具，MIT）：1,127 → 16,327 tools/CPU-s = **14×**；只有 **3/18** 触发字面量门；
-把所有门关掉后 18 个工具的命中集合完全一致；0 误报。复算：
-`python3 eval/throughput.py --tools 20000`（或用 `--repo` 指向旧版本做 A/B）。
+工具，MIT）：两次同窗口测量为 14× 与 15×（1,718 → 25,930 tools/CPU-s，绝对值随
+负载漂移）；只有 **3/18** 触发字面量门；把所有门关掉后 18 个工具的命中集合完全
+一致；0 误报。复算：`python3 eval/throughput.py --tools 20000`（或用 `--repo`
+指向旧版本做 A/B）。
+
+**可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
+pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
+求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
+**1.2×**（本窗口中位数：库内 81,655 → 94,939 tools/CPU-s，真实语料
+25,930 → 33,474；对 v0.6.0 分别为 11.7× 与 19.5×）。未安装时自动回落纯
+Python 路径，零依赖默认安装不变；两条路径判定一致，由
+`tests/test_rule_gates.py` 双向锁定（含孤代理字符探针）。
 
 命中结果与 0.6.0 完全一致（flagged 1,975；基准 recall_case 0.9762、FPR 0）。
 `--cache` 的键是「规则集源码指纹 + 输入文件字节」，只缓存默认 jsonl 路径，
 `--pin` / `--capability` / `--cross-tool` 一律不缓存。详见 `docs/performance.md`。
 
-**不声明 100 倍**：单遍扫描的物理下限（Python 进程启动 15ms、每工具 schema 序列化、
-内容哈希）已经占掉大半；再往上需要换原生正则引擎，是另一个取舍。
+**不声明 100 倍**：单遍扫描的物理下限（Python 进程启动 15ms、每工具 schema 收集、
+内容哈希）已经占掉大半；再往上需要换正则引擎或多进程并行，是另一个取舍。
 
 ## 安装
 
