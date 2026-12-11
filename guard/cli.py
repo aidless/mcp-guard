@@ -22,6 +22,7 @@ import json
 import pathlib
 import sys
 
+from . import cache as scan_cache
 from .scan import check_drift, digest_tool, scan_tool
 from .capability import (
     annotation_violations,
@@ -39,6 +40,22 @@ def _version() -> str:
         return dist_version("mcp-guard-scan")
     except Exception:  # noqa: BLE001 - metadata is optional for a bare checkout
         return "0.0.0"
+
+
+class _LazyVersion(argparse.Action):
+    """--version 才解析发行版元数据。
+
+    之前版本号在 argparse 构造时就算好了，导致**每一次**扫描都要付
+    `importlib.metadata.version()` 的 20ms+（它要扫 site-packages）。
+    缓存命中路径本来只剩几毫秒，这一下就占了大头。
+    """
+
+    def __init__(self, option_strings, dest, **kwargs):
+        super().__init__(option_strings, dest, nargs=0, **kwargs)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        print(f"mcp-guard-scan {_version()}", file=sys.stdout)
+        parser.exit(0)
 
 
 def _discover_text(report: dict, blocked: int, live_flagged: int, live: bool) -> str:
@@ -151,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "tools", nargs="?", help="工具定义 JSON（数组，或 {tools: [...]}）；用 --discover 时可省略"
     )
-    ap.add_argument("--version", action="version", version=f"mcp-guard-scan {_version()}")
+    ap.add_argument("--version", action=_LazyVersion, help="打印版本后退出")
     ap.add_argument("--pin", default=None, help="钉选快照文件（不存在则新建，存在则用于漂移比对）")
     ap.add_argument(
         "--fail-on-hit", action="store_true", help="只要有工具被命中，退出码就是 1（CI 门禁用）"
@@ -216,6 +233,12 @@ def main(argv: list[str] | None = None) -> int:
         "report (discover audits and tool scans)",
     )
     ap.add_argument(
+        "--cache",
+        action="store_true",
+        help="复用未变化输入的扫描结果（内容哈希 + 规则集指纹；仅默认 jsonl 路径，"
+        "不缓存 --pin/--capability/--cross-tool 等有副作用的模式）",
+    )
+    ap.add_argument(
         "--cross-tool",
         action="store_true",
         help="同时检查工具之间的结构矛盾（共享前置、前置成环、引用不存在的工具）",
@@ -237,13 +260,37 @@ def main(argv: list[str] | None = None) -> int:
     if not args.tools:
         ap.error("either a tools JSON path or --discover is required")
 
-    tools = load_tools(args.tools)
     want_capability = (
         args.capability
         or args.fail_on_capability
         or args.require_annotations
         or args.annotation_report
     )
+
+    # 内容哈希缓存：命中就原样回放上次的输出与退出码，未命中再执行扫描。
+    cache_key: str | None = None
+    if (
+        args.cache
+        and args.format == "jsonl"
+        and not args.pin
+        and not want_capability
+        and not args.cross_tool
+        and not args.fail_on_cross_tool
+        and not args.annotation_report
+    ):
+        try:
+            raw = pathlib.Path(args.tools).read_bytes()
+        except OSError:
+            raw = None
+        if raw is not None:
+            cache_key = scan_cache.key_for(raw, fail_on_hit=args.fail_on_hit)
+            hit = scan_cache.load(cache_key)
+            if hit is not None:
+                sys.stdout.write(hit["stdout"])
+                sys.stderr.write(hit["summary"] + "\n")
+                return hit["exit"]
+
+    tools = load_tools(args.tools)
     capability_results: list[dict] = []
 
     pinned: dict[str, str] = {}
@@ -269,12 +316,15 @@ def main(argv: list[str] | None = None) -> int:
 
     flagged = 0
     scan_results: list[dict] = []
+    captured: list[str] = []
     for t in tools:
         result = scan_tool(t)
         scan_results.append(result)
         if result["flagged"]:
             flagged += 1
-        if not as_text:
+        if cache_key is not None:
+            captured.append(json.dumps(result, ensure_ascii=False))
+        elif not as_text:
             emit(result)
         if want_capability:
             capability = scan_capability(t)
@@ -282,9 +332,12 @@ def main(argv: list[str] | None = None) -> int:
             emit({"capability": capability})
         if pinned:
             emit(check_drift(t, pinned, snapshots))
-        name = t.get("name", "?")
-        pinned[name] = digest_tool(t)
-        snapshots[name] = t
+        # 只有 --pin 才需要哈希与快照；无条件计算会为每个工具多做一次
+        # json.dumps(sort_keys)+sha256（20k 清单上约 0.8s），而结果没人读。
+        if pin_path:
+            name = t.get("name", "?")
+            pinned[name] = digest_tool(t)
+            snapshots[name] = t
 
     if pin_path:
         pin_path.write_text(
@@ -349,7 +402,26 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
             )
         )
-    print(json.dumps(summary, ensure_ascii=False), file=sys.stderr)
+    destructive = summary.get("capability", {}).get("destructive", [])
+    fail = (
+        (args.fail_on_hit and flagged)
+        or (args.fail_on_capability and destructive)
+        or (args.require_annotations and violations)
+        or (
+            args.fail_on_cross_tool
+            and cross_report
+            and any(f["severity"] == "high" for f in cross_report["findings"])
+        )
+    )
+    exit_code = 1 if fail else 0
+    summary_line = json.dumps(summary, ensure_ascii=False)
+    if cache_key is not None:
+        blob = "\n".join(captured) + ("\n" if captured else "")
+        scan_cache.store(
+            cache_key, stdout=blob, summary=summary_line, exit_code=exit_code
+        )
+        sys.stdout.write(blob)
+    print(summary_line, file=sys.stderr)
 
     if as_text:
         print(f"扫描 {len(scan_results)} 个工具，{flagged} 个命中投毒规则。")
@@ -365,18 +437,7 @@ def main(argv: list[str] | None = None) -> int:
         if not flagged:
             print("未发现命中。")
 
-    destructive = summary.get("capability", {}).get("destructive", [])
-    fail = (
-        (args.fail_on_hit and flagged)
-        or (args.fail_on_capability and destructive)
-        or (args.require_annotations and violations)
-        or (
-            args.fail_on_cross_tool
-            and cross_report
-            and any(f["severity"] == "high" for f in cross_report["findings"])
-        )
-    )
-    return 1 if fail else 0
+    return exit_code
 
 
 if __name__ == "__main__":

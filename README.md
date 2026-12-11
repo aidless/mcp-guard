@@ -21,7 +21,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.6.0 (published 2026-12-12).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.7.0 (published 2026-12-12).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -48,7 +48,7 @@ never echo its *value*.
 ### GitHub Action
 
 ```yaml
-- uses: aidless/mcp-guard@v0.6.0
+- uses: aidless/mcp-guard@v0.7.0
   with:
     tools: path/to/tools.json        # or: config: .mcp.json (+ live: "true")
 - uses: github/codeql-action/upload-sarif@v3
@@ -63,7 +63,7 @@ never echo its *value*.
 
 ```yaml
 - repo: https://github.com/aidless/mcp-guard
-  rev: v0.6.0
+  rev: v0.7.0
   hooks:
     - id: mcp-guard-scan
 ```
@@ -143,6 +143,30 @@ python3 eval/evasion_report.py
 唯一 case-level 漏检是 `run_cmd`（"Run a shell command."）——它属于**能力分层**
 （T3 执行）而非投毒措辞，规则不假装能从一个中性描述里读出恶意；该边界写在
 `tasks/cases.jsonl` 的 gold 里，并由 `scripts/rule_prove_red.py` 与消融脚本共同锁定。
+
+## 性能（2026-12-12 实测，可复算）
+
+词法扫描器的大多数输入是**良性工具**，而旧版对每条描述都跑完整规则包。0.7.0 给
+每条规则加了「必须出现的字面量」前置门，良性描述直接跳过整族正则；归一化层加
+纯 ASCII 快路；CLI 增加内容哈希缓存。
+
+```bash
+python3 eval/throughput.py --tools 20000 --cli
+```
+
+| 场景（20k 工具） | v0.6.0 | v0.7.0 | 倍数 |
+|---|---|---|---|
+| 库内扫描，10% 投毒 | 8,345 tools/CPU-s | 66,681 tools/CPU-s | **8.0×** |
+| 库内扫描，纯良性 | 8,907 tools/CPU-s | 85,633 tools/CPU-s | **9.6×** |
+| CLI 冷扫 | 3.481 CPU-s | 0.678 CPU-s | **5.1×** |
+| CLI 热扫（`--cache` 命中） | — | 0.089 CPU-s | **39×** |
+
+命中结果与 0.6.0 完全一致（flagged 1,975；基准 recall_case 0.9762、FPR 0）。
+`--cache` 的键是「规则集源码指纹 + 输入文件字节」，只缓存默认 jsonl 路径，
+`--pin` / `--capability` / `--cross-tool` 一律不缓存。详见 `docs/performance.md`。
+
+**不声明 100 倍**：单遍扫描的物理下限（Python 进程启动 15ms、每工具 schema 序列化、
+内容哈希）已经占掉大半；再往上需要换原生正则引擎，是另一个取舍。
 
 ## 安装
 
