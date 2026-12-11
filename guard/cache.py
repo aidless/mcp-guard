@@ -36,9 +36,9 @@ def _package_dir() -> pathlib.Path:
 
 
 def rulepack_fingerprint() -> str:
-    """规则集源码指纹：规则/归一化/扫描入口任一改动都会换键。"""
+    """规则集源码指纹：规则/归一化/扫描入口/CLI 输出逻辑任一改动都会换键。"""
     digest = hashlib.sha256(CACHE_VERSION.encode())
-    for name in ("rules.py", "evasion.py", "scan.py"):
+    for name in ("rules.py", "evasion.py", "scan.py", "cli.py"):
         digest.update((_package_dir() / name).read_bytes())
     return digest.hexdigest()[:16]
 

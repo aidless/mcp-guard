@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.7.6 — 2026-12-12
+
+### Fixed
+- `--cache` no longer short-circuits `--schema-log` (radar W4, merged from
+  main commit 5f35f45): that mode appends to a log file on every run, so a
+  cache hit would silently skip writes. Pinned by
+  `test_schema_log_mode_is_never_short_circuited`.
+- Cache fingerprint now includes `cli.py`: the replayed bytes are CLI output,
+  so a cli.py change must change the key.
+
+### Release note
+- 0.7.5 was uploaded to PyPI from a tree that raced the concurrent radar W4
+  commit on main. 0.7.6 is built from the merged tree and supersedes it; the
+  v0.7.5 tag was deleted before any GitHub release was cut from it.
+
+
+## 0.7.5 — 2026-12-12
+
+### Added
+- **Optional AC fast path** (`pip install "mcp-guard-scan[fast]"`): with
+  pyahocorasick installed, literal gates are evaluated by one Aho-Corasick
+  pass plus frozenset disjointness in C. Gate evaluation ~1.9x faster on the
+  real corpus (24.0us -> 12.9us/tool); end-to-end ~1.2x. Without the extra,
+  the pure-Python path is unchanged and behavior is identical; both paths are
+  pinned by `tests/test_rule_gates.py` (including a lone-surrogate probe,
+  where AC falls back to Python).
+
+### Changed
+- Literal gates reordered by measured cost `len(group)/(1-pass_rate)`
+  (groups) and descending hit rate (literals within a group), measured on the
+  synthetic + real corpora. Fallback-path gate evaluation improves ~1.04-1.10x;
+  verdicts unchanged.
+
+### Measured (20k tools, same-window interleaved medians vs v0.6.0)
+- library mixed: 8,115 -> 81,655 tools/CPU-s pure Python (10.1x),
+  -> 94,939 with AC (11.7x).
+- real corpus: 1,718 -> 25,930 (15.1x), -> 33,474 with AC (19.5x);
+  3/18 tools open any gate; gate-off verdicts identical; 0 false positives.
+- flagged set unchanged (1,975); recall_case 0.9762, FPR 0.
+- Rejected after measuring: literal-presence memoization (0.6x), iterative
+  schema walk (10.2us vs 5.6us recursive), regex long-token pre-checks
+  (15-20us vs 6.1us split loop). Details in docs/performance.md.
+
+
 ## 0.7.4 — 2026-12-12
 
 ### Added

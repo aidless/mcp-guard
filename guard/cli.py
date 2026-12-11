@@ -293,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
         and not args.cross_tool
         and not args.fail_on_cross_tool
         and not args.annotation_report
+        and not args.schema_log
     ):
         try:
             raw = pathlib.Path(args.tools).read_bytes()

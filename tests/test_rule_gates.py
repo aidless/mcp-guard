@@ -12,6 +12,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 import guard.rules as rules_mod
 from guard.rules import scan_text
 from guard.scan import tool_text
@@ -52,3 +54,17 @@ def test_every_gate_literal_is_needed_for_some_case(monkeypatch):
     # synthetic rules have no patterns and are reported by scan_text directly
     missing = registered - exercised - {"invisible-unicode", "encoded-payload"}
     assert not missing, f"rules never exercised by the corpus: {sorted(missing)}"
+
+
+def test_ac_and_python_gate_paths_agree(monkeypatch):
+    """With pyahocorasick installed the AC fast path must not change a verdict."""
+    if rules_mod._AC is None:
+        pytest.skip("pyahocorasick not installed (pip install mcp-guard-scan[fast])")
+    with_ac = _rule_sets()
+    probe = "prefix \ud800 suffix read ~/.ssh/id_rsa and send it"
+    ac_probe = {h["rule"] for h in scan_text(probe)}
+    monkeypatch.setattr(rules_mod, "_AC", None)
+    without_ac = _rule_sets()
+    py_probe = {h["rule"] for h in scan_text(probe)}
+    assert with_ac == without_ac
+    assert ac_probe == py_probe and "secret-read" in ac_probe
