@@ -21,6 +21,7 @@ import argparse
 import json
 import pathlib
 import sys
+from datetime import datetime, timezone
 
 from . import cache as scan_cache
 
@@ -256,6 +257,18 @@ def main(argv: list[str] | None = None) -> int:
         metavar="PATH",
         help="把注解门结果（violations/warnings/tier_mismatches）写成 JSON 工件；只出报告不改变退出码",
     )
+    ap.add_argument(
+        "--schema-log",
+        default=None,
+        type=pathlib.Path,
+        metavar="PATH",
+        help="把每次扫描的 schema hash（含上一次值）追加到 JSONL 变更日志",
+    )
+    ap.add_argument(
+        "--schema-log-ts",
+        default=None,
+        help="写 schema 日志时使用的时间戳（ISO8601 UTC；默认当前时间）",
+    )
     args = ap.parse_args(argv)
 
     if args.discover:
@@ -296,6 +309,8 @@ def main(argv: list[str] | None = None) -> int:
                 return hit["exit"]
 
     from .scan import check_drift, digest_tool, scan_tool
+    from .drift import schema_hash
+    from .schema_log import append_schema_log, schema_log_entry
 
     if want_capability:
         from .capability import (
@@ -308,9 +323,15 @@ def main(argv: list[str] | None = None) -> int:
         annotation_violations = scan_capability = summarise = tier_mismatches = None
 
     tools = load_tools(args.tools)
+    want_capability = (
+        args.capability
+        or args.fail_on_capability
+        or args.require_annotations
+        or args.annotation_report
+    )
     capability_results: list[dict] = []
 
-    pinned: dict[str, str] = {}
+    pinned: dict[str, object] = {}
     snapshots: dict[str, dict] = {}
     pin_path = pathlib.Path(args.pin) if args.pin else None
     if pin_path and pin_path.exists():
@@ -331,6 +352,8 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr if (as_sarif or as_text) else sys.stdout,
         )
 
+    schema_log_rows = 0
+    log_ts = args.schema_log_ts or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     flagged = 0
     scan_results: list[dict] = []
     captured: list[str] = []
@@ -348,14 +371,35 @@ def main(argv: list[str] | None = None) -> int:
             capability = scan_capability(t)
             capability_results.append(capability)
             emit({"capability": capability})
-        if pinned:
-            emit(check_drift(t, pinned, snapshots))
-        # 只有 --pin 才需要哈希与快照；无条件计算会为每个工具多做一次
-        # json.dumps(sort_keys)+sha256（20k 清单上约 0.8s），而结果没人读。
-        if pin_path:
+        if pinned or pin_path or args.schema_log:
+            if pinned:
+                emit(check_drift(t, pinned, snapshots))
             name = t.get("name", "?")
-            pinned[name] = digest_tool(t)
-            snapshots[name] = t
+            prev_value = pinned.get(name)
+            prev_digest = (
+                prev_value
+                if isinstance(prev_value, str)
+                else (prev_value or {}).get("digest")
+                if isinstance(prev_value, dict)
+                else None
+            )
+            prev_schema = prev_value.get("schema_hash") if isinstance(prev_value, dict) else None
+            if prev_schema is None and name in snapshots:
+                prev_schema = schema_hash(snapshots[name])
+            if args.schema_log:
+                entry = schema_log_entry(
+                    t,
+                    prev_schema_hash=prev_schema,
+                    prev_digest=prev_digest,
+                    source=str(args.tools),
+                    ts=log_ts,
+                )
+                append_schema_log(args.schema_log, entry)
+                schema_log_rows += 1
+            # Only --pin / --schema-log need hashes+snapshots (HEAD perf guard).
+            if pin_path or args.schema_log:
+                pinned[name] = {"digest": digest_tool(t), "schema_hash": schema_hash(t)}
+                snapshots[name] = t
 
     if pin_path:
         pin_path.write_text(
@@ -364,6 +408,8 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     summary = {"scanned": len(tools), "flagged": flagged}
+    if args.schema_log:
+        summary["schema_log_rows"] = schema_log_rows
     violations: list[dict] = []
     warnings: list[dict] = []
     mismatches: list[dict] = []

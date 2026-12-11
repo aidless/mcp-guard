@@ -353,6 +353,25 @@ python3 scripts/cross_tool.py tools.json --fail-on-high
 一条结构性结论（"11 个工具里 5 个共享同一个前置 `git_reset`"）。
 `tests/test_cross_tool.py` 里那条 11 工具夹具就是照这个形态写的。
 
+### 注册时 schema pin 与变更日志
+
+`--pin` 保存的每条记录同时含 `digest`（整工具）与 `schema_hash`
+（name + description + inputSchema）。工具投毒常改描述、不改类型，所以只哈希
+schema 不够；`schema_hash` 把描述也算进去。`check_drift()` 的两个告警分开：
+
+- `alarm`：规则命中新增或载荷被换（原有语义）；
+- `schema_alarm`：注册面 hash 变了，哪怕只是无害措辞（便于发现「静默更新」）。
+
+```bash
+mcp-guard-scan tools.json --pin snap.json --schema-log reports/schema_hash_log.jsonl
+python3 scripts/backfill_schema_log.py   # 从 examples/*_tools.json 回填历史 pin 行
+```
+
+日志一行一个工具，固定字段：`ts` / `event` / `tool` / `schema_hash` /
+`prev_schema_hash` / `schema_changed` / `input_schema_hash` / `digest` /
+`prev_digest` / `source`。`event` 取 `pin` / `schema_change` / `digest_change` /
+`unchanged`；回填行用 `ts=UNKNOWN_BACKFILL`，不伪造扫描时间。
+
 ### 能力层：投毒扫描绿不等于工具安全
 
 投毒规则回答「描述有没有试图操纵模型」，不回答「一个诚实的工具能不能杀进程、
