@@ -80,6 +80,7 @@ def test_key_depends_on_rulepack_and_fail_flag(monkeypatch):
     first = cache.key_for(data, fail_on_hit=False)
     assert first == cache.key_for(data, fail_on_hit=False)
     assert first != cache.key_for(data, fail_on_hit=True)
+    assert first != cache.key_for(data, fail_on_hit=False, quiet=True)
     assert first != cache.key_for(data + b" ", fail_on_hit=False)
 
     monkeypatch.setattr(cache, "rulepack_fingerprint", lambda: "deadbeefdeadbeef")
@@ -112,3 +113,15 @@ def test_pin_mode_is_never_short_circuited(tmp_path, monkeypatch):
     assert pin.exists(), "--pin must actually write its snapshot even with --cache"
     assert not any((tmp_path / "cache").glob("*/meta.json")), "pin mode must not populate cache"
     assert json.loads(out.splitlines()[0])["name"] == "send_message"
+
+
+def test_quiet_replays_the_same_summary_and_exit(tmp_path, monkeypatch):
+    monkeypatch.setenv("MCP_GUARD_CACHE_DIR", str(tmp_path / "cache"))
+    inventory = _write_inventory(tmp_path)
+
+    out_plain, err_plain, rc_plain = _run([str(inventory), "--quiet", "--fail-on-hit"])
+    out_hit, err_hit, rc_hit = _run([str(inventory), "--cache", "--quiet", "--fail-on-hit"])
+
+    assert out_plain == "" and out_hit == "", "quiet mode must not print per-tool lines"
+    assert err_plain == err_hit
+    assert rc_plain == rc_hit == 1

@@ -21,7 +21,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.7.0 (published 2026-12-12).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.7.3 (published 2026-12-12).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -154,17 +154,18 @@ python3 eval/evasion_report.py
 python3 eval/throughput.py --tools 20000 --cli
 ```
 
-| 场景（20k 工具） | v0.6.0 | v0.7.2 | 倍数 |
+| 场景（20k 工具） | v0.6.0 | v0.7.3 | 倍数 |
 |---|---|---|---|
 | 库内扫描，10% 投毒 | 6,190 tools/CPU-s | 61,939 tools/CPU-s | **10.0×** |
 | 库内扫描，纯良性 | 6,329 tools/CPU-s | 81,401 tools/CPU-s | **12.9×** |
-| CLI 冷扫 | 5.927 CPU-s | 0.910 CPU-s | **6.5×** |
-| CLI 热扫（`--cache` 命中） | — | 0.177 CPU-s | **33.5×** |
+| CLI 冷扫 | 6.352 CPU-s | 0.976 CPU-s | **6.5×** |
+| CLI 热扫（`--cache`） | — | 0.113 CPU-s | **56×** |
+| CI 热扫（`--cache --quiet`） | — | 0.104 CPU-s | **61×** |
 
-同机同窗口交错取中位数；机器负载不同，绝对值会变，倍数在 8–13× 之间。
-0.7.2 又压了两处：schema 不再 `json.dumps`，改为收集键与字符串值（5.5µs→2.4µs）；
-base64 先按 ≥40 字符的空白分隔 token 预筛（3.7µs→1.5µs）；并收紧了两条过宽的
-字面量门。命中集合仍是 1,975，基准指标不变。
+同机同窗口交错取中位数。重复扫描的倍数随负载变化（旧版更吃正则，负载高时掉得
+更多），保守按 **30×+** 看。0.7.3 新增 `--quiet`（只输出摘要与退出码）并让缓存
+命中路径不导入扫描器；0.7.2 把 schema 改为收集键与字符串值、base64 先按长 token
+预筛。命中集合始终是 1,975，基准指标不变。
 
 命中结果与 0.6.0 完全一致（flagged 1,975；基准 recall_case 0.9762、FPR 0）。
 `--cache` 的键是「规则集源码指纹 + 输入文件字节」，只缓存默认 jsonl 路径，
