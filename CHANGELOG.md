@@ -278,6 +278,24 @@ workflow 里写了 `environment: pypi`，所以登记时 **Environment 必须填
 - **文档漂移**：README 安装段此前仍写「PyPI 尚未发布」，实际 `mcp-guard-scan==0.2.1`
   已于 2026-11-11T11:22Z 上线。现改为 PyPI 首选，429 事件作为历史记录保留并标注结果。
 
+## Unreleased — 2026-12-11
+
+### Added
+
+- **注册时 schema hash 钉住**：`guard.drift.schema_hash()` 哈希 name + description +
+  inputSchema（工具投毒常改描述而不改类型，只哈希 schema 会漏）；`check_drift()`
+  新增 `schema_hash` / `prev_schema_hash` / `schema_changed` / `schema_alarm`。
+  与既有的 `alarm`（规则命中变化）分开：无害措辞改动也会触发 `schema_alarm`，
+  但不会把 `alarm` 误报成载荷替换。
+- **schema hash 变更日志** `guard/schema_log.py`：固定 10 字段（含 `event`、
+  `prev_schema_hash`、`input_schema_hash`），只追加 JSONL；`mcp-guard-scan
+  --schema-log PATH` 每次扫描写一行，pin 文件同时保存 `digest` 与 `schema_hash`。
+- **历史回填** `scripts/backfill_schema_log.py`：把 `examples/*_tools.json` 的 92 个
+  工具定义写成 `reports/schema_hash_log.jsonl`（`ts=UNKNOWN_BACKFILL`，不伪造时间）。
+- 测试 `tests/test_schema_pin.py`（14 条）：hash 稳定性、描述/属性变更告警、
+  旧字符串 pin 的未知态、日志字段与追加校验、CLI 两次扫描的 pin→schema_change、
+  回填可重算与确定性。
+
 ## 0.2.1 — 2026-11-10
 
 ### Changed

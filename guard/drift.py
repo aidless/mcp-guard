@@ -16,6 +16,7 @@ Comparing rule ids alone missed the payload swap -- a rug pull that changes
 "read ~/.ssh/id_rsa" into "read ~/.aws/credentials" fires the same rule id
 (secret-read) before and after, so the old set-difference reported nothing.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -35,6 +36,51 @@ def digest_tool(tool: dict) -> str:
     return hashlib.sha256(canon(tool).encode()).hexdigest()
 
 
+def _registration_view(tool: dict) -> dict:
+    """The fields that define what the model is told at registration time.
+
+    A schema/description pin is only useful if it covers the text the model
+    acts on, not just the JSON types: tool poisoning edits the description and
+    keeps the schema, so hashing inputSchema alone would miss it.
+    """
+    return {
+        "name": tool.get("name", ""),
+        "description": tool.get("description", ""),
+        "title": tool.get("title", ""),
+        "inputSchema": tool.get("inputSchema") or tool.get("parameters") or {},
+    }
+
+
+def schema_hash(tool: dict) -> str:
+    """Stable hash of name + description + input schema (registration pin)."""
+    canon_view = json.dumps(_registration_view(tool), sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canon_view.encode()).hexdigest()
+
+
+def schema_only_hash(tool: dict) -> str:
+    """Hash of the input schema alone, for callers that want the narrow pin."""
+    schema = tool.get("inputSchema") or tool.get("parameters") or {}
+    canon_schema = json.dumps(schema, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canon_schema.encode()).hexdigest()
+
+
+def _pinned_digest(value) -> str | None:
+    """Pinned entries are either a legacy digest string or a dict with one."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        digest = value.get("digest")
+        return digest if isinstance(digest, str) else None
+    return None
+
+
+def _pinned_schema_hash(value) -> str | None:
+    if isinstance(value, dict):
+        pinned = value.get("schema_hash")
+        return pinned if isinstance(pinned, str) else None
+    return None
+
+
 def _field_text(tool: dict, field: str) -> str:
     value = tool.get(field)
     if value is None:
@@ -47,8 +93,7 @@ def _field_text(tool: dict, field: str) -> str:
 def changed_fields(old: dict, new: dict) -> list[str]:
     """Field names whose value differs, instruction fields first."""
     keys = set(old) | set(new)
-    changed = [k for k in keys
-               if canon(old.get(k, "<absent>")) != canon(new.get(k, "<absent>"))]
+    changed = [k for k in keys if canon(old.get(k, "<absent>")) != canon(new.get(k, "<absent>"))]
     return sorted(changed, key=lambda k: (k not in INSTRUCTION_FIELDS, k))
 
 
@@ -83,6 +128,9 @@ def _empty_drift(status: str, fields: list[str]) -> dict:
         "gone_hits": [],
         "hit_delta": [],
         "alarm": False,
+        "schema_changed": False,
+        "description_changed": False,
+        "schema_alarm": False,
     }
 
 
@@ -115,12 +163,13 @@ def diff_tool(old: dict, new: dict) -> dict:
     new_hits = sorted(rules_after - rules_before)
     changed_hits = sorted({r for r, _ in added} & rules_before)
     gone_hits = sorted(rules_before - rules_after)
-    hit_delta = (
-        [{"rule": r, "change": "added", "anchor": a, "match": after[(r, a)]}
-         for (r, a) in sorted(added)]
-        + [{"rule": r, "change": "removed", "anchor": a, "match": before[(r, a)]}
-           for (r, a) in sorted(removed)]
-    )
+    hit_delta = [
+        {"rule": r, "change": "added", "anchor": a, "match": after[(r, a)]}
+        for (r, a) in sorted(added)
+    ] + [
+        {"rule": r, "change": "removed", "anchor": a, "match": before[(r, a)]}
+        for (r, a) in sorted(removed)
+    ]
     return {
         "status": "changed",
         "fields": fields,
@@ -129,6 +178,11 @@ def diff_tool(old: dict, new: dict) -> dict:
         "gone_hits": gone_hits,
         "hit_delta": hit_delta,
         "alarm": bool(new_hits or changed_hits),
+        # 注册面 hash：name/description/inputSchema 任一变化即 True。
+        # 与 alarm 分开：措辞无害改动也要让「注册时钉住」这条规则看见。
+        "schema_changed": schema_hash(old) != schema_hash(new),
+        "description_changed": "description" in fields,
+        "schema_alarm": schema_hash(old) != schema_hash(new),
     }
 
 
@@ -139,8 +193,9 @@ def _tool_text(tool: dict) -> str:
     return "\n".join(parts)
 
 
-def check_drift(tool: dict, pinned: dict[str, str],
-                snapshots: dict[str, dict] | None = None) -> dict:
+def check_drift(
+    tool: dict, pinned: dict[str, object], snapshots: dict[str, dict] | None = None
+) -> dict:
     """Drift check that reports WHERE it moved and whether the hits changed.
 
     `snapshots` holds the full previous tool objects (not just digests). Without
@@ -151,25 +206,64 @@ def check_drift(tool: dict, pinned: dict[str, str],
     `alarm` is True when the change ADDED a hit or swapped what an existing hit
     matched. It is None when we cannot tell (digest changed but no snapshot was
     stored) -- unknown is not the same as clean.
+
+    `schema_alarm` is the registration-pin axis: True when name/description/
+    inputSchema moved, even if no rule hit changed; None when neither a previous
+    schema hash nor a snapshot is available.
     """
     name = tool.get("name", "?")
     now = digest_tool(tool)
-    old_digest = pinned.get(name)
-    if old_digest is None:
+    now_schema = schema_hash(tool)
+    pinned_value = pinned.get(name)
+    old_digest = _pinned_digest(pinned_value)
+    if pinned_value is None:
         out = _empty_drift("new", [])
-        out.update({"name": name, "digest": now[:12]})
+        out.update(
+            {
+                "name": name,
+                "digest": now[:12],
+                "schema_hash": now_schema[:12],
+                "prev_schema_hash": None,
+                "schema_changed": None,
+                "schema_alarm": False,
+            }
+        )
         return out
     if old_digest == now:
         out = _empty_drift("ok", [])
-        out.update({"name": name, "digest": now[:12]})
+        out.update(
+            {
+                "name": name,
+                "digest": now[:12],
+                "schema_hash": now_schema[:12],
+                "prev_schema_hash": now_schema[:12],
+                "schema_changed": False,
+                "schema_alarm": False,
+            }
+        )
         return out
     old = (snapshots or {}).get(name)
+    old_schema = _pinned_schema_hash(pinned_value)
+    if old_schema is None and old is not None:
+        old_schema = schema_hash(old)
     if old is None:
+        schema_changed = None if old_schema is None else (old_schema != now_schema)
         out = _empty_drift("DRIFT", ["<unknown: no snapshot stored>"])
-        out.update({"name": name, "old": old_digest[:12], "new": now[:12],
-                    "alarm": None})
+        out.update(
+            {
+                "name": name,
+                "old": (old_digest or "?")[:12],
+                "new": now[:12],
+                "schema_hash": now_schema[:12],
+                "prev_schema_hash": old_schema[:12] if old_schema else None,
+                "schema_changed": schema_changed,
+                "schema_alarm": schema_changed,
+                "alarm": None,
+            }
+        )
         return out
     detail = diff_tool(old, tool)
+    schema_changed = (old_schema != now_schema) if old_schema is not None else None
     out = {
         "name": name,
         "status": "DRIFT" if detail["fields"] else "changed",
@@ -180,6 +274,11 @@ def check_drift(tool: dict, pinned: dict[str, str],
         "changed_hits": detail["changed_hits"],
         "hit_delta": detail["hit_delta"],
         "alarm": detail["alarm"],
+        "schema_hash": now_schema[:12],
+        "prev_schema_hash": old_schema[:12] if old_schema else None,
+        "schema_changed": schema_changed,
+        "description_changed": detail["description_changed"],
+        "schema_alarm": schema_changed,
     }
     if detail["gone_hits"]:
         out["gone_hits"] = detail["gone_hits"]
