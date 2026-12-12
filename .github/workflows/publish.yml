@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --quiet --require-hashes -r requirements.build.lock
-          if ls pyproject.toml setup.py setup.cfg >/dev/null 2>&1; then
+          if [ -f pyproject.toml ] || [ -f setup.py ] || [ -f setup.cfg ]; then
             python -m build --sdist --wheel --outdir dist/
           else
             echo "no packaging metadata; skipping build"
