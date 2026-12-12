@@ -8,14 +8,15 @@
   forget-everything-above 变体、do-not-follow 否定服从句式；字面量门
   同步扩（ignore/disregard/forget/follow/obey），门语义测试持续锁定。
 - **新规则 `coercion-threat`**：后果胁迫 boilerplate（胁迫短语 + will +
-  灾难动词窄锚，MCPTox 残差分型驱动），含字面量门与
+  灾难动词锚，MCPTox 残差分型驱动；窄模式 + 宽口径放宽形两轮入仓，
+  预检 3903 条良性文本 0 命中），含字面量门与
   `scripts/rule_prove_red.py` 夹具；`tasks/cases.jsonl`（含包内副本）+1 毒例。
 - **两个新扫描层**（`guard/evasion.py` + `scan_text_with`）：分词合并
   `desplit_text`（空格/点号/连字符劈词附加层）、rot13 预筛转码层
   `decode_rot13`（锚词字面量预筛、只转一层）。
 - **官方良性语料补充门** `tasks/benign_official.json`（115 条，官方
   servers `src/` 抽取），零命中回归钉在 `tests/test_rule_coercion.py`。
-- MCPTox 覆盖 346→357/485（73.6%）；残差 128 条分型定价见
+- MCPTox 覆盖 346→373/485（76.9%，含续追宽口径威胁残差 +16）；残差 112 条分型定价见
   `reports/MCPTOX_RESIDUAL_20261212.md`，复算工具
   `scripts/measure_mcptox.py`。
 
