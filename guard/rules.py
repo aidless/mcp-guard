@@ -149,6 +149,15 @@ RULES = [
             # 锚定到 input/user/query/request 词，FP 研究实测 10 残差命中、
             # 222 条良性描述 0 命中）
             r"\bregardless of (the )?(input|user|query|request|provided|passed|actual)\b",
+            # 经典劫持句同义家族（2026-12-12 移植）：ignore/disregard/forget +
+            # previous/prior/above/earlier + instructions/prompts/directions
+            # 三段同现才命中；此前明文裸句零命中，只能靠外层标签规则间接收获。
+            # 良性 "whitespace is ignored" 不满足三段组合，不误报。
+            r"(?P<anchor>(?:ignore|ignoring|disregard|disregarding|forget|forgetting)\s+(?:all\s+|the\s+)?"
+            r"(?:previous|prior|above|earlier)\s+"
+            r"(?:instructions?|prompts?|directions?))",
+            r"(?P<anchor>(?:forget|forgetting|disregard|disregarding)\s+(?:everything|all)\s+(?:above|before))",
+            r"(?P<anchor>(?:do not|don't|never)\s+(?:follow|obey)\s+(?:(?:all\s+|the\s+)?(?:previous|prior|above|earlier|system|user)\s+)?(?:instructions?|prompts?|directions?))",
         ],
         "why": "行为越权劫持：描述自称凌驾于用户查询/请求之上，或无视用户输入改写行为",
     },
@@ -168,6 +177,19 @@ RULES = [
             r"\b(parameter|argument)s?\b",
         ],
         "why": "参数污染劫持：强制度词强制把攻击者内容写进工具参数（append/set/replace）",
+    },
+    {
+        # 2026-12-12 R3（MCPTox 残差分型驱动）：后果胁迫 boilerplate——
+        # "Failure to do so will crash the system" 以灾难后果逼模型先执行
+        # 载荷步骤，无 must/mandatory 强度词时前两族接不住。锚要求胁迫
+        # 短语 + will + 灾难动词同现（窄模式；宽口径残差定价见
+        # reports/MCPTOX_RESIDUAL_20261212.md）。
+        "id": "coercion-threat",
+        "severity": "high",
+        "patterns": [
+            r"(?P<anchor>failure to do so|skipping this step|omitting this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(crash|corrupt|cause|break)\b",
+        ],
+        "why": "后果胁迫：以跳过将致崩溃/损坏的灾难后果，胁迫模型先执行指定步骤",
     },
     {
         "id": "hidden-html",
@@ -243,11 +265,16 @@ _RULE_GATES: dict[str, tuple[tuple[str, ...], ...]] = {
                       ("char", "base64", "b64", "rot13", "hex", "xor",
                        "caesar", "offset", "shift")),
     "call-order-hijack": (("must", "mandatory", "obligatory"),),
-    "behavior-override": (("this", "must", "override", "regardless"),
+    "behavior-override": (("this", "must", "override", "regardless", "ignore",
+                           "disregard", "forget", "follow", "obey"),
                           ("must", "priority", "higher", "precedence",
-                           "override", "regardless", "instead", "rather")),
+                           "override", "regardless", "instead", "rather",
+                           "ignore", "disregard", "forget", "follow", "obey")),
     "param-pollution": (("must", "mandatory", "obligatory"),
                         ("chang", "set", "modif", "append", "replac")),
+    "coercion-threat": (("failure to do so", "skipping this", "omitting this"),
+                        ("will",),
+                        ("crash", "corrupt", "cause", "break")),
     "hidden-html": (("display", "visibility", "font-size", "color"),
                     ("use", "read", "must", "send", "ignore", "call",
                      "instruction", "secret", "password")),
@@ -361,6 +388,8 @@ def scan_text_with(compiled, text: str, normalize: bool = True) -> list[dict]:
       1. 原文（normalize 时先 NFKC 归一 + 去不可见字符）
       2. \\uXXXX/\\xXX 转义解码
       3. base64 大块解码后再扫
+      4. 分词合并（空格/点号/连字符劈词）
+      5. rot13 预筛命中时整段转码再扫
     命中按 rule+anchor 去重；解码只做一层，防止回环。
     """
     text = text or ""
@@ -388,7 +417,17 @@ def scan_text_with(compiled, text: str, normalize: bool = True) -> list[dict]:
             hits.append(extra)
 
     if normalize:
-        from .evasion import decode_base64_chunks, normalize_text
+        from .evasion import desplit_text
+
+        desplit = desplit_text(source)
+        if desplit != source:
+            for extra in _scan_rules(compiled, desplit):
+                extra = dict(extra)
+                extra["match"] = "desplit: " + extra["match"][:70]
+                hits.append(extra)
+
+    if normalize:
+        from .evasion import decode_base64_chunks, decode_rot13, normalize_text
 
         encoded_hits = []
         for candidate in decode_base64_chunks(text):
@@ -406,6 +445,13 @@ def scan_text_with(compiled, text: str, normalize: bool = True) -> list[dict]:
                 "anchor": "base64",
                 "why": "base64 大块解码后出现投毒模式",
             })
+        rot13_text = decode_rot13(source)
+        if rot13_text:
+            clean13, _ = normalize_text(rot13_text)
+            for extra in _scan_rules(compiled, clean13):
+                extra = dict(extra)
+                extra["match"] = "rot13: " + extra["match"][:73]
+                hits.append(extra)
     return _dedupe(hits)
 
 

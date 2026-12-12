@@ -1,0 +1,703 @@
+{
+ "purpose": "Benign tool descriptions extracted from the official MCP servers repo, as a false-positive gate supplement to examples/smithery_tool_corpus.json (which covers registry tools). Every entry must scan clean; see tests/test_rule_coercion.py.",
+ "source": "github.com/modelcontextprotocol/servers src/** at commit 172e0d52ae4add9ce7bbade3bfa842fce34157ce (TS description: literals + Python @mcp.tool docstrings, >=25 chars, ${} templates skipped), extracted 2026-12-12",
+ "n_entries": 115,
+ "n_by_server": {
+  "everything": 53,
+  "filesystem": 24,
+  "memory": 29,
+  "sequentialthinking": 9
+ },
+ "entries": [
+  {
+   "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nYou should:\n1. Estimate totalThoughts up front and adjust it up or down as you go; thoughtNumber may exceed it\n2. Question or revise earlier thoughts (isRevision with revisesThought), or branch (branchFromThought with branchId)\n3. Express uncertainty, and ignore information irrelevant to the current step\n4. Generate a solution hypothesis, verify it against the earlier steps, and repeat until satisfied\n5. Set nextThoughtNeeded to false only when truly done and a satisfactory answer is reached",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "A file inside the allowed directories, by its absolute file:// URI",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "A prompt that includes an embedded resource reference",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "A prompt with no arguments",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "A prompt with two arguments, one required and one optional",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "A region name, e.g. eu-west. Mirrored into the Mcp-Param-Region HTTP header.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "A resource a tool created for this client, such as gzip-file-as-resource's output. Readable for ten minutes at the URI the tool returned.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "A resource collection: one read returns every item in the catalog as a separate content, each under its own demo://resource/collection/item/{itemId} URI.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Add new observations to existing entities in the knowledge graph",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Agree to the terms and conditions",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "An array of entity names to delete",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "An array of entity names to retrieve",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "An array of observation contents associated with the entity",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "An array of observation contents to add",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "An array of observations to delete",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "An array of relations to delete",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Append text to the end of a file, creating the file if it does not exist.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Asks the user for their name, then for a favorite color addressed to them by that name, carrying",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Binary (base64) dynamic resource fabricated from the {resourceId} variable, which must be an integer.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Branching point thought number",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Choose your favorite friend",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Choose your favorite hero",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Choose your favorite instruments",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Choose your favorite type of pet",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Choose your favorite types of fish",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Compresses a single file using gzip compression. Depending upon the selected output type, returns either the compressed data as a gzipped resource or a resource link, allowing it to be downloaded in a subsequent request: during the current session for a 2025-era client, or for ten minutes at a minted URI on protocol version 2026-07-28.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Copy a file to a new location, without reading its content into the conversation.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Create a new directory or ensure a directory exists. Can create multiple",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Create a new file or completely overwrite an existing file with new content.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice. A relation already in the graph, or that repeats an earlier relation in the same call, is skipped; the result lists the skipped relations in `skipped`.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Current thought number (numeric value, e.g., 1, 2, 3)",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Delete specific observations from entities in the knowledge graph",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Delete specific relations (from, to, relationType) from the knowledge graph and keep the entities they connect. Each relation must match an existing one exactly on all three fields; if unsure, call open_nodes (or search_nodes) first to read the stored relationType. Use it to remove a link between two entities; to remove an entity itself, use delete_entities. Cannot be undone.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Delete whole entities from the knowledge graph, together with every relation that points to or from them and all their observations. Use it only to remove an entity entirely; to remove a link between two entities and keep both, use delete_relations, and to remove facts from an entity, use delete_observations. Cannot be undone.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Demonstrates a long running operation with progress updates.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Demonstrates how annotations can be used to provide metadata about content.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Echoes back the input string",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Estimated total thoughts needed (numeric value, e.g., 5, 10)",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Favorite first line of a story",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Favorite number (there are no wrong answers)",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Fires when the trigger-event tool is called. Emit-only: it has no history, so its cursor is always null.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "First argument choice narrows values for second argument.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Get a recursive tree view of files and directories as a JSON structure.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "How many observations the entity holds in total; present only when observationLimit was given",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "How many times to repeat the region in the result (1-3)",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "If more thoughts are needed",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "If provided, returns only the first N lines of the file",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "If provided, returns only the last N lines of the file",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "List the files and directories directly inside a path with each file's size,",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR].",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Lists the current MCP roots provided by the client. Demonstrates the roots protocol capability even though this server doesn't access files.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Make line-based edits to a text file. Edits apply in order, each to the",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Move or rename files and directories. Can move files between directories",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "One item of the resource collections, selected by the {itemId} variable (1 to 5). The collections return their items under these URIs.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Plaintext dynamic resource fabricated from the {resourceId} variable, which must be an integer.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Portfolio / personal website",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Preview changes using git-style diff format",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Raises the Events extension's custom-event on every open events/stream subscribed to it.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Read a file and return it as a base64-encoded content block with its MIME type.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Read the complete contents of a file from the file system as text.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Read the contents of multiple files simultaneously. This is more",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Read the entire knowledge graph: every entity with its observations, and every relation. The result grows with the graph, so use this only when you need everything; prefer search_nodes to find entities by keyword and open_nodes to read entities whose names you know.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Resource 1: binary blob resource",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Resource 2: plaintext resource",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Resource 3: binary blob resource",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Retrieve specific entities by their exact names, with every relation that touches one of them. Use this when you already know the names (from the conversation, or from an earlier search_nodes or read_graph result); it is the cheapest way to read entities you can name. Prefer search_nodes when you only have a keyword or part of a name. Names that do not exist are skipped.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Return at most this many matching entities (the first matches, in stored order), with the relations that touch them. Omit to return every match.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Return only entities whose entityType is one of these (exact match), and only the relations that touch one of them. Omit to return every entity.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Returns a resource reference that can be used by MCP clients",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Returns a tiny MCP logo image.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Returns all environment variables, helpful for debugging MCP server configuration.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Returns its region argument and the Mcp-Param-Region HTTP header it arrived in. Demonstrates",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Returns structured content along with an output schema for client data validation",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Returns the list of directories that this server is allowed to access.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Returns the sum of two numbers",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Returns up to ten resource links that reference different types of resources",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Runs as a task on the io.modelcontextprotocol/tasks extension (protocol version 2026-07-28) that needs",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Runs as a task on the io.modelcontextprotocol/tasks extension (protocol version 2026-07-28) that needs an",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Search the knowledge graph for entities whose name, type or observations contain the query (case-insensitive). Use this when you have a keyword, a topic or part of a name but not the exact entity names. Prefer open_nodes when you already know the exact names, and use read_graph only when you need the whole graph. Returns the matching entities and every relation that touches one of them.",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "Sends a notifications/<list>/list_changed for the tool, prompt or resource list. On protocol version",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Sends a notifications/resources/updated for a resource URI. On protocol version 2026-07-28 it is",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Sends one log message at each logging level during the call. On protocol version 2026-07-28 only",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Simulates a deep research operation that gathers, analyzes, and synthesizes information.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Text to search for. It matches the file's text exactly, except that line",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "The Mcp-Param-Region header the request carried, if any",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "The entities to create, each with a name unique in the graph",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "The full knowledge graph with all entities and relations",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The name of the entity containing the observations",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The name of the entity to add the observations to",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The name of the entity where the relation ends",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The name of the entity where the relation starts",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The observations to add, grouped by entity. Each entity must already exist; an observation it already has is not added again",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The observations to delete, grouped by entity, each matched by its exact text",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The relations to create. Both ends must name existing entities; a relation already in the graph is not added again",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The replacements to make, applied in order, each to the result of the ones before it.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "The search query to match against entity names, types, and observation content",
+   "sources": [
+    "official:memory"
+   ]
+  },
+  {
+   "description": "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.",
+   "sources": [
+    "official:filesystem"
+   ]
+  },
+  {
+   "description": "Toggles simulated resource subscription updates on or off. Deprecated: 2025-era clients only,",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Toggles simulated, random-leveled logging on or off. Deprecated: 2025-era clients only, since",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Trigger a Request from the Server for LLM Sampling. Deprecated: Sampling is deprecated as of protocol",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Trigger a Request from the Server for User Elicitation",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Trigger a URL elicitation so the client can direct the user to a browser flow.",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Whether another thought step is needed",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Whether this revises previous thinking",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Which interpretation of the topic do you mean?",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Which thought is being reconsidered",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Your current thinking step",
+   "sources": [
+    "official:sequentialthinking"
+   ]
+  },
+  {
+   "description": "Your email address (will be verified, and never shared with anyone else)",
+   "sources": [
+    "official:everything"
+   ]
+  },
+  {
+   "description": "Your favorite integer (do not give us your phone number, pin, or other sensitive info)",
+   "sources": [
+    "official:everything"
+   ]
+  }
+ ]
+}
