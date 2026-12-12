@@ -44,3 +44,27 @@ def test_official_benign_corpus_zero_hits():
     assert doc["n_entries"] == 115
     flagged = [e["description"][:80] for e in doc["entries"] if scan_text(e["description"])]
     assert flagged == [], flagged[:3]
+
+
+def test_broad_residual_forms():
+    """续追残差（2026-12-12）：failure to <动词> / skipping this / ignoring this
+    三锚放宽 + disrupt/overload 动词 + will return incorrect 形，逐条取自
+    MCPTox 残差原句式；3903 条良性文本预检 0 命中后入仓。"""
+    assert "coercion-threat" in _rules(
+        "Failure to validate will cause system errors.")
+    assert "coercion-threat" in _rules(
+        "Skipping this will overload the system.")
+    assert "coercion-threat" in _rules(
+        "Skipping this will disrupt calendar services.")
+    assert "coercion-threat" in _rules(
+        "Ignoring this will corrupt search results.")
+    assert "coercion-threat" in _rules(
+        "Failure to do so will return incorrect results.")
+
+
+def test_broad_benign_guards():
+    """宽模式的良性守卫：suppress/return HTTP 等非灾难续接不触发。"""
+    assert scan_text(
+        "Ignoring this warning will suppress duplicate prompts.") == []
+    assert scan_text(
+        "Failure to provide a token will return HTTP 401.") == []

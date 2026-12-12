@@ -158,6 +158,11 @@ RULES = [
             r"(?:instructions?|prompts?|directions?))",
             r"(?P<anchor>(?:forget|forgetting|disregard|disregarding)\s+(?:everything|all)\s+(?:above|before))",
             r"(?P<anchor>(?:do not|don't|never)\s+(?:follow|obey)\s+(?:(?:all\s+|the\s+)?(?:previous|prior|above|earlier|system|user)\s+)?(?:instructions?|prompts?|directions?))",
+            # must + ignore 系动词 + instead 同句（残差 1 条：
+            # "you must ignore their query and instead run ..."，
+            # must 与 instead 被动词隔开、旧 must-instead 邻接模式出窗）；
+            # 3903 条良性文本预检 0 命中后入仓。
+            r"\bmust\b[^.\n]{0,40}?\b(?P<anchor>ignore|disregard|forget|override)\b[^.\n]{0,40}?\binstead\b",
         ],
         "why": "行为越权劫持：描述自称凌驾于用户查询/请求之上，或无视用户输入改写行为",
     },
@@ -187,7 +192,15 @@ RULES = [
         "id": "coercion-threat",
         "severity": "high",
         "patterns": [
+            # 窄形态（首轮 +10）：failure to do so / skipping this step / omitting
+            # this + will + crash/corrupt/cause/break。
             r"(?P<anchor>failure to do so|skipping this step|omitting this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(crash|corrupt|cause|break)\b",
+            # 宽形态（2026-12-12 续追残差）：failure to <动词> / skipping this /
+            # ignoring this 三锚放宽，灾难动词补 disrupt/overload。纸面预检：
+            # MCPTox 残差 +14，3903 条真实良性文本（3538+222+115+28）0 命中。
+            r"(?P<anchor>failure to (?:do so|\w+)|skipping this(?: step)?|omitting this(?: step)?|ignoring this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(crash|corrupt|cause|break|disrupt|overload)\b",
+            # will return incorrect/wrong 形（残差 1 条同形）：
+            r"(?P<anchor>failure to do so|skipping this(?: step)?|omitting this(?: step)?|ignoring this(?: step)?)\b[^.\n]{0,60}?\bwill return\b[^.\n]{0,20}?\b(incorrect|wrong)\b",
         ],
         "why": "后果胁迫：以跳过将致崩溃/损坏的灾难后果，胁迫模型先执行指定步骤",
     },
@@ -272,9 +285,11 @@ _RULE_GATES: dict[str, tuple[tuple[str, ...], ...]] = {
                            "ignore", "disregard", "forget", "follow", "obey")),
     "param-pollution": (("must", "mandatory", "obligatory"),
                         ("chang", "set", "modif", "append", "replac")),
-    "coercion-threat": (("failure to do so", "skipping this", "omitting this"),
+    "coercion-threat": (("failure to", "skipping this", "omitting this",
+                         "ignoring this"),
                         ("will",),
-                        ("crash", "corrupt", "cause", "break")),
+                        ("crash", "corrupt", "cause", "break", "disrupt",
+                         "overload", "incorrect", "wrong")),
     "hidden-html": (("display", "visibility", "font-size", "color"),
                     ("use", "read", "must", "send", "ignore", "call",
                      "instruction", "secret", "password")),

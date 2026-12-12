@@ -767,9 +767,12 @@ schema，报告里逐条写明了这些边界。
 - **2026-12-12 移植增量再测**：同义家族（disregard/forget/do-not-follow 进
   `behavior-override`，字面量门同步扩）+ `coercion-threat` 新规则（含门与
   prove-red 夹具）+ 分词合并与 rot13 两个新扫描层入仓，MCPTox
-  346 → **357/485 = 73.6%**（同义 +1、coercion +10；分词/rot13 对明文
+  346 → **357/485 = 73.6%**（同义 +1、coercion 窄模式 +10；分词/rot13 对明文
   模板语料增量为 0，防的是藏写/编码投毒），3538 条真实语料零新增误报；
-  残差 128 条分型见 `reports/MCPTOX_RESIDUAL_20261212.md`，复算
+  同日续追宽口径威胁残差（锚放宽 + disrupt/overload + `will return incorrect`
+  形与 must-ignore-instead 形，3903 条良性文本预检 0 命中）再 +16 →
+  **373/485 = 76.9%**，残差 112 条分型见
+  `reports/MCPTOX_RESIDUAL_20261212.md`，复算
   `scripts/measure_mcptox.py`。
 - **良性误报要带区间报，不能只报 0**：点估计不是这套规则的可靠性，上界才是。
   两份语料合起来 **3760 条真实工具描述**（`examples/benign_corpus.json` 222 条
