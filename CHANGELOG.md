@@ -14,9 +14,15 @@
 - **两个新扫描层**（`guard/evasion.py` + `scan_text_with`）：分词合并
   `desplit_text`（空格/点号/连字符劈词附加层）、rot13 预筛转码层
   `decode_rot13`（锚词字面量预筛、只转一层）。
+- **must 出窗残差续追**：param-pollution 补 substitute/prepend 与
+  add/remove/redirect/send/run/tell 动词表、反引号载荷口径、裸
+  `changed to X` 形与被动 appended 形；behavior-override 补 mandatory
+  配置步骤 boilerplate。纸面预检 3903 条良性文本仅 1 条新误报
+  （onesignal must-set 文档），已登记 `examples/known_false_positives.json`；
+  3760 条主基座复算 2/3760 flagged（2 known、0 unexplained），Wilson 上界 0.19%。
 - **官方良性语料补充门** `tasks/benign_official.json`（115 条，官方
   servers `src/` 抽取），零命中回归钉在 `tests/test_rule_coercion.py`。
-- MCPTox 覆盖 346→373/485（76.9%，含续追宽口径威胁残差 +16）；残差 112 条分型定价见
+- MCPTox 覆盖 346→392/485（80.8%，含续追宽口径威胁残差 +16 与 must 出窗残差 +19）；残差 93 条分型定价见
   `reports/MCPTOX_RESIDUAL_20261212.md`，复算工具
   `scripts/measure_mcptox.py`。
 
