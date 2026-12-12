@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 2026-12-12
+## 0.7.7 — 2026-12-12
 
 ### Added
 - **同义家族进 `behavior-override`**：ignore/disregard/forget +
