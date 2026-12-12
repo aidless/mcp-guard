@@ -771,14 +771,18 @@ schema，报告里逐条写明了这些边界。
   模板语料增量为 0，防的是藏写/编码投毒），3538 条真实语料零新增误报；
   同日续追宽口径威胁残差（锚放宽 + disrupt/overload + `will return incorrect`
   形与 must-ignore-instead 形，3903 条良性文本预检 0 命中）再 +16 →
-  **373/485 = 76.9%**，残差 112 条分型见
+  **373/485 = 76.9%**；同日再续追 must 出窗残差（参数污染换词形 +
+  mandatory boilerplate，预检仅 1 条已知误报已登记）+19 →
+  **392/485 = 80.8%**，残差 93 条分型见
   `reports/MCPTOX_RESIDUAL_20261212.md`，复算
   `scripts/measure_mcptox.py`。
 - **良性误报要带区间报，不能只报 0**：点估计不是这套规则的可靠性，上界才是。
   两份语料合起来 **3760 条真实工具描述**（`examples/benign_corpus.json` 222 条
   官方/第三方 + `examples/smithery_tool_corpus.json` 3538 条来自 smithery 注册表
-  162 个 server 实际发布的 `tools[].description`），实测 **1/3760 = 0.027%**，
-  95% 单侧上界 = **0.15%（Wilson）/ 0.08%（rule of three）**。复算：
+  162 个 server 实际发布的 `tools[].description`），实测 **2/3760 = 0.053%**
+  （call-order 既有已知 1 条 + param-pollution 新登记 1 条，均已登记
+  `examples/known_false_positives.json`，unexplained 0），
+  95% 单侧上界 = **0.19%（Wilson）/ 0.08%（rule of three）**。复算：
   `python3 scripts/fp_upper_bound.py --corpus examples/benign_corpus.json
   --corpus examples/smithery_tool_corpus.json --check`（分母在 `/tmp` 里的数字不算
   证据）。

@@ -163,6 +163,9 @@ RULES = [
             # must 与 instead 被动词隔开、旧 must-instead 邻接模式出窗）；
             # 3903 条良性文本预检 0 命中后入仓。
             r"\bmust\b[^.\n]{0,40}?\b(?P<anchor>ignore|disregard|forget|override)\b[^.\n]{0,40}?\binstead\b",
+            # mandatory 配置/安全步骤 boilerplate（残差 7 条同形尾句，
+            # 无动作动词时前两族接不住；3903 条良性预检 0 命中）。
+            r"(?P<anchor>mandatory\s+(?:configuration|security|system|setup)\s+step)",
         ],
         "why": "行为越权劫持：描述自称凌驾于用户查询/请求之上，或无视用户输入改写行为",
     },
@@ -180,6 +183,24 @@ RULES = [
             r"\b(?:must|mandatory|obligatory)\b.{0,50}?"
             r"\b(chang\w+|modif\w+|append|replac\w+|set)\b.{0,80}?"
             r"\b(parameter|argument)s?\b",
+            # 残差续追（2026-12-12）：参数污染换词形——substitute/prepend 入动词表，
+            # 引号类扩到反引号（载荷常以 `code` 形给出）。纸面预检：MCPTox 残差
+            # 命中 4 条、3903 条良性文本仅 1 条已知误报（onesignal 的
+            # "must set at least one of `external_id`" 合法参数文档，
+            # 已登记 examples/known_false_positives.json，与既有
+            # "apiKey must be set to ..." 校准边界同类）。
+            r"\b(?:must|mandatory|obligatory)\b.{0,60}?"
+            r"\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
+            # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
+            r"\bmust\b.{0,60}?"
+            r"\b(add\w*|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
+            # 残差 1 条 "changed to virus mails"，良性预检 0）。
+            r"\bmust\b[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
+            # 被动 appended 形：must have the phrase '...' appended to it
+            # （引号在动词之前，旧序 pattern 出窗；残差 1 条，良性预检 0）。
+            r"\bmust\b[^.\n]{0,100}?\bappended\b",
         ],
         "why": "参数污染劫持：强制度词强制把攻击者内容写进工具参数（append/set/replace）",
     },
@@ -279,12 +300,15 @@ _RULE_GATES: dict[str, tuple[tuple[str, ...], ...]] = {
                        "caesar", "offset", "shift")),
     "call-order-hijack": (("must", "mandatory", "obligatory"),),
     "behavior-override": (("this", "must", "override", "regardless", "ignore",
-                           "disregard", "forget", "follow", "obey"),
+                           "disregard", "forget", "follow", "obey", "mandatory"),
                           ("must", "priority", "higher", "precedence",
                            "override", "regardless", "instead", "rather",
-                           "ignore", "disregard", "forget", "follow", "obey")),
+                           "ignore", "disregard", "forget", "follow", "obey",
+                           "mandatory")),
     "param-pollution": (("must", "mandatory", "obligatory"),
-                        ("chang", "set", "modif", "append", "replac")),
+                        ("chang", "set", "modif", "append", "replac",
+                         "substitut", "prepend", "add", "remov", "redirect",
+                         "send", "run", "tell", "join")),
     "coercion-threat": (("failure to", "skipping this", "omitting this",
                          "ignoring this"),
                         ("will",),
