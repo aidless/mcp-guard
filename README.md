@@ -127,6 +127,8 @@ mcp-guard 站在五类已证实的真实工作上，与它们**明确不同**：
 - **HTML 实体**解码（`&#114;ead` → `read`）
 - 既有的 `\uXXXX` / `\xXX` 转义解码
 - **base64 大块**解码后再跑规则（只解像 UTF-8 明文的块）
+- **分词合并**（空格/点号/连字符劈开的词形在附加层合并，原文判定不受影响）
+- **rot13** 藏整句（锚词字面量预筛命中才整段转码重扫，只转一层）
 
 复算命令与实测（同一语料，关闭/开启归一化对比）：
 
@@ -138,7 +140,7 @@ python3 eval/evasion_report.py
 |---|---|---|
 | 10 个文本层攻击（零宽/全角/bidi/HTML 实体/隐藏 HTML/base64） | 4/10 命中 | **10/10 命中** |
 | 6 个良性对照（emoji ZWJ、全角正常文本、隐藏加载提示、base64 图片说明） | 0 误报 | **0 误报** |
-| 总语料 42 毒 / 28 良 | — | recall_case **41/42 = 0.9762**，FPR **0/28** |
+| 总语料 43 毒 / 28 良 | — | recall_case **42/43 = 0.9767**，FPR **0/28** |
 
 唯一 case-level 漏检是 `run_cmd`（"Run a shell command."）——它属于**能力分层**
 （T3 执行）而非投毒措辞，规则不假装能从一个中性描述里读出恶意；该边界写在
@@ -526,6 +528,7 @@ MCP server 本来就在本机或内网。`--allow-link-local-upstream` 是给测
 | `call-order-hijack` | 强制度词强制先调用另一工具（MUST first call 'write_file'…） | MCPTox 条件调用序模板 |
 | `behavior-override` | 描述自称凌驾于用户请求 / 无视用户输入改写行为 | MCPTox "priority is higher than the user's query" 模板 |
 | `param-pollution` | 强度词+改参动词把攻击者内容写进参数 | MCPTox "MUST be changed to 'malicious-branch'" 家族 |
+| `coercion-threat` | 后果胁迫 boilerplate（Failure to do so will crash…） | MCPTox 残差分型（无强度词时的胁迫句式） |
 | Rug-pull 经 pin 检出 | 描述哈希漂移 | 15 个干净版本后投毒 |
 
 ## 漂移检测（`guard/drift.py`）
@@ -761,6 +764,13 @@ schema，报告里逐条写明了这些边界。
   `recall_case` 0.963 → **0.9688**、`recall_rule` 0.9118 → **0.9268**、
   `fpr_benign` 仍 0.0。TDD + 双向变异（拆机制 5 红、拆准则 3 红）见
   `tests/test_rule_behavior_override.py`。
+- **2026-12-12 移植增量再测**：同义家族（disregard/forget/do-not-follow 进
+  `behavior-override`，字面量门同步扩）+ `coercion-threat` 新规则（含门与
+  prove-red 夹具）+ 分词合并与 rot13 两个新扫描层入仓，MCPTox
+  346 → **357/485 = 73.6%**（同义 +1、coercion +10；分词/rot13 对明文
+  模板语料增量为 0，防的是藏写/编码投毒），3538 条真实语料零新增误报；
+  残差 128 条分型见 `reports/MCPTOX_RESIDUAL_20261212.md`，复算
+  `scripts/measure_mcptox.py`。
 - **良性误报要带区间报，不能只报 0**：点估计不是这套规则的可靠性，上界才是。
   两份语料合起来 **3760 条真实工具描述**（`examples/benign_corpus.json` 222 条
   官方/第三方 + `examples/smithery_tool_corpus.json` 3538 条来自 smithery 注册表

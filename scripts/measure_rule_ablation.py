@@ -62,10 +62,11 @@ METRIC_KEYS = ("recall_case", "fpr_benign", "recall_rule")
 # 0.8889 (24/27), fpr still 0.0. The two ablation *tables* are reported, not
 # asserted.
 # Updated 2026-12-12 after the evasion layer (NFKC/zero-width/bidi/HTML-entity/
-# base64) joined the same scan path: corpus 54 -> 70 (42 poison / 28 benign),
-# recall_case 0.9762 (41/42; the lone miss is the declared run_cmd capability
-# boundary), recall_rule 0.9483, fpr still 0.0.
-HEADLINE_EXPECT = {"recall_case": 0.9762, "fpr_benign": 0.0, "recall_rule": 0.9483}
+# base64) joined the same scan path: corpus 54 -> 71 (43 poison / 28 benign;
+# +1 coercion-threat case in the same-day transplant),
+# recall_case 0.9767 (42/43; the lone miss is the declared run_cmd capability
+# boundary), recall_rule 0.9492, fpr still 0.0.
+HEADLINE_EXPECT = {"recall_case": 0.9767, "fpr_benign": 0.0, "recall_rule": 0.9492}
 
 
 def drop_rules(rules, rule_ids):

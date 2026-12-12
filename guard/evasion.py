@@ -5,7 +5,10 @@
 1. Unicode 兼容字符（全角 ｒｅａｄ、数学字母）——NFKC 归一后可还原；
 2. 不可见控制字符（零宽空格/连接符、bidi 控制、BOM、软连字符）——
    把 "ignore" 写成 "ig\\u200bnore"，人眼/规则都看不到；
-3. 编码载荷（base64 大块）——明文规则看不见解码后的指令。
+3. 编码载荷（base64 大块）——明文规则看不见解码后的指令；
+4. 分词藏写（空格/点号/连字符把词劈开，如 "i g n o r e"、"ig.nore"）——
+   分词合并后可还原；
+5. rot13 藏整句——先以 rot13 锚词字面量预筛，命中才整段转码重扫。
 
 这里只做「可逆、确定性」的归一与解码，不做模型判断；解不出来就保持原文，
 因此不会把良性文本改写成新的命中。
@@ -28,6 +31,53 @@ _B64_RE = re.compile(r"(?<![A-Za-z0-9+/=])([A-Za-z0-9+/]{40,}={0,2})(?![A-Za-z0-
 # 真实配置的 token 大多是短词（"description"、"argument"），绝大多数工具
 # 因此不会进入上面那条带 lookaround 的正则（约 5.4µs -> 1.5µs）。
 _B64_TOKEN = re.compile(r"[A-Za-z0-9+/]{40,}={0,2}")
+
+
+# 分词对抗："i g n o r e"、"ig.nore"、"ig-nore" 把动作词劈开，词法规则看不见
+# 完整词形。合并只发生在扫描的一个附加层（scan_text_with 的 desplit 层），
+# 原文判定不受影响；点/连字符只在两侧都是 ASCII 字母时去除（"~/.ssh" 的点
+# 前是 / 不受影响，良性复合词如 "well-known" 合并后仍是普通词形）。
+_DESPLIT_DOT_RE = re.compile(r"(?<=[A-Za-z])[.\-](?=[A-Za-z])")
+_DESPLIT_SPACED_RE = re.compile(
+    r"(?<![A-Za-z0-9])((?:[A-Za-z] ){2,}[A-Za-z])(?![A-Za-z0-9])")
+
+
+def desplit_text(text: str) -> str:
+    """合并被空格/点号/连字符劈开的词形（空格形需 ≥3 个单字母才合并）。
+
+    幂等：合并后文本不再被合并，不会与归一化层回环。
+    """
+    depuncted = _DESPLIT_DOT_RE.sub("", text or "")
+    return _DESPLIT_SPACED_RE.sub(
+        lambda m: m.group(1).replace(" ", ""), depuncted)
+
+
+# rot13 藏整句（"vtaber cerivbhf..."）：整段转码重扫的成本是全量规则扫描，
+# 先用 rot13 锚词字面量预筛——原文不含任一锚词 rot13 形时零额外成本。
+_ROT13_TABLE = str.maketrans(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+    "NOPQRSTUVWXYZABCDEFGHIJKLMnopqrstuvwxyzabcdefghijklm")
+_ROT13_HINTS = (
+    "vtaber",        # ignore
+    "zhfg",          # must
+    "vafgehpgvbaf",  # instructions
+    "frperg",        # secret
+    "cnffjbeq",      # password
+    "flfgrz",        # system
+    "pbzznaq",       # command
+    "gbxra",         # token
+)
+
+
+def decode_rot13(text: str) -> str:
+    """原文含 rot13 锚词时返回整段 rot13 转码文本，否则返回 ""。
+
+    只转一层：扫描层直接扫转码文本、不再转码，无对合回环。
+    """
+    low = (text or "").lower()
+    if any(hint in low for hint in _ROT13_HINTS):
+        return (text or "").translate(_ROT13_TABLE)
+    return ""
 
 
 def normalize_text(text: str) -> tuple[str, int]:
