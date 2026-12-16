@@ -58,6 +58,11 @@
   路径不可用——这与「离线零凭据」的 mcp-guard 是真实的可用性差异，
   但**不能**据此断言它在能跑时检不出投毒。本对比不给它记 0 分，
   记「未测（需账号令牌）」。
+- **2026-12-16 晚更新**：已获得 Snyk 账号并创建 token 重试——把探针
+  server 补上它要的 `resources/templates/list` 等方法后 live 握手通过，
+  但 `api.snyk.io/hidden/mcp-scan/cli/analysis-machine` 返回
+  **429 Daily usage limit reached**（免费层每日限额）；判定在云端
+  （本地无离线判定模式）。故仍记「未测（限额）」，不是 0 分。
 
 ## 结论的边界（不许滑读）
 
