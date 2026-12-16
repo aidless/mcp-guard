@@ -21,7 +21,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.7.8 (published 2026-12-12).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.7.9 (published 2026-12-16).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -192,7 +192,7 @@ Python 路径，零依赖默认安装不变；两条路径判定一致，由
 
 ## 安装
 
-**PyPI：`pip install mcp-guard-scan`** —— 最新 0.3.0；0.2.1 首次上线于 2026-11-11T11:22Z。
+**PyPI：`pip install mcp-guard-scan`** —— 最新版以顶部 Version note 为准（PyPI 实时版本）；0.2.1 首次上线于 2026-11-11T11:22Z。
 
 发行名是 `mcp-guard-scan` 而不是 `mcp-guard`，**console script 名一个都没改**（装完仍是
 `mcp-guard` / `mcp-guard-scan` / `mcp-guard-proxy`）。两个阻塞原因均已实测/源码核对：
@@ -222,7 +222,7 @@ Python 路径，零依赖默认安装不变；两条路径判定一致，由
    首发由定时器通道完成（`mcp_guard_scan-0.2.1` 的 wheel 与 sdist 均 HTTP 200），
    本段自此为历史记录，不是当前状态。
 
-三种免 PyPI 的等价装法（同样公开、可匿名）：
+三种免 PyPI 的装法（同样公开、可匿名；方式一是旧版归档工件，最新版请走上面的 PyPI）：
 
 ```bash
 # 方式一：GitHub Release 工件（v0.3.0，含 SHA256SUMS）
