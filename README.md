@@ -80,6 +80,7 @@ No model calls, no network, zero runtime dependencies.
 
 [![ci](https://github.com/aidless/mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/aidless/mcp-guard/actions/workflows/ci.yml)
 [![mutation-control](https://github.com/aidless/mcp-guard/actions/workflows/mutation-control.yml/badge.svg)](https://github.com/aidless/mcp-guard/actions/workflows/mutation-control.yml)
+[![Glama](https://glama.ai/mcp/servers/aidless/mcp-guard/badges/score.svg)](https://glama.ai/mcp/servers/aidless/mcp-guard)
 
 企业痛点（2026 实证）：MCP 工具描述是自然语言，模型把它当指令执行。
 MCPTox（2025-08）对 45 个真实 MCP 服务 × 20 个模型的投毒成功率最高
@@ -817,6 +818,13 @@ schema，报告里逐条写明了这些边界。
   这是校准边界；代理默认只观测、扫描器 fail-closed，宁可误报不冒进。
   残差 138 条中 MUST 族只剩 21 条（大部分无强度词），再往下是弱锚区，
   已知边界不硬追。
+## Glama 收录（在线查看工具与质量分）
+
+本仓已提交至 Glama MCP registry：[aidless/mcp-guard](https://glama.ai/mcp/servers/aidless/mcp-guard)。
+
+- 浏览本 server 的工具与质量分；
+- 用 [Glama MCP Inspector](https://glama.ai/mcp/inspector) 在线试用。
+
 ## 待办
 
 - [x] rug-pull pin 机制（2026-10-14 落地，含字段级 diff）
