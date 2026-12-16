@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.9 — 2026-12-16
+
+### Fixed
+- **分发包补齐复算材料**：新增 `MANIFEST.in`，sdist 自此包含
+  `CHANGELOG.md`、`eval/`（`evasion_report.py`、`throughput.py`、
+  `real_tools.json`）、`docs/*.md`、`scripts/*.py`、`tasks/` 语料与
+  `examples/*.json`。0.7.8 的 sdist 不含这些文件，README 里的复算命令
+  在 pip 下载的 sdist 里跑不起来；wheel 内容不变（仍只含 `guard` 包 +
+  `run_eval` + 包内 `cases.jsonl`）。
+- **过期版本表述修正**：README 安装章节曾写「最新 0.3.0」，与顶部
+  Version note 自相矛盾；改为指向顶部版本注记，不再硬编码易过期的
+  版本号。免 PyPI 的旧版归档工件（v0.3.0 wheel）已在标题处标注旧版。
+
+### Notes
+- 本版无扫描逻辑变更：`guard/` 与 `run_eval.py` 与 0.7.8 相同，
+  测试与基准数字以发布前全套复跑为准。
+
 ## 0.7.8 — 2026-12-12
 
 ### Added

@@ -1,0 +1,7 @@
+include CHANGELOG.md Makefile demo.sh
+recursive-include eval *.py *.json *.jsonl
+recursive-include docs *.md
+recursive-include scripts *.py
+recursive-include tasks *.json *.jsonl
+recursive-include examples *.json *.md
+recursive-include reports *.md
