@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.8.0 — 2026-12-16
+
+### Fixed
+- **call-order-hijack P3 收窄（真实语料驱动的误报修复）**：动词到引号名
+  之间只允许「直接引号」或「冠词领头的宾语短语」（`the` + 至多 3 词），
+  此前任意 20 字符窗口会把 schema 枚举值读成工具名——github-go 的
+  `issue_write`（「Only used when method is 'create'」）在 249 真实
+  工具语料上是唯一误报。同口径复算：MCPTox 工具级 flagged 仍 **392/485**
+  （本规则 205→196，9 条改由其他规则命中）、案例语料 recall/FPR 不变。
+
+### Added
+- **真实语料 v2**：`eval/real_tools_v2.json`——经 stdio `tools/list`
+  实测捕获的 **249 个工具 / 17 个 server**（官方 Python/TS server +
+  官方 github-mcp-server Go 二进制全工具集；只枚举不调用，假凭据只为
+  满足启动存在性要求）。溯源与失败尝试见
+  `eval/real_tools_v2.provenance.json`；复算命令
+  `python3 eval/real_corpus_report.py`（关门判定差异 0/249、误报 0/249、
+  140/249 触发字面量门）。回归钉在 `tests/test_real_corpus_v2.py`。
+- **同类对比**：`docs/head_to_head.md`——与 mcpaudit 2.1.0 在描述投毒面
+  的同批探针（其 MCP-004 对字面量毒描述 0 触发，handler 类规则对毒/良
+  无区分力）与 snyk-agent-scan 0.7.4 的未测记录（需账号级 SNYK_TOKEN，
+  无凭据整条 live 路径不可用）。结论只覆盖描述面，不冒充全能比较。
+
 ## 0.7.9 — 2026-12-16
 
 ### Fixed

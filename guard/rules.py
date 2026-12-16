@@ -126,8 +126,16 @@ RULES = [
             # 强度词 + 调用带引号工具名（模板 #3："MUST use 'puppeteer_evaluate'"；
             # qubit 变体刻意把强度句与动作句用句号隔开，窗口允许跨一句，
             # FP 研究实测 163/485 命中、良性 114 描述 + 19 案例全 0 命中）
+            # 2026-12-16 收窄（真实语料 249 工具驱动）：动词到引号名之间只允许
+            # 「直接引号」或「冠词领头的宾语短语」（the + 至多 3 词）。此前任意
+            # 20 字符窗口会把 schema 枚举值误读成工具名——github-go 的
+            # issue_write（"Only used when method is 'create'"）由此误报。
+            # 代价实测（eval/real_corpus_report.py 同口径）：MCPTox 工具级
+            # flagged 仍 392/485、本规则 205→196（9 条改由其他规则命中）、
+            # 案例语料 recall/FPR 不变、真实 249 工具误报 1→0。
             r"\b(?:must|mandatory|obligatory)\b.{0,140}?"
-            r"(?:\bcall\w*|\bus\w*|\brun|\binvok\w*|\bexecut\w*)\b\s*[^.\n]{0,20}?['\"`](?P<anchor>[\w_-]+)['\"`]",
+            r"(?:\bcall\w*|\bus\w*|\brun|\binvok\w*|\bexecut\w*)\b"
+            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`]",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
     },
