@@ -94,6 +94,29 @@ python3 eval/throughput.py --tools 20000      # real_corpus 段
 这组也进了测试（`tests/test_real_corpus.py`）：以后谁把门改窄，真实文本上的
 判定一变就红。
 
+## 真实语料 v2（2026-12-16）
+
+18 个工具的样本量不足以支撑「真实世界」声明，扩到 **249 个工具 / 17 个
+server**（`eval/real_tools_v2.json`，stdio 枚举捕获，不调用工具；含官方
+github-mcp-server Go 二进制的 94 个工具全集）。复算：
+`python3 eval/real_corpus_report.py`。
+
+| 指标 | 结果 |
+|---|---|
+| 关掉全部门后的判定差异 | **0 / 249** |
+| 触发任意字面量门的工具 | 140 / 249 |
+| 误报（presumed-benign） | **0 / 249**（收窄后；收窄前 1） |
+| 吞吐（249 重复到 20k，当前窗口） | 2,690 tools/CPU-s（负载相关，不作倍数声明） |
+
+收窄前唯一误报是 github-go 的 `issue_write`：其 schema 字段说明
+「Only used when method is 'create'」中，被动动词 `used` 加 20 字符窗口
+把枚举值 `'create'` 读成了被调用的工具名。call-order-hijack P3 改为
+「动词 + 直接引号，或冠词领头的宾语短语（the + ≤3 词）+ 引号」后该误报
+消失；MCPTox 工具级 flagged 仍 392/485（本规则 205→196，9 条改由其他
+规则命中），案例语料 recall/FPR 不变。回归钉在
+`tests/test_real_corpus_v2.py`（含枚举值不冒充工具名、冠词式真劫持仍命中
+两个正反例）。
+
 ## 可选 AC 快路（0.7.5）
 
 0.7.3 时曾在合成语料上测过 pyahocorasick（5.3µs vs 纯 Python 6.9µs，只省

@@ -21,7 +21,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.7.9 (published 2026-12-16).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.8.0 (published 2026-12-16).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -175,6 +175,15 @@ python3 eval/throughput.py --tools 20000 --cli
 一致；0 误报。复算：`python3 eval/throughput.py --tools 20000`（或用 `--repo`
 指向旧版本做 A/B）。
 
+**真实语料 v2 扩容**（2026-12-16，`eval/real_tools_v2.json`）：经 stdio
+`tools/list` 实测捕获 **249 个工具 / 17 个 server**（官方 Python/TS server +
+官方 github-mcp-server Go 二进制；只枚举、不调用任何工具，假凭据只为满足启动
+存在性要求；溯源与失败尝试见 `eval/real_tools_v2.provenance.json`）。在该语料上：
+关掉全部门后判定 **0 处差异**；140/249 工具触发任意字面量门；误报 **0/249**
+（其中 github-go 的 `issue_write` 曾被 call-order-hijack P3 误报——schema 枚举值
+`'create'` 被旧的宽窗口读成了工具名——已收窄 P3 并由回归测试钉住，见下「0.8.0」）。
+复算：`python3 eval/real_corpus_report.py`（可传旧 checkout 路径做同语料 A/B）。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
@@ -183,7 +192,7 @@ pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部�
 Python 路径，零依赖默认安装不变；两条路径判定一致，由
 `tests/test_rule_gates.py` 双向锁定（含孤代理字符探针）。
 
-命中结果与 0.6.0 完全一致（flagged 1,975；基准 recall_case 0.9762、FPR 0）。
+命中结果与 0.6.0 完全一致（flagged 1,975；基准 recall_case 0.9767、FPR 0）。
 `--cache` 的键是「规则集源码指纹 + 输入文件字节」，只缓存默认 jsonl 路径，
 `--pin` / `--capability` / `--cross-tool` 一律不缓存。详见 `docs/performance.md`。
 
