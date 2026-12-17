@@ -1,0 +1,96 @@
+{
+ "captured_at": "2026-12-17",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "gitlab": {
+   "argv": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-gitlab"
+   ],
+   "serverInfo": {
+    "name": "gitlab-mcp-server",
+    "version": "0.5.1"
+   },
+   "unique_tools": 9
+  },
+  "playwright": {
+   "argv": [
+    "npx",
+    "-y",
+    "@playwright/mcp@latest"
+   ],
+   "serverInfo": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-12-10"
+   },
+   "unique_tools": 25
+  },
+  "chrome-devtools": {
+   "argv": [
+    "npx",
+    "-y",
+    "chrome-devtools-mcp"
+   ],
+   "serverInfo": {
+    "name": "chrome_devtools",
+    "title": "Chrome DevTools MCP server",
+    "version": "1.16.0"
+   },
+   "unique_tools": 37
+  },
+  "context7": {
+   "argv": [
+    "npx",
+    "-y",
+    "@upstash/context7-mcp"
+   ],
+   "serverInfo": {
+    "name": "Context7",
+    "title": "Context7",
+    "version": "4.9.14",
+    "websiteUrl": "https://context7.com",
+    "description": "Context7 provides up-to-date documentation and code examples for libraries and frameworks.",
+    "icons": [
+     {
+      "src": "https://context7.com/context7-icon-green.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+       "any"
+      ]
+     },
+     {
+      "src": "https://context7.com/context7-icon-green.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "512x512"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 2
+  },
+  "aws-kb-retrieval": {
+   "argv": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-aws-kb-retrieval"
+   ],
+   "serverInfo": {
+    "name": "aws-kb-retrieval-server",
+    "version": "0.2.0"
+   },
+   "unique_tools": 1
+  }
+ },
+ "failed_attempts": [],
+ "total_unique_tools": 323,
+ "counts_by_server": {
+  "gitlab": 9,
+  "playwright": 25,
+  "chrome-devtools": 37,
+  "context7": 2,
+  "aws-kb-retrieval": 1
+ },
+ "note": "real_tools_v3 = real_tools_v2 (249, 17 servers) + 74 tools from 5 new servers captured 2026-12-17"
+}
