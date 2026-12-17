@@ -25,6 +25,8 @@ EXPECTED_SCRIPTS = {
     "mcp-guard": "run_eval:main",
     "mcp-guard-scan": "guard.cli:main",
     "mcp-guard-proxy": "guard.proxy:main",
+    # 0.9.0：MCP server 模式。既有三个入口一个都没改名，只是多了一个。
+    "mcp-guard-mcp": "guard.mcp_server:main",
 }
 
 
