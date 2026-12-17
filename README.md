@@ -436,10 +436,23 @@ mcp-guard-scan tools.json --require-annotations       # 写入/破坏工具缺�
 | `mcp-guard`（= `run_eval:main`） | 离线**评测**运行器：`--offline` 跑基准集算 recall/fpr，`--scan-file` 也能扫文件 | 复现指标、回归 |
 | `mcp-guard-scan`（= `guard.cli:main`） | **投毒扫描 + 哈希钉选 + 漂移检测**，可选 `--capability` 分层、`--fail-on-capability`、`--require-annotations`；逐工具输出 JSON 行 | 接进 CI 门禁 / agent 启动前的工具体检 |
 | `mcp-guard-proxy`（= `guard.proxy:main`） | stdio MCP 代理：在 `tools/list` 扫描并钉选 `tool_manifest.json`，在 `tools/call` 记录脱敏 `tool_calls.json`；可选阻断命中、越权调用和危险参数 | 实时 agent 运行前的 BEFORE 门禁 + 观测侧证据 |
+| `mcp-guard-mcp`（= `guard.mcp_server:main`） | **MCP server 模式**（0.9.0）：stdio JSON-RPC 2.0，暴露 `scan_tools` / `audit_config` / `diff_tool` / `capability_tiers` 四个只读工具 | agent 在第一次 `tools/call` 之前自己扫工具定义；注册表（Glama）评估 |
 
 前两者共用 `guard.scan` 的同一套扫描逻辑，扫描结果完全一致；代理也复用同一套
 扫描与 digest。名字曾经对不上（`mcp-guard --offline` 跑的是评测而不是扫描），
 现在拆开了。
+
+### 作为 MCP server 使用（0.9.0）
+
+```json
+{
+  "mcpServers": {
+    "mcp-guard": { "command": "mcp-guard-mcp" }
+  }
+}
+```
+
+装好后 agent 可以直接调用四个工具：`scan_tools`（传入刚拿到的 tools/list，返回逐工具命中与可钉选的 sha256）、`audit_config`（静态审计本机 MCP 配置，不执行任何 server）、`diff_tool`（对旧快照做字段级漂移与载荷替换检查）、`capability_tiers`（T0..T3 能力分层）。只读，不写快照、不改配置、不执行被扫的 server。
 
 ### 长会话：调用记录必须有界（2026-11-14）
 
@@ -824,6 +837,8 @@ schema，报告里逐条写明了这些边界。
 
 - 浏览本 server 的工具与质量分；
 - 用 [Glama MCP Inspector](https://glama.ai/mcp/inspector) 在线试用。
+
+0.9.0 起本仓自带 MCP server 入口 `mcp-guard-mcp`（stdio JSON-RPC 2.0，四个只读工具），注册表可以直接启动它并读取 `tools/list`。
 
 ## 待办
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.0 — 2026-12-16
+
+### Added
+- **MCP server 模式（`mcp-guard-mcp` / `python -m guard.mcp_server`）**：
+  stdio + 换行分隔 JSON-RPC 2.0（MCP 2025-06-18），暴露 4 个只读工具
+  `scan_tools`（扫 tools/list，返回命中 + sha256 digest）、`audit_config`
+  （静态配置审计，绝不执行）、`diff_tool`（字段级漂移 + 载荷替换）、
+  `capability_tiers`（T0..T3 能力分层）。让 agent 在第一次 `tools/call`
+  之前自己扫一遍工具定义；也让 Glama 等注册表能启动本 server 做质量分评估。
+  实现 `guard/mcp_server.py`，8 条真实子进程 stdio 测试
+  `tests/test_mcp_server.py`。无新依赖。
+
 ## 0.8.0 — 2026-12-16
 
 ### Fixed
