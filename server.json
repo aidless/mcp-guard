@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aidless/mcp-guard",
+  "title": "mcp-guard",
+  "description": "Offline scanner and sha256 pinner for poisoned MCP tool definitions, with MCP config audit, drift detection and a read-only MCP server mode (scan_tools, audit_config, diff_tool, capability_tiers).",
+  "repository": {
+    "url": "https://github.com/aidless/mcp-guard",
+    "source": "github"
+  },
+  "version": "0.9.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mcp-guard-scan",
+      "version": "0.9.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

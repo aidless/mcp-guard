@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.1 — 2026-12-17
+
+### Added
+- `mcp-guard-scan mcp` subcommand starts the read-only MCP server on stdio
+  (same as `mcp-guard-mcp`); registry clients invoke the package's default
+  entry point with a positional `mcp` argument.
+- Official MCP Registry metadata `server.json` (`io.github.aidless/mcp-guard`,
+  PyPI package `mcp-guard-scan` 0.9.1, stdio, `packageArguments: ["mcp"]`).
+- `mcp-name: io.github.aidless/mcp-guard` marker in README for PyPI package
+  ownership verification by the registry.
+
 ## 0.9.0 — 2026-12-16
 
 ### Added
