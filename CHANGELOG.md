@@ -1,14 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.9.3 — 2026-12-18
+
+### Fixed
+- call-order-hijack verb alternation `\bus\w*` matched non-verb words such as
+  the parameter name `userId` (postman getWorkspaces). Narrowed to
+  `use|uses|used|using`. MCPTox tool-level coverage unchanged (392/485); case
+  corpus unchanged (recall_case 0.9767, FPR 0.0).
 
 ### Added
-- Real corpus v3: `eval/real_tools_v3.json` — 323 tools / 22 real MCP servers
-  (v2's 249 + 74 from gitlab, playwright, chrome-devtools, context7,
-  aws-kb-retrieval; stdio tools/list only, no tool invoked). On v3: gate
-  invariance 0/323, flagged 0/323, gate-open 164/323. Provenance in
-  `eval/real_tools_v3.provenance.json`; regression test
-  `tests/test_real_corpus_v3.py`.
+- Real corpus v3/v4: `eval/real_tools_v3.json` (323 tools / 22 servers) and
+  `eval/real_tools_v4.json` (454 tools / 26 servers: +gitlab 9, playwright 25,
+  chrome-devtools 37, context7 2, aws-kb-retrieval 1, supabase 37, firecrawl
+  39, apify 13, postman 42; stripe and cloudflare failed to initialize, see
+  provenance). On v4: gate invariance 0/454, gate-open 231/454, 1 presumed-
+  benign hit — postman generateCollection, registered in
+  `examples/known_false_positives.json`. Regression tests
+  `tests/test_real_corpus_v3.py`, `tests/test_real_corpus_v4.py`.
 
 ## 0.9.2 — 2026-12-17
 

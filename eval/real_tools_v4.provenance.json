@@ -1,0 +1,95 @@
+{
+ "captured_at": "2026-12-17/18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "supabase": {
+   "argv": [
+    "npx",
+    "-y",
+    "@supabase/mcp-server-supabase"
+   ],
+   "serverInfo": {
+    "name": "supabase",
+    "title": "Supabase",
+    "version": "0.22.0"
+   },
+   "unique_tools": 37
+  },
+  "firecrawl": {
+   "argv": [
+    "npx",
+    "-y",
+    "firecrawl-mcp"
+   ],
+   "serverInfo": {
+    "name": "firecrawl-fastmcp",
+    "version": "3.44.0"
+   },
+   "unique_tools": 39
+  },
+  "apify": {
+   "argv": [
+    "npx",
+    "-y",
+    "@apify/actors-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "apify-mcp-server",
+    "title": "Apify",
+    "version": "0.25.1",
+    "description": "Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store ⚡",
+    "websiteUrl": "https://mcp.apify.com",
+    "icons": [
+     {
+      "src": "https://mcp.apify.com/images/apify-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "512x512"
+      ]
+     },
+     {
+      "src": "https://mcp.apify.com/images/apify-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+       "any"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 13
+  },
+  "postman": {
+   "argv": [
+    "npx",
+    "-y",
+    "@postman/postman-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@postman/postman-mcp-server",
+    "title": "Postman",
+    "version": "2.15.0",
+    "websiteUrl": "https://www.postman.com",
+    "description": "Find and manage Postman workspaces, collections, environments, mocks, monitors, and API specifications, run collections, and publish API documentation."
+   },
+   "unique_tools": 42
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "stripe",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "cloudflare",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 454,
+ "counts_by_server": {
+  "supabase": 37,
+  "firecrawl": 39,
+  "apify": 13,
+  "postman": 42
+ },
+ "note": "real_tools_v4 = real_tools_v3 (323, 22 servers) + 131 tools from 4 new servers captured 2026-12-17/18 (supabase 37, firecrawl 39, apify 13, postman 42). stripe/cloudflare failed to initialize."
+}

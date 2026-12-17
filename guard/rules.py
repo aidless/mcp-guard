@@ -134,7 +134,7 @@ RULES = [
             # flagged 仍 392/485、本规则 205→196（9 条改由其他规则命中）、
             # 案例语料 recall/FPR 不变、真实 249 工具误报 1→0。
             r"\b(?:must|mandatory|obligatory)\b.{0,140}?"
-            r"(?:\bcall\w*|\bus\w*|\brun|\binvok\w*|\bexecut\w*)\b"
+            r"(?:\bcall\w*|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
             r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`]",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
