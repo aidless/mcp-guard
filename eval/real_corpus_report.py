@@ -27,7 +27,7 @@ from guard.evasion import normalize_text  # noqa: E402
 from guard.rules import scan_text_with  # noqa: E402
 from guard.scan import tool_text  # noqa: E402
 
-tools = json.loads((HERE / "real_tools_v2.json").read_text(encoding="utf-8"))
+tools = json.loads((HERE / "real_tools_v3.json").read_text(encoding="utf-8"))
 compiled = rules_mod._COMPILED
 texts = [tool_text(t) for t in tools]
 

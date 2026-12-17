@@ -186,6 +186,13 @@ python3 eval/throughput.py --tools 20000 --cli
 `'create'` 被旧的宽窗口读成了工具名——已收窄 P3 并由回归测试钉住，见下「0.8.0」）。
 复算：`python3 eval/real_corpus_report.py`（可传旧 checkout 路径做同语料 A/B）。
 
+**真实语料 v3 再扩容**（2026-12-17，`eval/real_tools_v3.json`）：在 v2 之上再捕获
+**74 个工具 / 5 个真实 server**（@modelcontextprotocol/server-gitlab 9、@playwright/mcp 25、
+chrome-devtools-mcp 37、@upstash/context7-mcp 2、@modelcontextprotocol/server-aws-kb-retrieval 1；
+同样只 initialize+tools/list，不调用任何工具），合计 **323 个工具 / 22 个 server**。
+在该语料上：关掉全部门后判定 **0 处差异**；164/323 工具触发任意字面量门；误报 **0/323**。
+溯源见 `eval/real_tools_v3.provenance.json`，回归测试 `tests/test_real_corpus_v3.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

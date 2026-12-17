@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Real corpus v3: `eval/real_tools_v3.json` — 323 tools / 22 real MCP servers
+  (v2's 249 + 74 from gitlab, playwright, chrome-devtools, context7,
+  aws-kb-retrieval; stdio tools/list only, no tool invoked). On v3: gate
+  invariance 0/323, flagged 0/323, gate-open 164/323. Provenance in
+  `eval/real_tools_v3.provenance.json`; regression test
+  `tests/test_real_corpus_v3.py`.
+
 ## 0.9.2 — 2026-12-17
 
 ### Fixed
