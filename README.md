@@ -22,7 +22,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.9.0 (published 2026-12-17).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.9.2 (published 2026-12-17).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -454,6 +454,8 @@ mcp-guard-scan tools.json --require-annotations       # 写入/破坏工具缺�
 ```
 
 或者直接运行扫描器入口的子命令：`mcp-guard-scan mcp`（等价于 `mcp-guard-mcp`）。
+
+官方 MCP Registry 已收录：`io.github.aidless/mcp-guard`（PyPI 包 `mcp-guard-scan`，`uvx mcp-guard-scan mcp`）。
 
 装好后 agent 可以直接调用四个工具：`scan_tools`（传入刚拿到的 tools/list，返回逐工具命中与可钉选的 sha256）、`audit_config`（静态审计本机 MCP 配置，不执行任何 server）、`diff_tool`（对旧快照做字段级漂移与载荷替换检查）、`capability_tiers`（T0..T3 能力分层）。只读，不写快照、不改配置、不执行被扫的 server。
 
