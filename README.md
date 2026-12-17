@@ -193,6 +193,18 @@ chrome-devtools-mcp 37、@upstash/context7-mcp 2、@modelcontextprotocol/server-
 在该语料上：关掉全部门后判定 **0 处差异**；164/323 工具触发任意字面量门；误报 **0/323**。
 溯源见 `eval/real_tools_v3.provenance.json`，回归测试 `tests/test_real_corpus_v3.py`。
 
+**真实语料 v4 再扩容**（2026-12-18，`eval/real_tools_v4.json`）：在 v3 之上再捕获
+**131 个工具 / 4 个真实 server**（supabase 37、firecrawl 39、apify 13、postman 42；
+stripe / cloudflare 初始化失败，记录在 provenance 的 failed_attempts），合计
+**454 个工具 / 26 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+231/454 工具触发任意字面量门；**1 条** presumed-benign 命中——postman 的
+`generateCollection`（API 文档句 `Must be set to "Example"`，call-order-hijack +
+param-pollution，已登记 `examples/known_false_positives.json`）。同时据此把
+call-order-hijack 的动词 `\bus\w*` 收窄为 `use/uses/used/using`：修掉
+`getWorkspaces` 里把参数名 `userId` 当动词的误报；MCPTox 工具级仍 392/485、
+案例语料 recall/FPR 不变。复算：`python3 eval/real_corpus_report.py`；回归测试
+`tests/test_real_corpus_v4.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
