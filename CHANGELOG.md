@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.2 — 2026-12-17
+
+### Fixed
+- Package metadata upload: 0.9.0/0.9.1 were uploaded with a bare legacy POST
+  (missing summary/description form fields), so PyPI's JSON API reported empty
+  description/summary. 0.9.2 is uploaded with twine (full metadata), restoring
+  the README description (including the `mcp-name` registry marker).
+
 ## 0.9.1 — 2026-12-17
 
 ### Added
