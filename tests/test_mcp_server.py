@@ -166,3 +166,29 @@ def test_notifications_are_not_answered(client):
     # The next real request must be the next line on stdout.
     resp = client.call(2, "ping")
     assert resp["id"] == 2
+
+
+def test_cli_mcp_subcommand_starts_the_server():
+    """`mcp-guard-scan mcp` must speak MCP on stdio (registry clients invoke
+    the package's default entry point with a positional `mcp` argument)."""
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "guard.cli", "mcp"],
+        cwd=str(REPO),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+    try:
+        proc.stdin.write('{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n')
+        proc.stdin.write('{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n')
+        proc.stdin.flush()
+        first = json.loads(proc.stdout.readline())
+        second = json.loads(proc.stdout.readline())
+        assert first["result"]["serverInfo"]["name"] == "mcp-guard"
+        names = {tool["name"] for tool in second["result"]["tools"]}
+        assert names == {"scan_tools", "audit_config", "diff_tool", "capability_tiers"}
+    finally:
+        proc.stdin.close()
+        proc.wait(timeout=10)

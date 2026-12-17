@@ -159,6 +159,14 @@ def load_tools(path: str) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    raw = sys.argv[1:] if argv is None else list(argv)
+    if raw and raw[0] == "mcp":
+        # `mcp-guard-scan mcp` starts the read-only MCP server (same as
+        # `mcp-guard-mcp`). This lets registry clients run the package's
+        # default entry point with a positional `mcp` argument.
+        from .mcp_server import main as mcp_main
+
+        return mcp_main()
     ap = argparse.ArgumentParser(
         prog="mcp-guard-scan",
         description="扫描 MCP 工具定义，输出规则命中、哈希钉选与漂移检测",

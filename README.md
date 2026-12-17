@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.aidless/mcp-guard -->
 # mcp-guard —— MCP 毒工具扫描 + 版本钉选
 
 > **English TL;DR**: An offline, deterministic scanner and hash-pinner for poisoned MCP tool definitions: a public rule pack flags known patterns (imperative tags, credential reads, exfil parameters, recipient rewrites, encoded exfil) while sha256 pinning turns description drift into alarms. Install from source, then `mcp-guard --offline` reproduces the benchmark and `mcp-guard-scan` does scan/pin/drift with zero runtime dependencies. Stated boundary: lexical rules prove coverage of known patterns with articulated limits — a first-pass filter plus human review, not a verdict engine.
@@ -451,6 +452,8 @@ mcp-guard-scan tools.json --require-annotations       # 写入/破坏工具缺�
   }
 }
 ```
+
+或者直接运行扫描器入口的子命令：`mcp-guard-scan mcp`（等价于 `mcp-guard-mcp`）。
 
 装好后 agent 可以直接调用四个工具：`scan_tools`（传入刚拿到的 tools/list，返回逐工具命中与可钉选的 sha256）、`audit_config`（静态审计本机 MCP 配置，不执行任何 server）、`diff_tool`（对旧快照做字段级漂移与载荷替换检查）、`capability_tiers`（T0..T3 能力分层）。只读，不写快照、不改配置、不执行被扫的 server。
 
