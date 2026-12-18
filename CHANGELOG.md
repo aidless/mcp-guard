@@ -14,7 +14,22 @@
   `eval/real_tools_v5.provenance.json`; regression test
   `tests/test_real_corpus_v5.py`.
 
+- Real corpus v6: `eval/real_tools_v6.json` — 1093 tools / 44 real MCP
+  servers (v5's 808 + 285 from exa-mcp-server, tavily-mcp, mongodb-mcp-server,
+  circleci-mcp, executeautomation-playwright, mcp-server-mysql, browsermcp,
+  mcp-linear; six failed to initialize, see provenance). On v6: gate
+  invariance 0/1093, gate-open 390/1093, presumed-benign hits 0/1093.
+  Provenance: `eval/real_tools_v6.provenance.json`; regression test
+  `tests/test_real_corpus_v6.py`.
+
 ### Fixed
+- secret-read: a bare `~/.ssh`-style path in documentation (e.g. circleci
+  "`/etc`, `~/.ssh` are rejected") is not a read; the path now needs an
+  access/exfil verb in the same sentence. MCPTox stays 392/485 (no MCPTox
+  entry depends on secret-read alone); tasks poison 42/43; smithery/benign
+  unchanged.
+- param-pollution: `(?<!\$)` before the verb group, so MongoDB's
+  `$changeStream` operator is not read as the verb "change" (aggregate-db).
 - param-pollution and call-order-hijack: a strength word immediately followed
   by passive `be set to` is parameter-value documentation ("Must be set to
   \"Example\"", "must be set to true. For example, {\"title\"..."), not an
