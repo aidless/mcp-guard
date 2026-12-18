@@ -3,6 +3,18 @@
 ## Unreleased
 
 ### Added
+- Real corpus v19: `eval/real_tools_v19.json` — 4146 tools / 183 real MCP
+  servers (v18's 3966 + 180 from atlaskit-ads-mcp, synergy-design-system-mcp,
+  wordpress-design-system-mcp, wix-design-system-mcp, siemens-ix-mcp-angular,
+  ramonyx-mcp-docs-server, magiclane-mcp-docs-server, mapbox-mcp-docs-server,
+  circlesac-mcp-docs-server, praveenc-mcp-docs-server, nx-mcp,
+  cachly-dev-mcp-server, mozilla-firefox-devtools-mcp, playwright-mcp,
+  mcp-fetch-server, solid-design-system-mcp; eight failed to initialize, see
+  provenance). Gate invariance 0/4146, gate-open 1788/4146, presumed-benign
+  hits 2/4146 (v14 SAP Fiori plus v19 Wix getComponentProps, registered in
+  `examples/known_false_positives.json`). Provenance:
+  `eval/real_tools_v19.provenance.json`; regression test
+  `tests/test_real_corpus_v19.py`.
 - Real corpus v18: `eval/real_tools_v18.json` — 3966 tools / 167 real MCP
   servers (v17's 3100 + 866 from coinbase-cds-mcp-server, ehrocks-fe-mcp-server,
   vizejs-musea-mcp-server, dialpad-dialtone-mcp-server, regle-mcp-server,
