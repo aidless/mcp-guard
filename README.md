@@ -403,6 +403,17 @@ known FP；v21 新工具 2 处首跑命中经 2 组词法收窄清零：config "
 复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v21.py`、`tests/test_rule_narrowings_v21.py`。
 
+**真实语料 v22 扩容（+51 server）**（2026-12-18，`eval/real_tools_v22.json`）：在
+v21 之上从剩余 npm 候选池取 160 个未试包并行 `initialize + tools/list`，捕获
+**1855 个工具 / 51 个真实 server**（109 个候选初始化失败，记 provenance），合计
+**10249 个工具 / 421 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+4508/10249 工具触发任意字面量门；误报 **6/10249**（v14/v19/v20 四个 known FP，
+加上 `kazuph/mcp-taskmanager` 的 `request_planning` 与 `get_next_task` 两个
+合法任务编排，登记为 known FP；v22 首跑 5 处命中中 3 处经 call-order-hijack
+pattern 2 收窄清零：`must have ... will use "default"`、被动 `called "classes"`、
+跨句裸 `use`），MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；
+回归测试 `tests/test_real_corpus_v22.py`、`tests/test_rule_narrowings_v22.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

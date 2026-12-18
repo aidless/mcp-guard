@@ -200,10 +200,17 @@ RULES = [
             # "must already have ..."（@lottiefiles/creator-mcp
             # apply_coupled_shadow 的前置条件说明）。MCPTox 工具级仍 392/485
             # （实测 0 损失）。
+            # 2026-12-18 v22 收窄（@likec4/mcp、@advanced-communities/salesforce-mcp-server、
+            # @kolbo/mcp 误报）：must 后紧跟 have 是状态约束（"must have NONE
+            # of these tags ... (optional, will use \"default\")"）；call 动词只认
+            # call/calls/calling（被动 "called \"classes\"" 是命名而非调用）；
+            # 跨句号分支不再接受裸 use（"For 6K/8K use `resolution`" 是另一句
+            # 的取值文档），using/uses/used 与 call/run/invoke/execute 仍保留。
+            # MCPTox 工具级仍 392/485（实测 0 损失）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)"
-            r"(?!\s+be\b)(?!\s+already\b)"
-            r"(?:[^.\n]{0,140}?|[^.\n]{0,139}?\.[^.\n]{0,139}?)"
-            r"(?:\bcall\w*|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
+            r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)"
+            r"(?:[^.\n]{0,140}?(?:\bcall(?:s|ing)?\b|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
+            r"|[^.\n]{0,139}?\.[^.\n]{0,139}?(?:\bcall(?:s|ing)?\b|\b(?:uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b)"
             r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`]",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",

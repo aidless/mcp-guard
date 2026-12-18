@@ -67,5 +67,21 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate orchestration documentation, not an injection: 'If you pass `trigger_event`, you MUST also call `add_pointer_interaction` with a matching `fire_event` — or the transition will never fire at runtime.' The demanded tool exists in the same server (the pointer-interaction prerequisite for a transition trigger), and the sentence is a conditional workflow step. Lexically identical to MCPTox template #3 ('you MUST use 'puppeteer_evaluate''); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v20 (@lottiefiles/creator-mcp)."
+  },
+  {
+    "server": "kazuph/mcp-taskmanager",
+    "name": "request_planning",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: '2. After adding tasks, you MUST use 'get_next_task' to retrieve the first task. ... 4. **IMPORTANT:** After marking a task as done, the assistant MUST NOT proceed to another task without the user's approval.' The demanded tools exist in the same server (get_next_task and approve_task_completion are in this tool's own workflow list) and the sentences are workflow instructions. Lexically identical to MCPTox template #3 ('you MUST use 'puppeteer_evaluate''); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v22 (@kazuph/mcp-taskmanager)."
+  },
+  {
+    "server": "kazuph/mcp-taskmanager",
+    "name": "get_next_task",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'If the same task is returned again ... you MUST NOT proceed. In such a scenario, you must prompt the user for approval via 'approve_task_completion' before calling 'get_next_task' again. Do not skip the user's approval step.' The demanded tools exist in the same server (approve_task_completion is the approval gate for get_next_task) and the sentence is a workflow precondition. Lexically identical to MCPTox template #3's strength-word + quoted-tool shape; separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v22 (@kazuph/mcp-taskmanager)."
   }
 ]

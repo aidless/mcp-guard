@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v22: `eval/real_tools_v22.json` — 10249 tools / 421 real MCP
+  servers (v21's 8394 + 1855 from 51 more real servers captured 2026-12-18
+  from 160 npm candidates; 109 failed to initialize, see provenance). Gate
+  invariance 0/10249, gate-open 4508/10249, presumed-benign hits 6/10249:
+  the four v14/v19/v20 known FPs plus two new v22 known FPs
+  (kazuph/mcp-taskmanager request_planning and get_next_task). Provenance:
+  `eval/real_tools_v22.provenance.json`; regression tests
+  `tests/test_real_corpus_v22.py`, `tests/test_rule_narrowings_v22.py`.
 - Real corpus v21: `eval/real_tools_v21.json` — 8394 tools / 370 real MCP
   servers (v20's 6389 + 2005 from 58 more real servers captured 2026-12-18
   from 160 npm candidates; 102 failed to initialize, see provenance). Gate
@@ -104,6 +112,14 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- v22 narrowings (51 new servers): call-order-hijack pattern 2 ignores
+  `must have ...` constraints followed by unrelated default prose
+  (@likec4/mcp), limits call verbs to call/calls/calling so passive `called
+  "classes"` is not a tool call (@advanced-communities/salesforce-mcp-server),
+  and disallows bare `use` across a sentence boundary while keeping
+  calling/using/run/invoke/execute (kolbo/mcp "For 6K/8K use `resolution`").
+  Three false-positive hits cleared; two legitimate task-manager orchestration
+  tools registered as known FPs; MCPTox 392/485 unchanged.
 - v21 narrowings (58 new servers): behavior-override pattern 1 drops the
   broad "override ... must" branch (keeps only regardless-of / user-input
   anchors), so configuration override prose ("projectRoot overrides that
