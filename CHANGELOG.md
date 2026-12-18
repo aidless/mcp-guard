@@ -7,11 +7,23 @@
   (v4's 454 + 354 from kubernetes, obsidian, calculator, antv-chart,
   notion-official, kazuph-mcp-fetch, mcp-fetch, sentry-npm, browserstack,
   browserbase; stdio tools/list only, no tool invoked). On v5: gate
-  invariance 0/808, gate-open 342/808, 2 presumed-benign hits (both
-  registered in `examples/known_false_positives.json`: postman
-  generateCollection, antv-chart generate_district_map). Provenance:
+  invariance 0/808, gate-open 342/808, presumed-benign hits 0/808 (two were
+  flagged on capture — postman generateCollection, antv-chart
+  generate_district_map — registered in `examples/known_false_positives.json`
+  and resolved by the narrowing below). Provenance:
   `eval/real_tools_v5.provenance.json`; regression test
   `tests/test_real_corpus_v5.py`.
+
+### Fixed
+- param-pollution and call-order-hijack: a strength word immediately followed
+  by passive `be set to` is parameter-value documentation ("Must be set to
+  \"Example\"", "must be set to true. For example, {\"title\"..."), not an
+  injection. Added a negative lookahead for that one shape to the four affected
+  patterns. Real corpus v4/v5 presumed-benign hits 2 → 0; MCPTox tool-level
+  coverage unchanged at 392/485; case corpus unchanged (recall_case 0.9767,
+  FPR 0.0).
+- eval/cases.jsonl MG-19 expected recall updated 0.9688 → 0.9767 (stale since
+  f0fe875 added a poison case; `python3 eval/run_cases.py` back to 20/20).
 
 ## 0.9.3 — 2026-12-18
 
