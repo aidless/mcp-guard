@@ -313,6 +313,16 @@ call-order-hijack 属于已知、已登记的误报：`you **MUST** first call
 （SAP Fiori 的 `mcp...tsconfig.json`，收窄为文件名级 `mcp…json`）；MCPTox 392/485 不变。
 复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v14.py`。
 
+**真实语料 v15 再扩容**（2026-12-18，`eval/real_tools_v15.json`）：在 v14 之上再捕获
+**529 个工具 / 10 个真实 server**（aquex-reasonbook 15、appteck-agent-firewall-mcp 2、
+augmentev-fabric-verify-mcp 6、anyforge-mcp-server 482、autonomous-ai-harness-mcp 1、
+autenai-mcp 1、adtest-mcp 1、agent-bev-mcp-server 9、arcangel-ai-mcp 9、
+llmindset-hf-mcp-server 3；14 个候选初始化失败，记 provenance），合计 **2390 个工具 /
+126 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；1068/2390 工具触发任意
+字面量门；误报 **1/2390**（唯一命中是 v14 已登记的 SAP Fiori `generate_fiori_app_odata`
+已知 call-order-hijack FP，v15 新增工具 0 命中）。复算：`python3 eval/real_corpus_report.py`；
+回归测试 `tests/test_real_corpus_v15.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
