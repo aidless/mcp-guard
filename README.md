@@ -288,6 +288,17 @@ provenance），合计 **1639 个工具 / 88 个 server**。在该语料上：�
 **0 处差异**；620/1639 工具触发任意字面量门；误报 **0/1639**。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v12.py`。
 
+**真实语料 v13 再扩容**（2026-12-18，`eval/real_tools_v13.json`）：在 v12 之上再捕获
+**44 个工具 / 11 个真实 server**（eslint-mcp 1、knip-mcp 2、agent-infra-mcp-commands 2、
+openbnb-mcp-server-airbnb 2、shadcn-ui-mcp-server 4、iconify-mcp-server 4、drawio-mcp 9、
+tailwindcss-mcp-server 8、mantine-mcp-server 5、thesvg-mcp-server 5、mui-mcp 2；5 个候选
+初始化失败，记 provenance），合计 **1683 个工具 / 99 个 server**。在该语料上：关掉
+全部门后判定 **0 处差异**；640/1683 工具触发任意字面量门；误报 **0/1683**。扩容时
+MUI generateReactCode 触发一处 call-order-hijack 误报（"Must be owned by the caller." 与
+"Use the `figma` variant" 之间隔了两句），规则已收窄为强度词与带引号动作之间最多跨一个
+句号（MCPTox 392/485 不变）。复算：`python3 eval/real_corpus_report.py`；回归测试
+`tests/test_real_corpus_v13.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
