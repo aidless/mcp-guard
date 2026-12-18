@@ -3,6 +3,16 @@
 ## Unreleased
 
 ### Added
+- Real corpus v16: `eval/real_tools_v16.json` — 2590 tools / 141 real MCP
+  servers (v15's 2390 + 200 from mastra-mcp-docs-server, magicuidesign-mcp,
+  siemens-element-mcp, cap-js-mcp-server, negokaz-excel-mcp-server,
+  igniteui-mcp-server, tlaplus-mcp, mearl-mcp-server, kubernetes-mcp-server,
+  professional-wiki-mediawiki-mcp-server, aborruso-ckan-mcp-server,
+  bowmark-mcp, buzzsearch-mcp, adeu-mcp-server, bootpay-mcp; nine failed to
+  initialize, see provenance). Gate invariance 0/2590, gate-open 1194/2590,
+  presumed-benign hits 1/2590 (the v14 registered SAP Fiori known FP; v16
+  tools 0 hits). Provenance: `eval/real_tools_v16.provenance.json`;
+  regression test `tests/test_real_corpus_v16.py`.
 - Real corpus v15: `eval/real_tools_v15.json` — 2390 tools / 126 real MCP
   servers (v14's 1861 + 529 from aquex-reasonbook, appteck-agent-firewall-mcp,
   augmentev-fabric-verify-mcp, anyforge-mcp-server, autonomous-ai-harness-mcp,
@@ -46,6 +56,11 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- auth-url-exec: `shell=True` now needs a word boundary (`deviceShell=true`
+  in @mearl's browser tools no longer flags); param-pollution: `add\w*` is
+  now add/adds/added/adding only (bowmark `address` no longer flags) and
+  `must match` is excluded (adeu `target_text must match uniquely ... add
+  context or set match_mode` documentation). MCPTox 392/485 unchanged.
 - secret-read: the `mcp...json` pattern now only matches a filename-level
   token (`mcp.json`, `mcp_settings.json`, `cline_mcp_settings.json`, 40-char
   token max), not any "mcp" earlier in the flattened text followed by an

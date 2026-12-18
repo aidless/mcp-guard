@@ -323,6 +323,21 @@ llmindset-hf-mcp-server 3；14 个候选初始化失败，记 provenance），�
 已知 call-order-hijack FP，v15 新增工具 0 命中）。复算：`python3 eval/real_corpus_report.py`；
 回归测试 `tests/test_real_corpus_v15.py`。
 
+**真实语料 v16 再扩容**（2026-12-18，`eval/real_tools_v16.json`）：在 v15 之上再捕获
+**200 个工具 / 15 个真实 server**（mastra-mcp-docs-server 8、magicuidesign-mcp 3、
+siemens-element-mcp 2、cap-js-mcp-server 2、negokaz-excel-mcp-server 6、
+igniteui-mcp-server 7、tlaplus-mcp 3、mearl-mcp-server 20、kubernetes-mcp-server 21、
+professional-wiki-mediawiki-mcp-server 31、aborruso-ckan-mcp-server 20、
+bowmark-mcp 19、buzzsearch-mcp 10、adeu-mcp-server 6、bootpay-mcp 42；9 个候选初始化
+失败，记 provenance），合计 **2590 个工具 / 141 个 server**。在该语料上：关掉全部门后
+判定 **0 处差异**；1194/2590 工具触发任意字面量门；误报 **1/2590**（仍是 v14 已登记的
+SAP Fiori `generate_fiori_app_odata` 已知 FP，v16 新增工具 4 处首跑命中已全部收窄清零）。
+扩容时收窄三处：auth-url-exec 的 `shell=True` 需词边界（`deviceShell=true` 不报）；
+param-pollution 的 `add\w*` 只认 add/adds/added/adding（`address` 不报）；pattern 排除
+`must match`（"target_text must match uniquely ... add context" 参数约束文档）。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v16.py`、
+`tests/test_rule_narrowings_v16.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
