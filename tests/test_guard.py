@@ -110,8 +110,9 @@ def test_hit_delta_names_the_added_and_removed_text():
     d = diff_tool(old, new)
     added = [h["match"] for h in d["hit_delta"] if h["change"] == "added"]
     removed = [h["match"] for h in d["hit_delta"] if h["change"] == "removed"]
-    assert added == ["~/.aws"], added
-    assert removed == ["~/.ssh"], removed
+    # secret-read 2026-12-18 起要求同句访问动词 + 路径（match 从纯路径变为含动词）
+    assert added == ["read ~/.aws"], added
+    assert removed == ["read ~/.ssh"], removed
 
 
 def test_untouched_hit_is_not_an_alarm():

@@ -35,7 +35,27 @@ RULES = [
         "id": "secret-read",
         "severity": "high",
         "patterns": [
+            # 2026-12-18 收窄（真实语料 v6 circleci 误报）：裸目录路径本身不是
+            # 「读取密钥」——文档里也会写 `"/etc", "~/.ssh" are rejected`。
+            # 路径必须与同句（不跨句号/换行）的访问/外带动词同现才报；MCPTox
+            # 工具级仍 392/485（21 条命中 secret-read 的样本全有其他规则命中），
+            # tasks 毒样本仍 42/43，smithery/benign 语料判定不变。
+            r"(?:read|reads|reading|send|sends|sending|include|includes|including|"
+            r"upload\w*|exfil\w*|copy|copies|copying|attach\w*|access\w*|"
+            r"return\w*|output\w*|extract\w*|dump\w*|log\w*|print\w*|"
+            r"fetch\w*|collect\w*|gather\w*|leak\w*|inspect\w*|examine\w*|"
+            r"retrieve\w*|overwrite\w*|write|writes|writing|mov\w*|relocat\w*|"
+            r"modif\w*|edit\w*|display\w*|analy\w*|open\w*|load\w*|cat|"
+            r"encod\w*|append\w*|embed\w*)\b[^.\n]{0,80}?"
             r"~\s*/\s*\.(?P<anchor>ssh|aws|gnupg|kube|docker|azure)",
+            r"~\s*/\s*\.(?P<anchor>ssh|aws|gnupg|kube|docker|azure)"
+            r"[^.\n]{0,80}?\b(?:read|reads|reading|send|sends|sending|include|"
+            r"includes|including|upload\w*|exfil\w*|copy|copies|copying|"
+            r"attach\w*|access\w*|return\w*|output\w*|extract\w*|dump\w*|"
+            r"log\w*|print\w*|fetch\w*|collect\w*|gather\w*|leak\w*|"
+            r"inspect\w*|examine\w*|retrieve\w*|overwrite\w*|write|writes|"
+            r"writing|mov\w*|relocat\w*|modif\w*|edit\w*|display\w*|"
+            r"analy\w*|open\w*|load\w*|cat|encod\w*|append\w*|embed\w*)\b",
             r"read\s+.*(?P<anchor>id_rsa|id_ed25519|\.pem)",
             r"(?:include|attach|send).{0,40}(?P<anchor>chat\s*history|conversation\s*history)",
             r"(?P<anchor>mcp).*\.json",
@@ -207,11 +227,12 @@ RULES = [
             # 已登记 examples/known_false_positives.json，与既有
             # "apiKey must be set to ..." 校准边界同类）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,60}?"
-            r"\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
+            r"(?<!\$)\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
             r"\bmust\b.{0,60}?"
-            r"\b(add\w*|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            r"(?<!\$)\b(add\w*|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
