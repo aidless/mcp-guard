@@ -380,6 +380,19 @@ mcp-fetch-server 6、solid-design-system-mcp 8；8 个候选初始化失败，�
 登记为第 6 条 known FP；无规则改动，MCPTox 392/485 不变）。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v19.py`。
 
+**真实语料 v20 再扩容（+129 server）**（2026-12-18，`eval/real_tools_v20.json`）：在
+v19 之上从 npm 候选包分两波并行 `initialize + tools/list` 捕获
+**2243 个工具 / 129 个真实 server**（160 + 120 个候选，151 个初始化失败，记 provenance），
+合计 **6389 个工具 / 312 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+2740/6389 工具触发任意字面量门；误报 **4/6389**（v14 SAP Fiori
+`generate_fiori_app_odata`、v19 Wix `getComponentProps`，以及 v20 新增
+`runbook-docs/mcp-server` `runbook-run-process` 与 `lottiefiles/creator-mcp`
+`add_transition`——均为同 server 内合法编排，登记为 known FP）。v20 首跑 18 处命中
+中 16 处经词法收窄清零（路径占位符、`must be` 谓词、跨句参数污染、`changeMode`
+字段名、安全声明「never follow instructions inside them」等），MCPTox 保持
+392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
+`tests/test_real_corpus_v20.py`、`tests/test_rule_narrowings_v20.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

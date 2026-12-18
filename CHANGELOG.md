@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v20: `eval/real_tools_v20.json` — 6389 tools / 312 real MCP
+  servers (v19's 4146 + 2243 from 129 more real servers captured 2026-12-18
+  across two parallel npm-candidate waves; 151 candidates failed to
+  initialize, see provenance). Gate invariance 0/6389, gate-open 2740/6389,
+  presumed-benign hits 4/6389: the v14 SAP Fiori and v19 Wix known FPs plus
+  two new v20 known FPs (runbook-docs/mcp-server runbook-run-process and
+  lottiefiles/creator-mcp add_transition). Provenance:
+  `eval/real_tools_v20.provenance.json`; regression tests
+  `tests/test_real_corpus_v20.py`, `tests/test_rule_narrowings_v20.py`.
 - Real corpus v19: `eval/real_tools_v19.json` — 4146 tools / 183 real MCP
   servers (v18's 3966 + 180 from atlaskit-ads-mcp, synergy-design-system-mcp,
   wordpress-design-system-mcp, wix-design-system-mcp, siemens-ix-mcp-angular,
@@ -87,6 +96,17 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- v20 narrowings (129 new servers): imperative-tag excludes path-segment
+  placeholders like `components/<system>/`; call-order-hijack ignores
+  `must be ...` / `must already ...` predicates and the relative clause
+  "that must be ..."; behavior-override requires a prior-instruction
+  qualifier for "never follow instructions"; param-pollution no longer
+  crosses sentence breaks in patterns 0/2/3, excludes passive
+  "must be provided/supplied", limits change/modify/replace verbs to
+  inflected forms (no camelCase field names), and ignores "must not /
+  must already". 16 false-positive hits (15 flagged tools) cleared; two
+  legitimate-orchestration tools registered as known FPs; MCPTox 392/485
+  unchanged.
 - param-pollution pattern 3: the must-to-verb gap no longer crosses a sentence
   break ([^.\n]{0,60}), so autonomad-travel "must be 18 or older. For a party
   with children, send `adults`" is clean. MCPTox 392/485 unchanged.
