@@ -1,0 +1,150 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "awslabs-bedrock-kb": {
+   "argv": [
+    "uvx",
+    "awslabs.bedrock-kb-retrieval-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.bedrock-kb-retrieval-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 3
+  },
+  "awslabs-postgres": {
+   "argv": [
+    "uvx",
+    "awslabs.postgres-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "pg-mcp MCP server. This is the starting point for all solutions created",
+    "version": ""
+   },
+   "unique_tools": 7
+  },
+  "awslabs-memcached": {
+   "argv": [
+    "uvx",
+    "awslabs.memcached-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.memcached-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 22
+  },
+  "awslabs-valkey": {
+   "argv": [
+    "uvx",
+    "awslabs.valkey-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.valkey-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 12
+  },
+  "awslabs-documentdb": {
+   "argv": [
+    "uvx",
+    "awslabs.documentdb-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.documentdb-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 14
+  },
+  "awslabs-aws-network": {
+   "argv": [
+    "uvx",
+    "awslabs.aws-network-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.aws-core-network-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 27
+  },
+  "mcp-server-svn": {
+   "argv": [
+    "uvx",
+    "mcp-server-svn"
+   ],
+   "serverInfo": {
+    "name": "svn",
+    "version": "4.2.10"
+   },
+   "unique_tools": 17
+  },
+  "mcp-server-dictionary": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-dictionary"
+   ],
+   "serverInfo": {
+    "name": "dictionary-server",
+    "version": "0.0.1"
+   },
+   "unique_tools": 1
+  },
+  "mcp-server-ftp": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-ftp"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-ftp",
+    "version": "1.4.1"
+   },
+   "unique_tools": 11
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "awslabs-aws-api",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-aws-support",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-mysql",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-aws-iac",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "e2b-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-tasks",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-weaviate",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 1639,
+ "counts_by_server": {
+  "awslabs-bedrock-kb": 3,
+  "awslabs-postgres": 7,
+  "awslabs-memcached": 22,
+  "awslabs-valkey": 12,
+  "awslabs-documentdb": 14,
+  "awslabs-aws-network": 27,
+  "mcp-server-svn": 17,
+  "mcp-server-dictionary": 1,
+  "mcp-server-ftp": 11
+ },
+ "note": "real_tools_v12 = real_tools_v11 (1525, 79 servers) + 114 tools from 9 real servers captured 2026-12-18 (awslabs-bedrock-kb 3, awslabs-postgres 7, awslabs-memcached 22, awslabs-valkey 12, awslabs-documentdb 14, awslabs-aws-network 27, mcp-server-svn 17, mcp-server-dictionary 1, mcp-server-ftp 11). Failed: awslabs-aws-api, awslabs-aws-support, awslabs-mysql, awslabs-aws-iac, e2b-mcp-server, mcp-server-tasks, mcp-server-weaviate (all initialize timeout/no response)."
+}

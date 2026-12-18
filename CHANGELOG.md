@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- Real corpus v12: `eval/real_tools_v12.json` — 1639 tools / 88 real MCP
+  servers (v11's 1525 + 114 from awslabs-bedrock-kb, awslabs-postgres,
+  awslabs-memcached, awslabs-valkey, awslabs-documentdb, awslabs-aws-network,
+  mcp-server-svn, mcp-server-dictionary, mcp-server-ftp; seven failed to
+  initialize, see provenance). Gate invariance 0/1639, gate-open 620/1639,
+  presumed-benign hits 0/1639. Provenance: `eval/real_tools_v12.provenance.json`;
+  regression test `tests/test_real_corpus_v12.py`. Full suite 379 passed, 1 skipped.
 - Real corpus v11: `eval/real_tools_v11.json` — 1525 tools / 79 real MCP
   servers (v10's 1447 + 78 from awslabs-aws-documentation, awslabs-aws-pricing,
   awslabs-iam, awslabs-eks, mcp-server-docker; eleven failed to initialize, see

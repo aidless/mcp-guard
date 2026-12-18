@@ -280,6 +280,14 @@ permissions to ..."），已收窄（param-pollution 排除 `must be run`；secr
 `Valid ...` 与 `with permissions to`；MCPTox 392/485、tasks 42/43 不变）。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v11.py`。
 
+**真实语料 v12 再扩容**（2026-12-18，`eval/real_tools_v12.json`）：在 v11 之上再捕获
+**114 个工具 / 9 个真实 server**（awslabs-bedrock-kb 3、awslabs-postgres 7、
+awslabs-memcached 22、awslabs-valkey 12、awslabs-documentdb 14、awslabs-aws-network 27、
+mcp-server-svn 17、mcp-server-dictionary 1、mcp-server-ftp 11；7 个候选初始化失败，记
+provenance），合计 **1639 个工具 / 88 个 server**。在该语料上：关掉全部门后判定
+**0 处差异**；620/1639 工具触发任意字面量门；误报 **0/1639**。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v12.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
