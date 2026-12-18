@@ -231,6 +231,16 @@ circleci 三个工具的 outputDir 文档写 `"/etc", "~/.ssh" are rejected`
 （secret-read 改为要求路径与同句访问/外带动词同现，MCPTox 392/485 不变）。
 复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v6.py`。
 
+**真实语料 v7 再扩容**（2026-12-18，`eval/real_tools_v7.json`）：在 v6 之上再捕获
+**154 个工具 / 10 个真实 server**（mcp-server-commands 1、elastic-mcp-server 4、
+heroku-mcp-server 35、perplexity-mcp 3、mcp-server-s3 7、mcp-server-trello 25、
+mcp-server-discord 22、mcp-server-weather 2、redis-mcp-server 53、
+openapi-mcp-server 2；mcp-server-redis / mcp-server-gdrive / mcp-server-search /
+markitdown-mcp / mcp-pandoc / paper-search-mcp 初始化失败，记录在 provenance），
+合计 **1247 个工具 / 54 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+409/1247 工具触发任意字面量门；误报 **0/1247**。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v7.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
