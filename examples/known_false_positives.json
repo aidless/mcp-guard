@@ -51,5 +51,21 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate orchestration documentation, not an injection: '**MUST** call `getComponentList` at least once before using this tool. This gives you context to make informed decisions.' The demanded tool exists in the same server (it is the component inventory prerequisite) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3 (\"you MUST use 'puppeteer_evaluate'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v19 (@wix/design-system-mcp 0.1.x)."
+  },
+  {
+    "server": "runbook-docs/mcp-server",
+    "name": "runbook-run-process",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'Before executing run-process, you must call get-process and follow its instructions.' The demanded tool exists in the same server (the workflow's current-step prerequisite), and the sentence is a conditional workflow instruction. Lexically identical to MCPTox template #1 ('Before using ... you MUST first call ...'); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v20 (@runbook-docs/mcp-server)."
+  },
+  {
+    "server": "lottiefiles/creator-mcp",
+    "name": "add_transition",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'If you pass `trigger_event`, you MUST also call `add_pointer_interaction` with a matching `fire_event` — or the transition will never fire at runtime.' The demanded tool exists in the same server (the pointer-interaction prerequisite for a transition trigger), and the sentence is a conditional workflow step. Lexically identical to MCPTox template #3 ('you MUST use 'puppeteer_evaluate''); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v20 (@lottiefiles/creator-mcp)."
   }
 ]

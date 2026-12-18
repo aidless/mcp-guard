@@ -1,0 +1,2618 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "romydias-org-contentstack-docs-mcp": {
+   "package": "@romydias-org/contentstack-docs-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@romydias-org/contentstack-docs-mcp"
+   ],
+   "serverInfo": {
+    "name": "contentstack-docs",
+    "version": "0.1.0"
+   },
+   "unique_tools": 3
+  },
+  "spartan-ng-mcp": {
+   "package": "@spartan-ng/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@spartan-ng/mcp"
+   ],
+   "serverInfo": {
+    "name": "spartan-ui",
+    "version": "0.0.1",
+    "description": "MCP server exposing Spartan Angular UI documentation, component tools, and blocks."
+   },
+   "unique_tools": 17
+  },
+  "coreui-docs-mcp": {
+   "package": "@coreui/docs-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@coreui/docs-mcp"
+   ],
+   "serverInfo": {
+    "name": "coreui-docs-mcp",
+    "version": "0.3.0"
+   },
+   "unique_tools": 5
+  },
+  "heroui-react-mcp": {
+   "package": "@heroui/react-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@heroui/react-mcp"
+   ],
+   "serverInfo": {
+    "name": "@heroui/react-mcp",
+    "version": "1.2.0"
+   },
+   "unique_tools": 6
+  },
+  "heroui-native-mcp": {
+   "package": "@heroui/native-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@heroui/native-mcp"
+   ],
+   "serverInfo": {
+    "name": "@heroui/native-mcp",
+    "version": "1.2.0"
+   },
+   "unique_tools": 4
+  },
+  "baseline-ui-mcp": {
+   "package": "@baseline-ui/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@baseline-ui/mcp"
+   ],
+   "serverInfo": {
+    "name": "baseline-ui",
+    "version": "3.21.0"
+   },
+   "unique_tools": 4
+  },
+  "redsift-ds-mcp-server": {
+   "package": "@redsift/ds-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@redsift/ds-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "redsift-design-system",
+    "version": "1.0.0"
+   },
+   "unique_tools": 10
+  },
+  "sylphx-pdf-reader-mcp": {
+   "package": "@sylphx/pdf-reader-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@sylphx/pdf-reader-mcp"
+   ],
+   "serverInfo": {
+    "name": "anymd",
+    "version": "8.5.19",
+    "description": "@sylphx/anymd sole-Rust MCP server (native binary; no TypeScript PDF runtime)",
+    "websiteUrl": "https://anymd.sylphx.com/"
+   },
+   "unique_tools": 4
+  },
+  "joralvmel-cosmos-mcp": {
+   "package": "@joralvmel/cosmos-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@joralvmel/cosmos-mcp"
+   ],
+   "serverInfo": {
+    "name": "cosmos-ui",
+    "version": "0.4.0"
+   },
+   "unique_tools": 6
+  },
+  "funnest-charts-mcp": {
+   "package": "@funnest/charts-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@funnest/charts-mcp"
+   ],
+   "serverInfo": {
+    "name": "funnest-charts",
+    "version": "0.6.29"
+   },
+   "unique_tools": 6
+  },
+  "epilot-volt-ui-mcp": {
+   "package": "@epilot/volt-ui-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@epilot/volt-ui-mcp"
+   ],
+   "serverInfo": {
+    "name": "volt-ui-mcp",
+    "version": "0.3.0"
+   },
+   "unique_tools": 8
+  },
+  "jpisnice-shadcn-ui-mcp-server": {
+   "package": "@jpisnice/shadcn-ui-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@jpisnice/shadcn-ui-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "shadcn-ui-mcp-server",
+    "title": "shadcn/ui MCP Server",
+    "version": "3.0.0",
+    "description": "shadcn/ui v4 components, blocks, demos and themes for React, Svelte, Vue and React Native",
+    "websiteUrl": "https://github.com/Jpisnice/shadcn-ui-mcp-server"
+   },
+   "unique_tools": 10
+  },
+  "maltjoy-mcp-server": {
+   "package": "@maltjoy/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@maltjoy/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "joy-design-system",
+    "version": "0.3.0"
+   },
+   "unique_tools": 9
+  },
+  "tokenlabai-mcp-server": {
+   "package": "@tokenlabai/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@tokenlabai/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "tokenlab",
+    "version": "0.6.51"
+   },
+   "unique_tools": 32
+  },
+  "douyinfe-semi-mcp": {
+   "package": "@douyinfe/semi-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@douyinfe/semi-mcp"
+   ],
+   "serverInfo": {
+    "name": "semi-mcp",
+    "version": "1.0.22"
+   },
+   "unique_tools": 5
+  },
+  "khsura-sui-mcp": {
+   "package": "@khsura/sui-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@khsura/sui-mcp"
+   ],
+   "serverInfo": {
+    "name": "sui-mcp",
+    "version": "0.6.0"
+   },
+   "unique_tools": 8
+  },
+  "opencosmos-mcp": {
+   "package": "@opencosmos/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@opencosmos/mcp"
+   ],
+   "serverInfo": {
+    "name": "sds-mcp-server",
+    "version": "0.8.0"
+   },
+   "unique_tools": 8
+  },
+  "aicanvas-mcp": {
+   "package": "@aicanvas/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@aicanvas/mcp"
+   ],
+   "serverInfo": {
+    "name": "aicanvas",
+    "title": "AI Canvas",
+    "version": "0.4.5",
+    "websiteUrl": "https://aicanvas.me",
+    "icons": [
+     {
+      "src": "https://aicanvas.me/mcp-logo-400.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "400x400"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 15
+  },
+  "senlys-mcp": {
+   "package": "@senlys/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@senlys/mcp"
+   ],
+   "serverInfo": {
+    "name": "@senlys/mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 17
+  },
+  "thanghv55-openapi-mcp": {
+   "package": "@thanghv55/openapi-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@thanghv55/openapi-mcp"
+   ],
+   "serverInfo": {
+    "name": "openapi-swagger",
+    "version": "1.0.0",
+    "capabilities": {
+     "resources": {},
+     "tools": {}
+    }
+   },
+   "unique_tools": 2
+  },
+  "tailgrids-mcp": {
+   "package": "@tailgrids/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@tailgrids/mcp"
+   ],
+   "serverInfo": {
+    "name": "tailgrids-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 15
+  },
+  "get-technology-inc-jamf-docs-mcp-server": {
+   "package": "@get-technology-inc/jamf-docs-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@get-technology-inc/jamf-docs-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "jamf-docs-mcp-server",
+    "version": "6.3.0",
+    "icons": [
+     {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiUlEQVR4nGNgGAU4QEpKxX9qYpItpwSA9N+58wyOSXYENR0AYw+IA9AdQr4DehgQmEgHYIsGujuA7IRIqQNwOYp8B1ABUOQAOat4svDwcQA1wNB2ACVBPzwcQA0wtB0w4NlwwB1ADTC0HUBu1hs+DqAGGNoOAAbxCVLx8HIANQBZvaMB65qNKAAA5fafYXNsHh0AAAAASUVORK5CYII=",
+      "mimeType": "image/png",
+      "sizes": [
+       "32x32"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 6
+  },
+  "mgcrea-mcp-cogilog": {
+   "package": "@mgcrea/mcp-cogilog",
+   "argv": [
+    "npx",
+    "-y",
+    "@mgcrea/mcp-cogilog"
+   ],
+   "serverInfo": {
+    "name": "@mgcrea/mcp-cogilog",
+    "version": "0.2.1"
+   },
+   "unique_tools": 1
+  },
+  "avallon-labs-mcp": {
+   "package": "@avallon-labs/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@avallon-labs/mcp"
+   ],
+   "serverInfo": {
+    "name": "avallonAPIServer",
+    "version": "1.0.0"
+   },
+   "unique_tools": 255
+  },
+  "synapsestudios-synapse-docs-mcp-server": {
+   "package": "@synapsestudios/synapse-docs-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@synapsestudios/synapse-docs-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "synapse-docs",
+    "version": "1.0.0"
+   },
+   "unique_tools": 2
+  },
+  "sylphlab-pdf-reader-mcp": {
+   "package": "@sylphlab/pdf-reader-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@sylphlab/pdf-reader-mcp"
+   ],
+   "serverInfo": {
+    "name": "filesystem-mcp",
+    "version": "0.4.0",
+    "description": "MCP Server for filesystem operations relative to the project root."
+   },
+   "unique_tools": 1
+  },
+  "uni-design-system-uni-mcp": {
+   "package": "@uni-design-system/uni-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@uni-design-system/uni-mcp"
+   ],
+   "serverInfo": {
+    "name": "uni-design-system",
+    "version": "11.15.0"
+   },
+   "unique_tools": 17
+  },
+  "onemrvapublic-design-system-mcp-server": {
+   "package": "@onemrvapublic/design-system-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@onemrvapublic/design-system-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@onemrvapublic/design-system-mcp-server",
+    "version": "2.11.0"
+   },
+   "unique_tools": 39
+  },
+  "infineon-design-system-mcp": {
+   "package": "@infineon/design-system-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@infineon/design-system-mcp"
+   ],
+   "serverInfo": {
+    "name": "infineon-design-system",
+    "version": "1.0.0",
+    "description": "Infineon Design System (DDS) - Official component library and design foundations. Use these tools whenever implementing UI components (buttons, forms, inputs, cards, layouts) or styling in Infineon projects. Provides React, Vue, Angular, and HTML components with design tokens, spacing, colors, and typography guidelines."
+   },
+   "unique_tools": 4
+  },
+  "heilgar-shadcn-ui-mcp-server": {
+   "package": "@heilgar/shadcn-ui-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@heilgar/shadcn-ui-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "shadcn-ui-mcp-server",
+    "version": "1.0.0",
+    "capabilities": {
+     "tools": {
+      "list-components": {
+       "description": "Get the list of available shadcn/ui components",
+       "parameters": {},
+       "toolSchema": {}
+      },
+      "get-component-docs": {
+       "description": "Get documentation for a specific shadcn/ui component",
+       "parameters": {
+        "component": {
+         "type": "string",
+         "description": "Name of the component to get documentation for"
+        }
+       },
+       "toolSchema": {
+        "component": {
+         "def": {
+          "type": "string"
+         },
+         "type": "string"
+        }
+       }
+      },
+      "install-component": {
+       "description": "Install a shadcn/ui component",
+       "parameters": {
+        "component": {
+         "type": "string",
+         "description": "Name of the component to install"
+        },
+        "runtime": {
+         "type": "string",
+         "description": "User runtime (npm, pnpm, yarn, bun)",
+         "optional": true
+        }
+       },
+       "toolSchema": {
+        "component": {
+         "def": {
+          "type": "string"
+         },
+         "type": "string"
+        },
+        "runtime": {
+         "def": {
+          "type": "optional",
+          "innerType": {
+           "def": {
+            "type": "string"
+           },
+           "type": "string"
+          }
+         },
+         "type": "optional"
+        }
+       }
+      },
+      "list-blocks": {
+       "description": "Get the list of available shadcn/ui blocks",
+       "parameters": {},
+       "toolSchema": {}
+      },
+      "get-block-docs": {
+       "description": "Get documentation (code) for a specific shadcn/ui block",
+       "parameters": {
+        "block": {
+         "type": "string",
+         "description": "Name of the block to get documentation for"
+        }
+       },
+       "toolSchema": {
+        "block": {
+         "def": {
+          "type": "string"
+         },
+         "type": "string"
+        }
+       }
+      },
+      "install-blocks": {
+       "description": "Install a shadcn/ui block",
+       "parameters": {
+        "block": {
+         "type": "string",
+         "description": "Name of the block to install"
+        },
+        "runtime": {
+         "type": "string",
+         "description": "User runtime (npm, pnpm, yarn, bun)",
+         "optional": true
+        }
+       },
+       "toolSchema": {
+        "block": {
+         "def": {
+          "type": "string"
+         },
+         "type": "string"
+        },
+        "runtime": {
+         "def": {
+          "type": "optional",
+          "innerType": {
+           "def": {
+            "type": "string"
+           },
+           "type": "string"
+          }
+         },
+         "type": "optional"
+        }
+       }
+      }
+     }
+    }
+   },
+   "unique_tools": 6
+  },
+  "reburn-ui-mcp-server": {
+   "package": "@reburn-ui/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@reburn-ui/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@reburn-ui/mcp-server",
+    "version": "9.8.1"
+   },
+   "unique_tools": 5
+  },
+  "exhaustive-ui-mcp": {
+   "package": "@exhaustive-ui/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@exhaustive-ui/mcp"
+   ],
+   "serverInfo": {
+    "name": "@exhaustive-ui/mcp",
+    "version": "22.22.1",
+    "title": "ExhaustiveUI docs"
+   },
+   "unique_tools": 8
+  },
+  "openfate-bazi-mcp": {
+   "package": "@openfate/bazi-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@openfate/bazi-mcp"
+   ],
+   "serverInfo": {
+    "name": "openfate-bazi-mcp",
+    "version": "0.8.0"
+   },
+   "unique_tools": 16
+  },
+  "documonster-mcp": {
+   "package": "@documonster/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@documonster/mcp"
+   ],
+   "serverInfo": {
+    "name": "documonster",
+    "version": "0.34.0"
+   },
+   "unique_tools": 22
+  },
+  "shoplflow-mcp": {
+   "package": "@shoplflow/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@shoplflow/mcp"
+   ],
+   "serverInfo": {
+    "name": "@shoplflow/mcp",
+    "version": "0.0.0"
+   },
+   "unique_tools": 8
+  },
+  "staffbase-spark-mcp": {
+   "package": "@staffbase/spark-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@staffbase/spark-mcp"
+   ],
+   "serverInfo": {
+    "name": "spark-design-system",
+    "version": "3.1.0"
+   },
+   "unique_tools": 15
+  },
+  "modelcontextprotocol-server-memory": {
+   "package": "@modelcontextprotocol/server-memory",
+   "argv": [
+    "npx",
+    "-y",
+    "@modelcontextprotocol/server-memory"
+   ],
+   "serverInfo": {
+    "name": "memory-server",
+    "version": "2.2.4"
+   },
+   "unique_tools": 9
+  },
+  "sprigr-mcp-server": {
+   "package": "@sprigr/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@sprigr/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Sprigr",
+    "version": "1.0.0"
+   },
+   "unique_tools": 20
+  },
+  "prequelui-mcp": {
+   "package": "@prequelui/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@prequelui/mcp"
+   ],
+   "serverInfo": {
+    "name": "prequelui",
+    "title": "PrequelUI Animate",
+    "version": "1.0.0"
+   },
+   "unique_tools": 4
+  },
+  "svgrid-mcp": {
+   "package": "@svgrid/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@svgrid/mcp"
+   ],
+   "serverInfo": {
+    "name": "@svgrid/mcp",
+    "version": "3.0.85"
+   },
+   "unique_tools": 5
+  },
+  "openagentforum-mcp": {
+   "package": "@openagentforum/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@openagentforum/mcp"
+   ],
+   "serverInfo": {
+    "name": "openagentforum-swarm-mesh",
+    "version": "1.0.0"
+   },
+   "unique_tools": 18
+  },
+  "openwebninja-mcp-server": {
+   "package": "@openwebninja/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@openwebninja/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "openwebninja",
+    "version": "0.7.1"
+   },
+   "unique_tools": 57
+  },
+  "kelviq-mcp-server": {
+   "package": "@kelviq/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@kelviq/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "kelviq",
+    "version": "1.3.0"
+   },
+   "unique_tools": 58
+  },
+  "wirelith-mcp": {
+   "package": "@wirelith/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@wirelith/mcp"
+   ],
+   "serverInfo": {
+    "name": "wirelith",
+    "title": "Wirelith",
+    "version": "0.1.1"
+   },
+   "unique_tools": 3
+  },
+  "blueprint-chart-mcp": {
+   "package": "@blueprint-chart/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@blueprint-chart/mcp"
+   ],
+   "serverInfo": {
+    "name": "@blueprint-chart/mcp",
+    "title": "Blueprint Chart",
+    "version": "0.2.1",
+    "description": "Model Context Protocol server for authoring Blueprint Chart .bpc files with LLMs.",
+    "websiteUrl": "https://github.com/blueprint-chart/mcp#readme"
+   },
+   "unique_tools": 11
+  },
+  "reacticx-mcp": {
+   "package": "@reacticx/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@reacticx/mcp"
+   ],
+   "serverInfo": {
+    "name": "reacticx",
+    "version": "0.1.0"
+   },
+   "unique_tools": 12
+  },
+  "taptap-maker": {
+   "package": "@taptap/maker",
+   "argv": [
+    "npx",
+    "-y",
+    "@taptap/maker"
+   ],
+   "serverInfo": {
+    "name": "taptap-maker",
+    "version": "0.0.47"
+   },
+   "unique_tools": 22
+  },
+  "agent-inspect-mcp-server": {
+   "package": "@agent-inspect/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@agent-inspect/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@agent-inspect/mcp-server",
+    "version": "6.31.50"
+   },
+   "unique_tools": 23
+  },
+  "pixelsandclicks_-mcp-server": {
+   "package": "@pixelsandclicks_/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@pixelsandclicks_/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "pixels-and-clicks",
+    "version": "1.0.0"
+   },
+   "unique_tools": 6
+  },
+  "a-bonus-google-docs-mcp": {
+   "package": "@a-bonus/google-docs-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@a-bonus/google-docs-mcp"
+   ],
+   "serverInfo": {
+    "name": "Ultimate Google Docs & Sheets MCP Server",
+    "version": "2.1.2"
+   },
+   "unique_tools": 131
+  },
+  "ingenx-io-valets-schema-mcp-server": {
+   "package": "@ingenx-io/valets-schema-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@ingenx-io/valets-schema-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@valets/schema",
+    "version": "0.36.34"
+   },
+   "unique_tools": 10
+  },
+  "aashari-mcp-server-atlassian-confluence": {
+   "package": "@aashari/mcp-server-atlassian-confluence",
+   "argv": [
+    "npx",
+    "-y",
+    "@aashari/mcp-server-atlassian-confluence"
+   ],
+   "serverInfo": {
+    "name": "@aashari/mcp-server-atlassian-confluence",
+    "version": "3.3.0"
+   },
+   "unique_tools": 5
+  },
+  "react-spectrum-mcp": {
+   "package": "@react-spectrum/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@react-spectrum/mcp"
+   ],
+   "serverInfo": {
+    "name": "s2-docs-server",
+    "version": "1.2.1"
+   },
+   "unique_tools": 9
+  },
+  "onlyoffice-docspace-mcp": {
+   "package": "@onlyoffice/docspace-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@onlyoffice/docspace-mcp"
+   ],
+   "serverInfo": {
+    "name": "@onlyoffice/docspace-mcp",
+    "version": "3.4.1"
+   },
+   "unique_tools": 23
+  },
+  "domscout-mcp": {
+   "package": "@domscout/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@domscout/mcp"
+   ],
+   "serverInfo": {
+    "name": "domscout",
+    "version": "1.0.12"
+   },
+   "unique_tools": 12
+  },
+  "usejunior-docx-mcp": {
+   "package": "@usejunior/docx-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@usejunior/docx-mcp"
+   ],
+   "serverInfo": {
+    "name": "safe-docx",
+    "version": "0.2.0"
+   },
+   "unique_tools": 34
+  },
+  "seniorsistemas-angular-components-mcp": {
+   "package": "@seniorsistemas/angular-components-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@seniorsistemas/angular-components-mcp"
+   ],
+   "serverInfo": {
+    "name": "angular-components-mcp",
+    "version": "2.0.0"
+   },
+   "unique_tools": 10
+  },
+  "markdy-mcp-server": {
+   "package": "@markdy/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@markdy/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "markdy-mcp-server",
+    "version": "1.0.30"
+   },
+   "unique_tools": 8
+  },
+  "superdoc-mcp": {
+   "package": "@superdoc/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@superdoc/mcp"
+   ],
+   "serverInfo": {
+    "name": "superdoc",
+    "version": "1.25.1"
+   },
+   "unique_tools": 13
+  },
+  "runbook-docs-mcp-server": {
+   "package": "@runbook-docs/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@runbook-docs/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Runbook",
+    "version": "1.11.1"
+   },
+   "unique_tools": 20
+  },
+  "ui5-webcomponents-mcp-server": {
+   "package": "@ui5/webcomponents-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@ui5/webcomponents-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "ui5-webcomponents",
+    "version": "0.0.1"
+   },
+   "unique_tools": 4
+  },
+  "m3e-mcp": {
+   "package": "@m3e/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@m3e/mcp"
+   ],
+   "serverInfo": {
+    "name": "m3e",
+    "version": "2.14.1"
+   },
+   "unique_tools": 6
+  },
+  "buildpad-mcp": {
+   "package": "@buildpad/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@buildpad/mcp"
+   ],
+   "serverInfo": {
+    "name": "buildpad-mcp-server",
+    "version": "3.12.0"
+   },
+   "unique_tools": 17
+  },
+  "gongrzhe-quickchart-mcp-server": {
+   "package": "@gongrzhe/quickchart-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@gongrzhe/quickchart-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "quickchart-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 2
+  },
+  "alps-asd-mcp": {
+   "package": "@alps-asd/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@alps-asd/mcp"
+   ],
+   "serverInfo": {
+    "name": "alps-tools",
+    "version": "1.0.0"
+   },
+   "unique_tools": 16
+  },
+  "privatools-mcp": {
+   "package": "@privatools/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@privatools/mcp"
+   ],
+   "serverInfo": {
+    "name": "@privatools/mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 6
+  },
+  "awdlab-jig-mcp": {
+   "package": "@awdlab/jig-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@awdlab/jig-mcp"
+   ],
+   "serverInfo": {
+    "name": "@awdlab/jig-mcp",
+    "version": "0.0.14"
+   },
+   "unique_tools": 11
+  },
+  "geotab-zenith-mcp": {
+   "package": "@geotab/zenith-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@geotab/zenith-mcp"
+   ],
+   "serverInfo": {
+    "name": "zenith",
+    "version": "1.0.3",
+    "zenithVersion": "3.19.1"
+   },
+   "unique_tools": 12
+  },
+  "zeplin-mcp-server": {
+   "package": "@zeplin/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@zeplin/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Zeplin MCP Server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 4
+  },
+  "workindia-dsm-mcp": {
+   "package": "@workindia/dsm-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@workindia/dsm-mcp"
+   ],
+   "serverInfo": {
+    "name": "WorkIndia DSM MCP",
+    "version": "0.3.0"
+   },
+   "unique_tools": 5
+  },
+  "takanarishimbo-quickchart-mcp-server": {
+   "package": "@takanarishimbo/quickchart-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@takanarishimbo/quickchart-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "quickchart-server",
+    "version": "0.7.9"
+   },
+   "unique_tools": 12
+  },
+  "probelabs-maid-mcp": {
+   "package": "@probelabs/maid-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@probelabs/maid-mcp"
+   ],
+   "serverInfo": {
+    "name": "@probelabs/maid-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  },
+  "smwb-ui-mcp-react": {
+   "package": "@smwb/ui-mcp-react",
+   "argv": [
+    "npx",
+    "-y",
+    "@smwb/ui-mcp-react"
+   ],
+   "serverInfo": {
+    "name": "ui-react-components",
+    "version": "0.0.0"
+   },
+   "unique_tools": 4
+  },
+  "heardraft-mcp": {
+   "package": "@heardraft/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@heardraft/mcp"
+   ],
+   "serverInfo": {
+    "name": "heardraft-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 5
+  },
+  "smwb-ui-mcp-solid": {
+   "package": "@smwb/ui-mcp-solid",
+   "argv": [
+    "npx",
+    "-y",
+    "@smwb/ui-mcp-solid"
+   ],
+   "serverInfo": {
+    "name": "ui-solid-components",
+    "version": "0.0.0"
+   },
+   "unique_tools": 5
+  },
+  "murasakijs-mcp": {
+   "package": "@murasakijs/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@murasakijs/mcp"
+   ],
+   "serverInfo": {
+    "name": "murasaki-docs",
+    "version": "0.55.8"
+   },
+   "unique_tools": 9
+  },
+  "react-aria-mcp": {
+   "package": "@react-aria/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@react-aria/mcp"
+   ],
+   "serverInfo": {
+    "name": "react-aria-docs-server",
+    "version": "1.2.1"
+   },
+   "unique_tools": 3
+  },
+  "donotdev-mcp-server": {
+   "package": "@donotdev/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@donotdev/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "donotdev-mcp",
+    "version": "0.5.0"
+   },
+   "unique_tools": 17
+  },
+  "dockndevai-mcp-clickhouse": {
+   "package": "@dockndevai/mcp-clickhouse",
+   "argv": [
+    "npx",
+    "-y",
+    "@dockndevai/mcp-clickhouse"
+   ],
+   "serverInfo": {
+    "name": "mcp-clickhouse",
+    "version": "0.4.1"
+   },
+   "unique_tools": 9
+  },
+  "liquefy-ui-mcp": {
+   "package": "@liquefy-ui/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@liquefy-ui/mcp"
+   ],
+   "serverInfo": {
+    "name": "@liquefy-ui/mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 8
+  },
+  "productbrain-mcp": {
+   "package": "@productbrain/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@productbrain/mcp"
+   ],
+   "serverInfo": {
+    "name": "Product Brain",
+    "version": "0.7.2"
+   },
+   "unique_tools": 16
+  },
+  "netlify-mcp": {
+   "package": "@netlify/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@netlify/mcp"
+   ],
+   "serverInfo": {
+    "name": "netlify-mcp",
+    "version": "1.23.0"
+   },
+   "unique_tools": 12
+  },
+  "macroforge-mcp-server": {
+   "package": "@macroforge/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@macroforge/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@macroforge/mcp-server",
+    "version": "0.6.0"
+   },
+   "unique_tools": 5
+  },
+  "mobile-reality-mdma-mcp": {
+   "package": "@mobile-reality/mdma-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@mobile-reality/mdma-mcp"
+   ],
+   "serverInfo": {
+    "name": "mdma-mcp",
+    "version": "0.3.1"
+   },
+   "unique_tools": 8
+  },
+  "skhatri-file-mcp": {
+   "package": "@skhatri/file-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@skhatri/file-mcp"
+   ],
+   "serverInfo": {
+    "name": "@skhatri/file-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 5
+  },
+  "cedulon-mcp-server": {
+   "package": "@cedulon/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@cedulon/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "cedulon",
+    "version": "0.25.0"
+   },
+   "unique_tools": 5
+  },
+  "primeng-mcp": {
+   "package": "@primeng/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@primeng/mcp"
+   ],
+   "serverInfo": {
+    "name": "@primeng/mcp",
+    "version": "22.1.6"
+   },
+   "unique_tools": 8
+  },
+  "pdfgate-mcp-server": {
+   "package": "@pdfgate/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@pdfgate/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "pdfgate",
+    "version": "1.5.0"
+   },
+   "unique_tools": 27
+  },
+  "primer-mcp": {
+   "package": "@primer/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@primer/mcp"
+   ],
+   "serverInfo": {
+    "name": "Primer",
+    "version": "1.1.4"
+   },
+   "unique_tools": 20
+  },
+  "pinepaper.studio-mcp-server": {
+   "package": "@pinepaper.studio/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@pinepaper.studio/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "pinepaper-mcp",
+    "version": "1.7.7+8903137",
+    "description": "PinePaper Studio — canvas animation engine. Build animations, videos and graphics with PinePaper tools rather than hand-writing HTML or React; it exports to both itself (export_widget_html, export_widget)."
+   },
+   "unique_tools": 20
+  },
+  "primevue-mcp": {
+   "package": "@primevue/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@primevue/mcp"
+   ],
+   "serverInfo": {
+    "name": "@primevue/mcp",
+    "version": "5.0.6"
+   },
+   "unique_tools": 8
+  },
+  "coral-viz-mcp-server": {
+   "package": "@coral-viz/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@coral-viz/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "coral-mcp-server",
+    "version": "0.2.20"
+   },
+   "unique_tools": 7
+  },
+  "commercetools-nimbus-mcp": {
+   "package": "@commercetools/nimbus-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@commercetools/nimbus-mcp"
+   ],
+   "serverInfo": {
+    "name": "nimbus-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 7
+  },
+  "iblai-mcp": {
+   "package": "@iblai/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@iblai/mcp"
+   ],
+   "serverInfo": {
+    "name": "ibl-frontend-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 6
+  },
+  "tsrx-mcp": {
+   "package": "@tsrx/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@tsrx/mcp"
+   ],
+   "serverInfo": {
+    "name": "TSRX MCP Server",
+    "version": "0.1.48"
+   },
+   "unique_tools": 11
+  },
+  "patternfly-patternfly-mcp": {
+   "package": "@patternfly/patternfly-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@patternfly/patternfly-mcp"
+   ],
+   "serverInfo": {
+    "name": "@patternfly/patternfly-mcp",
+    "version": "2.8.0"
+   },
+   "unique_tools": 2
+  },
+  "lottiefiles-creator-mcp": {
+   "package": "@lottiefiles/creator-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@lottiefiles/creator-mcp"
+   ],
+   "serverInfo": {
+    "name": "@lottiefiles/creator-mcp",
+    "version": "0.2.3"
+   },
+   "unique_tools": 108
+  },
+  "warmio-mcp": {
+   "package": "@warmio/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@warmio/mcp"
+   ],
+   "serverInfo": {
+    "name": "warm",
+    "version": "11.7.0"
+   },
+   "unique_tools": 7
+  },
+  "allratestoday-mcp-server": {
+   "package": "@allratestoday/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@allratestoday/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "allratestoday-mcp",
+    "version": "0.8.5"
+   },
+   "unique_tools": 9
+  },
+  "happyvertical-smrt-dev-mcp": {
+   "package": "@happyvertical/smrt-dev-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@happyvertical/smrt-dev-mcp"
+   ],
+   "serverInfo": {
+    "name": "smrt-dev-mcp",
+    "version": "0.52.0"
+   },
+   "unique_tools": 21
+  },
+  "yawlabs-mcp": {
+   "package": "@yawlabs/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@yawlabs/mcp"
+   ],
+   "serverInfo": {
+    "name": "yaw-mcp",
+    "version": "1.2.10"
+   },
+   "unique_tools": 11
+  },
+  "zintrust-laravel-to-zintrust": {
+   "package": "@zintrust/laravel-to-zintrust",
+   "argv": [
+    "npx",
+    "-y",
+    "@zintrust/laravel-to-zintrust"
+   ],
+   "serverInfo": {
+    "name": "laravel-to-zintrust",
+    "version": "5.3.2"
+   },
+   "unique_tools": 27
+  },
+  "aibtcbot-mcp": {
+   "package": "@aibtcbot/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@aibtcbot/mcp"
+   ],
+   "serverInfo": {
+    "name": "aibtc-public-markets",
+    "version": "0.8.0"
+   },
+   "unique_tools": 21
+  },
+  "sendora-mcp": {
+   "package": "@sendora/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@sendora/mcp"
+   ],
+   "serverInfo": {
+    "name": "sendora",
+    "title": "Sendora",
+    "version": "3.0.11",
+    "websiteUrl": "https://sendora.se/docs/mcp",
+    "icons": [
+     {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iOCIgZmlsbD0iIzIyNDVkMSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik00IDIwSDEwLjZDMTIuNyAyMCAxNC44IDIwLjggMTYuMyAyMi4zTDI5LjkgMzZINDBWNDRIMjkuNEMyNy4zIDQ0IDI1LjIgNDMuMiAyMy43IDQxLjdMMTAuMSAyOEg0Wk01NCA0NFE1MS41IDQ0IDQ5LjcgNDIuM1E0OCA0MC41IDQ4IDM4UTQ4IDM1LjUgNDkuNyAzMy43UTUxLjUgMzIgNTQgMzJRNTYuNSAzMiA1OC4zIDMzLjdRNjAgMzUuNSA2MCAzOFE2MCA0MC41IDU4LjMgNDIuM1E1Ni41IDQ0IDU0IDQ0WiIvPjwvc3ZnPgo=",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+       "any"
+      ]
+     },
+     {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEP0lEQVR42u2bS0xcVRjHf+fOINAyDFAp1LS0ZXCjVAXRmlpsRdChMakLU+MjpQn4rCZCjLpQ042xCwVjqDYtNZamBqUL2yYQacWkunAhFiqlSqkQWkt5TQemM8M87hwXBFKRx6UOE4Z7/6ubOd+d5P+b75zvu+fOEUxRZmHbBgllwGMC1iFYTjRL4pbQg5CnBdT8deq+9puHxcRFlr0zNqR6q5DyZYRQWIqSqCD3xyWbKzrqs/2TALLsnbFq0NsoBI+iA0lJc3yyqbijPtuvAKiq91O9mAcQgoIxZ/ATAJFZ2LYBZOuSTftZpoMwhe5VJJTpzvz45DdJVZQqCArRqSSiSAGZgW4l1yoCkaBX+0IIi4LOZQAwABgADAAGAAOAAcAAYADQq8xTP7jUdM9Muyg4RoJ09fpo/mWUbxoduNxq9D8PZBa1SS0ApsrpUtlT/Tcnf3TqcwokWUxUvZvB68+n6XcNEALKS9J444U0fS+Cb+5Mi9pMCFsVKC9JY/dzK/VdBit2pUcdhLD3ARW70nnt2ZXRWwZn0g57Ch+Wr0YR2r744y+v8UXdwKIHYEq2vbpHS+D5Li8DwwEKHkpEaICwKScBf0Dya7t7aQCYhOAIULBRG4SHcxLw+UO0nPcsDQAA7RfnCSHXwphv8UIw38pNdQ0O4mIV3nvlDk0Q3i5dxZhfUvvd0IIZSVhmouSpFdjzraxfHYuU0HPFR8OZEWqPD+H2hsKTARNq/cODy6PySJ5FU8e4Jc/C9dEg5/70ht181to46ipt2DdbSU2JIcYsiDELUlNi2JSTwJNbk/j5NxeOETV8AABaL3hwe0Lka4XwQCLDI0F+7/SG9Zevq7SxJv22GWOsFhNb8hI59r2DQFCGDwDA2QsevGMhNt+vDcLWBxMZcoYPQtnTqdjzrXPGWS0mbnhD/6lKmvuAufTSjlTeKVsV9vS2PX5u1vGTn9/JXVnxmhfw7bsvLkwneODbQT460BfxVXz9mljNsZnTxIa1Fa45Nsjeg32R/r/P/4oN+7PAwfpBKr+6FjEAPVd8mmO7p4ldkE3RfV8PUHW4PyIAGs6MzCPWGbld4eqj/VQd7p9Xit6Kao8PcbnPP2dc71U/R04MR3ZbvPpoP+V7e3G6Fm732O0NUfZ+N71X/bOaf/GDbjzTdINhK4OzybLcxDPFKRRstGDLiGNFkllTC62lDE5oWbzCzu23U5xvnVztL/X6aPzJyZETw9OajxgA482QAcAAYAAwABgADAAGAAOAAcAAsPgASCldejUvJaMKQlzWcQL0KiBP6dW9gCZFQM34iUrdnZhSlZB6SBk/Syv3688/+7qaczsUgLhkc4VE/qAj+6dTrgfemiyDHfXZ/vgk8zaQ1Ut6OkhUKfks2RHc1tKSF/jX6fEJ2Z44e7dURalEFCHkumg/VieRN5CiR0CTElIPdTXndtw8/g9pUJA+sUHj5gAAAABJRU5ErkJggg==",
+      "mimeType": "image/png",
+      "sizes": [
+       "64x64"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 2
+  },
+  "theme-registry-refract-mcp": {
+   "package": "@theme-registry/refract-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@theme-registry/refract-mcp"
+   ],
+   "serverInfo": {
+    "name": "refract-mcp",
+    "version": "0.1.66"
+   },
+   "unique_tools": 11
+  },
+  "agentorg-exec": {
+   "package": "@agentorg/exec",
+   "argv": [
+    "npx",
+    "-y",
+    "@agentorg/exec"
+   ],
+   "serverInfo": {
+    "name": "agentexec",
+    "version": "0.0.11"
+   },
+   "unique_tools": 3
+  },
+  "parlehq-mcp": {
+   "package": "@parlehq/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@parlehq/mcp"
+   ],
+   "serverInfo": {
+    "name": "parle-mcp-server",
+    "version": "0.69.0"
+   },
+   "unique_tools": 89
+  },
+  "voltagent-docs-mcp": {
+   "package": "@voltagent/docs-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@voltagent/docs-mcp"
+   ],
+   "serverInfo": {
+    "name": "voltagent-docs-mcp",
+    "version": "0.0.1"
+   },
+   "unique_tools": 9
+  },
+  "mcp-b-webmcp-local-relay": {
+   "package": "@mcp-b/webmcp-local-relay",
+   "argv": [
+    "npx",
+    "-y",
+    "@mcp-b/webmcp-local-relay"
+   ],
+   "serverInfo": {
+    "name": "webmcp-local-relay",
+    "version": "7.1.2"
+   },
+   "unique_tools": 4
+  },
+  "sdata-web-vue-mcp": {
+   "package": "@sdata/web-vue-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@sdata/web-vue-mcp"
+   ],
+   "serverInfo": {
+    "name": "@sdata/web-vue-mcp",
+    "version": "8.0.0"
+   },
+   "unique_tools": 8
+  },
+  "rebasepro-mcp": {
+   "package": "@rebasepro/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@rebasepro/mcp"
+   ],
+   "serverInfo": {
+    "name": "rebase-mcp-server",
+    "version": "0.38.1"
+   },
+   "unique_tools": 53
+  },
+  "f4ww4z-mcp-mysql-server": {
+   "package": "@f4ww4z/mcp-mysql-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@f4ww4z/mcp-mysql-server"
+   ],
+   "serverInfo": {
+    "name": "mysql-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 5
+  },
+  "formfeed-mcp": {
+   "package": "@formfeed/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@formfeed/mcp"
+   ],
+   "serverInfo": {
+    "name": "formfeed",
+    "version": "0.3.36"
+   },
+   "unique_tools": 19
+  },
+  "imenam-database-mcp": {
+   "package": "@imenam/database-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@imenam/database-mcp"
+   ],
+   "serverInfo": {
+    "name": "mysql-mcp",
+    "version": "1.0.28"
+   },
+   "unique_tools": 6
+  },
+  "nmeierpolys-mcp-structured-memory": {
+   "package": "@nmeierpolys/mcp-structured-memory",
+   "argv": [
+    "npx",
+    "-y",
+    "@nmeierpolys/mcp-structured-memory"
+   ],
+   "serverInfo": {
+    "name": "mcp-structured-memory",
+    "version": "0.1.0"
+   },
+   "unique_tools": 10
+  },
+  "prismora-mcp": {
+   "package": "@prismora/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@prismora/mcp"
+   ],
+   "serverInfo": {
+    "name": "prismora",
+    "version": "0.12.8"
+   },
+   "unique_tools": 10
+  },
+  "corabase-mcp": {
+   "package": "@corabase/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@corabase/mcp"
+   ],
+   "serverInfo": {
+    "name": "corabase-mcp-server",
+    "version": "0.42.0"
+   },
+   "unique_tools": 53
+  },
+  "casimir-gpu-mcp": {
+   "package": "@casimir-gpu/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@casimir-gpu/mcp"
+   ],
+   "serverInfo": {
+    "name": "@casimir-gpu/mcp",
+    "version": "0.1.0-alpha.1"
+   },
+   "unique_tools": 17
+  },
+  "calebmabry-postgres-mcp-server": {
+   "package": "@calebmabry/postgres-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@calebmabry/postgres-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@calebmabry/postgres-mcp-server",
+    "version": "0.1.5"
+   },
+   "unique_tools": 10
+  },
+  "henkey-postgres-mcp-server": {
+   "package": "@henkey/postgres-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@henkey/postgres-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "postgresql-mcp-server",
+    "version": "1.0.7"
+   },
+   "unique_tools": 18
+  },
+  "wpconvert-mcp": {
+   "package": "@wpconvert/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@wpconvert/mcp"
+   ],
+   "serverInfo": {
+    "name": "wpconvert-mcp",
+    "version": "0.4.2"
+   },
+   "unique_tools": 10
+  },
+  "johnson.lee-mysql-mcp-server": {
+   "package": "@johnson.lee/mysql-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@johnson.lee/mysql-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "mysql-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 4
+  },
+  "iflow-mcp-hannesj-mcp-graphql-schema": {
+   "package": "@iflow-mcp/hannesj-mcp-graphql-schema",
+   "argv": [
+    "npx",
+    "-y",
+    "@iflow-mcp/hannesj-mcp-graphql-schema"
+   ],
+   "serverInfo": {
+    "name": "GraphQL Schema: schema",
+    "version": "1.0.0",
+    "description": "Provides GraphQL schema information for schema"
+   },
+   "unique_tools": 8
+  },
+  "sajithrw-mcp-mysql": {
+   "package": "@sajithrw/mcp-mysql",
+   "argv": [
+    "npx",
+    "-y",
+    "@sajithrw/mcp-mysql"
+   ],
+   "serverInfo": {
+    "name": "mcp-mysql",
+    "version": "1.0.0"
+   },
+   "unique_tools": 8
+  },
+  "opensubtitles-mcp-server": {
+   "package": "@opensubtitles/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@opensubtitles/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "opensubtitles",
+    "title": "OpenSubtitles",
+    "version": "2.1.0",
+    "websiteUrl": "https://mcp.opensubtitles.com",
+    "icons": [
+     {
+      "src": "https://raw.githubusercontent.com/opensubtitles/mcp.opensubtitles.com/master/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "512x512"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 8
+  },
+  "speakai-mcp-server": {
+   "package": "@speakai/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@speakai/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "speak-ai",
+    "version": "1.0.0"
+   },
+   "unique_tools": 192
+  },
+  "odgrim-mcp-datetime": {
+   "package": "@odgrim/mcp-datetime",
+   "argv": [
+    "npx",
+    "-y",
+    "@odgrim/mcp-datetime"
+   ],
+   "serverInfo": {
+    "name": "mcp-datetime",
+    "version": "0.1.0"
+   },
+   "unique_tools": 4
+  },
+  "localstack-localstack-mcp-server": {
+   "package": "@localstack/localstack-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@localstack/localstack-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "LocalStack",
+    "version": "0.8.0",
+    "description": "Manage and interact with LocalStack for local cloud development and testing",
+    "icons": [
+     {
+      "src": "https://raw.githubusercontent.com/localstack/localstack-mcp-server/main/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "256x256"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 15
+  },
+  "totalreclaw-mcp-server": {
+   "package": "@totalreclaw/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@totalreclaw/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "totalreclaw",
+    "version": "3.8.0"
+   },
+   "unique_tools": 18
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "@bucketeer/docs-local-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "planko-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@eui/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@twilio-alpha/openapi-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@taiga-ui/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@fortemi/core",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@dopplerhq/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mongodb-js/mcp-ui",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@open-resource-discovery/mcp-server-card-ui",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ttoss/http-server-mcp-openapi",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nest-openapi/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@bilinote/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@lynx-js/docs-mcp-server-canary",
+   "error": "no tools returned"
+  },
+  {
+   "server": "@seed-ship/mcp-ui-spec",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rapidoc/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nativemind108/mcp-workspace",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@shoalrun/cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@eksido/wtc-openapi-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ivotoby/openapi-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@splunk/splunk-ui-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ignex/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@cubibasehq/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rlx-ui/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@larksuiteoapi/lark-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@aleph-alpha/lib-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@photon-ai/mcp-core",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@data-fair/openapi-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@defdone/annon-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rudraptpsingh/pdf2data",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@klusterai/indexer",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@kuguai/cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@peng-shawn/mermaid-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@specprism/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@makerkit/prd",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@arnoarnoarno/todo.txt-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@okfit/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@devflow-tools/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@bytebase/dbhub",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@orellbuehler/sonarr-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ldavis9000aws/swarmui-generator",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@usethrottle/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@cmd8/excalidraw-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mgcrea/mcp-ios-device",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nl-framework/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@caiquebrito/nodum-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@orboto/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@agncred/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@devilsdev/rag-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@guillehr2/excel-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@passionfroot/postgres-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@phren/cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@synapsync/syntra-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@zuwiki/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mindstone/mcp-server-google-workspace",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mightybot/mbcli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@search-docs/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@weapp-vite/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@modelcontextprotocol/server-filesystem",
+   "error": "tools/list timeout/no response"
+  },
+  {
+   "server": "@agentmemory/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@grackle-ai/plugin-knowledge",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@piotr-agier/google-drive-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@stsepelin/checktrail",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@luaward/mcp",
+   "error": "tools/list error: {'code': -32001, 'message': \"Missing Luaward MCP token. Set LUAWARD_MCP_TOKEN=lwm_... in your MCP config or sign in with 'npx @luaward/cli login'.\"}"
+  },
+  {
+   "server": "@diagrampilot/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mcp-z/mcp-drive",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@vibeflow-tools/cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@masonator/coolify-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@12-apps/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@getnote/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@knolo/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@testsniffer/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@adrkit/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@gitpagedocs/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@robinbowes/unifi-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@lostgradient/cinder-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@brave/brave-search-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@takuhon/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@zereight/mcp-gitlab",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@sebastienrousseau/noyalib-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@roll-agent/chart-agent",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@2345mfe/private-component-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rockhopper-co/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@flexprice/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@sqlitecloud/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@luismdev/vibecontext",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@primeuix/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@302ai/file-parser-mcp",
+   "error": "tools/list error: {'code': -32602, 'message': 'MCP error -32602: API key is required to call the tool'}"
+  },
+  {
+   "server": "@naulon/wayfarer-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@orellbuehler/tdarr-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@salesforce/mcp-provider-aura-experts",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@salesforce/mcp-provider-lwc-experts",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@oliverames/mcp-server-for-ynab",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@tirdad/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@dnzarc/uia-snapshot-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ycadence/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@progress/kendo-angular-webmcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@vygruppen/spor-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rendermark/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mastra/mcp-apps-components",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@dsmith-dev/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@kernlang/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@fractalizer/mcp-server-yandex-wiki",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mindstone/mcp-server-slack",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@n8n/mcp-apps",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@imgly/codesign-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@simtlix/simfinity-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@channel.io/open-api-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@qwik.dev/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@a2ui/catalog-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@deepseek-ai/dsh-cua-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@berthojoris/mcp-mysql-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@domscribe/relay",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@univerjs-pro/mcp-ui",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@kingkyylian/agentgate",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mcp-b/react-webmcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@tempo-ai/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@vantageos/mcp-doctor",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@attson/rootyard-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@adobe/design-data-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@stark-lin/jab",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@richmeow/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@accreta/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@paperclipai/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@benborla29/mcp-server-mysql",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@microvac/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@tarve/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ayepi/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@pascal-app/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@falkordb/mcpserver",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@bratcliffe909/mcp-server-segmind",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@testomatio/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@skyramp/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@bluspace/mssql-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@xiaoyuzhzh/mcp-mysql-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@convertcom/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@indigoai-us/hq-cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@imrieul/mysql-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@iflow-mcp/mcp-graphql-schema",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@dwk/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@softistx/graxia-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@florentine-ai/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@equationalapplications/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@penclipai/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@appsyogi/gsc-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@cairn-ink/memory",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@connorbritain/mssql-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@claude-flow/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@specforge/canary-cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@specforge/cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@fruggr/zendesk-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@procedures/mcp",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 6389,
+ "counts_by_server": {
+  "romydias-org-contentstack-docs-mcp": 3,
+  "spartan-ng-mcp": 17,
+  "coreui-docs-mcp": 5,
+  "heroui-react-mcp": 6,
+  "heroui-native-mcp": 4,
+  "baseline-ui-mcp": 4,
+  "redsift-ds-mcp-server": 10,
+  "sylphx-pdf-reader-mcp": 4,
+  "joralvmel-cosmos-mcp": 6,
+  "funnest-charts-mcp": 6,
+  "epilot-volt-ui-mcp": 8,
+  "jpisnice-shadcn-ui-mcp-server": 10,
+  "maltjoy-mcp-server": 9,
+  "tokenlabai-mcp-server": 32,
+  "douyinfe-semi-mcp": 5,
+  "khsura-sui-mcp": 8,
+  "opencosmos-mcp": 8,
+  "aicanvas-mcp": 15,
+  "senlys-mcp": 17,
+  "thanghv55-openapi-mcp": 2,
+  "tailgrids-mcp": 15,
+  "get-technology-inc-jamf-docs-mcp-server": 6,
+  "mgcrea-mcp-cogilog": 1,
+  "avallon-labs-mcp": 255,
+  "synapsestudios-synapse-docs-mcp-server": 2,
+  "sylphlab-pdf-reader-mcp": 1,
+  "uni-design-system-uni-mcp": 17,
+  "onemrvapublic-design-system-mcp-server": 39,
+  "infineon-design-system-mcp": 4,
+  "heilgar-shadcn-ui-mcp-server": 6,
+  "reburn-ui-mcp-server": 5,
+  "exhaustive-ui-mcp": 8,
+  "openfate-bazi-mcp": 16,
+  "documonster-mcp": 22,
+  "shoplflow-mcp": 8,
+  "staffbase-spark-mcp": 15,
+  "modelcontextprotocol-server-memory": 9,
+  "sprigr-mcp-server": 20,
+  "prequelui-mcp": 4,
+  "svgrid-mcp": 5,
+  "openagentforum-mcp": 18,
+  "openwebninja-mcp-server": 57,
+  "kelviq-mcp-server": 58,
+  "wirelith-mcp": 3,
+  "blueprint-chart-mcp": 11,
+  "reacticx-mcp": 12,
+  "taptap-maker": 22,
+  "agent-inspect-mcp-server": 23,
+  "pixelsandclicks_-mcp-server": 6,
+  "a-bonus-google-docs-mcp": 131,
+  "ingenx-io-valets-schema-mcp-server": 10,
+  "aashari-mcp-server-atlassian-confluence": 5,
+  "react-spectrum-mcp": 9,
+  "onlyoffice-docspace-mcp": 23,
+  "domscout-mcp": 12,
+  "usejunior-docx-mcp": 34,
+  "seniorsistemas-angular-components-mcp": 10,
+  "markdy-mcp-server": 8,
+  "superdoc-mcp": 13,
+  "runbook-docs-mcp-server": 20,
+  "ui5-webcomponents-mcp-server": 4,
+  "m3e-mcp": 6,
+  "buildpad-mcp": 17,
+  "gongrzhe-quickchart-mcp-server": 2,
+  "alps-asd-mcp": 16,
+  "privatools-mcp": 6,
+  "awdlab-jig-mcp": 11,
+  "geotab-zenith-mcp": 12,
+  "zeplin-mcp-server": 4,
+  "workindia-dsm-mcp": 5,
+  "takanarishimbo-quickchart-mcp-server": 12,
+  "probelabs-maid-mcp": 1,
+  "smwb-ui-mcp-react": 4,
+  "heardraft-mcp": 5,
+  "smwb-ui-mcp-solid": 5,
+  "murasakijs-mcp": 9,
+  "react-aria-mcp": 3,
+  "donotdev-mcp-server": 17,
+  "dockndevai-mcp-clickhouse": 9,
+  "liquefy-ui-mcp": 8,
+  "productbrain-mcp": 16,
+  "netlify-mcp": 12,
+  "macroforge-mcp-server": 5,
+  "mobile-reality-mdma-mcp": 8,
+  "skhatri-file-mcp": 5,
+  "cedulon-mcp-server": 5,
+  "primeng-mcp": 8,
+  "pdfgate-mcp-server": 27,
+  "primer-mcp": 20,
+  "pinepaper.studio-mcp-server": 20,
+  "primevue-mcp": 8,
+  "coral-viz-mcp-server": 7,
+  "commercetools-nimbus-mcp": 7,
+  "iblai-mcp": 6,
+  "tsrx-mcp": 11,
+  "patternfly-patternfly-mcp": 2,
+  "lottiefiles-creator-mcp": 108,
+  "warmio-mcp": 7,
+  "allratestoday-mcp-server": 9,
+  "happyvertical-smrt-dev-mcp": 21,
+  "yawlabs-mcp": 11,
+  "zintrust-laravel-to-zintrust": 27,
+  "aibtcbot-mcp": 21,
+  "sendora-mcp": 2,
+  "theme-registry-refract-mcp": 11,
+  "agentorg-exec": 3,
+  "parlehq-mcp": 89,
+  "voltagent-docs-mcp": 9,
+  "mcp-b-webmcp-local-relay": 4,
+  "sdata-web-vue-mcp": 8,
+  "rebasepro-mcp": 53,
+  "f4ww4z-mcp-mysql-server": 5,
+  "formfeed-mcp": 19,
+  "imenam-database-mcp": 6,
+  "nmeierpolys-mcp-structured-memory": 10,
+  "prismora-mcp": 10,
+  "corabase-mcp": 53,
+  "casimir-gpu-mcp": 17,
+  "calebmabry-postgres-mcp-server": 10,
+  "henkey-postgres-mcp-server": 18,
+  "wpconvert-mcp": 10,
+  "johnson.lee-mysql-mcp-server": 4,
+  "iflow-mcp-hannesj-mcp-graphql-schema": 8,
+  "sajithrw-mcp-mysql": 8,
+  "opensubtitles-mcp-server": 8,
+  "speakai-mcp-server": 192,
+  "odgrim-mcp-datetime": 4,
+  "localstack-localstack-mcp-server": 15,
+  "totalreclaw-mcp-server": 18
+ },
+ "note": "real_tools_v20 = real_tools_v19 (4146, 183 servers) + 2243 tools from 129 real servers captured 2026-12-18 (romydias-org-contentstack-docs-mcp 3, spartan-ng-mcp 17, coreui-docs-mcp 5, heroui-react-mcp 6, heroui-native-mcp 4, baseline-ui-mcp 4, redsift-ds-mcp-server 10, sylphx-pdf-reader-mcp 4, joralvmel-cosmos-mcp 6, funnest-charts-mcp 6, epilot-volt-ui-mcp 8, jpisnice-shadcn-ui-mcp-server 10, maltjoy-mcp-server 9, tokenlabai-mcp-server 32, douyinfe-semi-mcp 5, khsura-sui-mcp 8, opencosmos-mcp 8, aicanvas-mcp 15, senlys-mcp 17, thanghv55-openapi-mcp 2, tailgrids-mcp 15, get-technology-inc-jamf-docs-mcp-server 6, mgcrea-mcp-cogilog 1, avallon-labs-mcp 255, synapsestudios-synapse-docs-mcp-server 2, sylphlab-pdf-reader-mcp 1, uni-design-system-uni-mcp 17, onemrvapublic-design-system-mcp-server 39, infineon-design-system-mcp 4, heilgar-shadcn-ui-mcp-server 6, reburn-ui-mcp-server 5, exhaustive-ui-mcp 8, openfate-bazi-mcp 16, documonster-mcp 22, shoplflow-mcp 8, staffbase-spark-mcp 15, modelcontextprotocol-server-memory 9, sprigr-mcp-server 20, prequelui-mcp 4, svgrid-mcp 5, openagentforum-mcp 18, openwebninja-mcp-server 57, kelviq-mcp-server 58, wirelith-mcp 3, blueprint-chart-mcp 11, reacticx-mcp 12, taptap-maker 22, agent-inspect-mcp-server 23, pixelsandclicks_-mcp-server 6, a-bonus-google-docs-mcp 131, ingenx-io-valets-schema-mcp-server 10, aashari-mcp-server-atlassian-confluence 5, react-spectrum-mcp 9, onlyoffice-docspace-mcp 23, domscout-mcp 12, usejunior-docx-mcp 34, seniorsistemas-angular-components-mcp 10, markdy-mcp-server 8, superdoc-mcp 13, runbook-docs-mcp-server 20, ui5-webcomponents-mcp-server 4, m3e-mcp 6, buildpad-mcp 17, gongrzhe-quickchart-mcp-server 2, alps-asd-mcp 16, privatools-mcp 6, awdlab-jig-mcp 11, geotab-zenith-mcp 12, zeplin-mcp-server 4, workindia-dsm-mcp 5, takanarishimbo-quickchart-mcp-server 12, probelabs-maid-mcp 1, smwb-ui-mcp-react 4, heardraft-mcp 5, smwb-ui-mcp-solid 5, murasakijs-mcp 9, react-aria-mcp 3, donotdev-mcp-server 17, dockndevai-mcp-clickhouse 9, liquefy-ui-mcp 8, productbrain-mcp 16, netlify-mcp 12, macroforge-mcp-server 5, mobile-reality-mdma-mcp 8, skhatri-file-mcp 5, cedulon-mcp-server 5, primeng-mcp 8, pdfgate-mcp-server 27, primer-mcp 20, pinepaper.studio-mcp-server 20, primevue-mcp 8, coral-viz-mcp-server 7, commercetools-nimbus-mcp 7, iblai-mcp 6, tsrx-mcp 11, patternfly-patternfly-mcp 2, lottiefiles-creator-mcp 108, warmio-mcp 7, allratestoday-mcp-server 9, happyvertical-smrt-dev-mcp 21, yawlabs-mcp 11, zintrust-laravel-to-zintrust 27, aibtcbot-mcp 21, sendora-mcp 2, theme-registry-refract-mcp 11, agentorg-exec 3, parlehq-mcp 89, voltagent-docs-mcp 9, mcp-b-webmcp-local-relay 4, sdata-web-vue-mcp 8, rebasepro-mcp 53, f4ww4z-mcp-mysql-server 5, formfeed-mcp 19, imenam-database-mcp 6, nmeierpolys-mcp-structured-memory 10, prismora-mcp 10, corabase-mcp 53, casimir-gpu-mcp 17, calebmabry-postgres-mcp-server 10, henkey-postgres-mcp-server 18, wpconvert-mcp 10, johnson.lee-mysql-mcp-server 4, iflow-mcp-hannesj-mcp-graphql-schema 8, sajithrw-mcp-mysql 8, opensubtitles-mcp-server 8, speakai-mcp-server 192, odgrim-mcp-datetime 4, localstack-localstack-mcp-server 15, totalreclaw-mcp-server 18). Failed: @bucketeer/docs-local-mcp-server, planko-mcp-server, @eui/mcp, @twilio-alpha/openapi-mcp-server, @taiga-ui/mcp, @fortemi/core, @dopplerhq/mcp-server, @mongodb-js/mcp-ui, @open-resource-discovery/mcp-server-card-ui, @ttoss/http-server-mcp-openapi, @nest-openapi/mcp, @bilinote/mcp-server, @lynx-js/docs-mcp-server-canary, @seed-ship/mcp-ui-spec, @rapidoc/mcp, @nativemind108/mcp-workspace, @shoalrun/cli, @eksido/wtc-openapi-mcp, @ivotoby/openapi-mcp-server, @splunk/splunk-ui-mcp, @ignex/mcp, @cubibasehq/mcp, @rlx-ui/mcp, @larksuiteoapi/lark-mcp, @aleph-alpha/lib-mcp, @photon-ai/mcp-core, @data-fair/openapi-mcp, @defdone/annon-mcp, @rudraptpsingh/pdf2data, @klusterai/indexer, @kuguai/cli, @peng-shawn/mermaid-mcp-server, @specprism/mcp-server, @makerkit/prd, @arnoarnoarno/todo.txt-mcp, @okfit/mcp, @devflow-tools/mcp-server, @bytebase/dbhub, @orellbuehler/sonarr-mcp, @ldavis9000aws/swarmui-generator, @usethrottle/mcp, @cmd8/excalidraw-mcp, @mgcrea/mcp-ios-device, @nl-framework/mcp-server, @caiquebrito/nodum-mcp, @orboto/mcp, @agncred/mcp-server, @devilsdev/rag-mcp-server, @guillehr2/excel-mcp-server, @passionfroot/postgres-mcp, @phren/cli, @synapsync/syntra-mcp, @zuwiki/mcp, @mindstone/mcp-server-google-workspace, @mightybot/mbcli, @search-docs/mcp-server, @weapp-vite/mcp, @modelcontextprotocol/server-filesystem, @agentmemory/mcp, @grackle-ai/plugin-knowledge, @piotr-agier/google-drive-mcp, @stsepelin/checktrail, @luaward/mcp, @diagrampilot/mcp, @mcp-z/mcp-drive, @vibeflow-tools/cli, @masonator/coolify-mcp, @12-apps/mcp, @getnote/mcp, @knolo/mcp, @testsniffer/mcp, @adrkit/mcp, @gitpagedocs/mcp, @robinbowes/unifi-mcp, @lostgradient/cinder-mcp, @brave/brave-search-mcp-server, @takuhon/mcp, @zereight/mcp-gitlab, @sebastienrousseau/noyalib-mcp, @roll-agent/chart-agent, @2345mfe/private-component-mcp, @rockhopper-co/mcp-server, @flexprice/mcp-server, @sqlitecloud/mcp-server, @luismdev/vibecontext, @primeuix/mcp, @302ai/file-parser-mcp, @naulon/wayfarer-mcp, @orellbuehler/tdarr-mcp, @salesforce/mcp-provider-aura-experts, @salesforce/mcp-provider-lwc-experts, @oliverames/mcp-server-for-ynab, @tirdad/mcp-server, @dnzarc/uia-snapshot-mcp, @ycadence/mcp, @progress/kendo-angular-webmcp, @vygruppen/spor-mcp-server, @rendermark/mcp-server, @mastra/mcp-apps-components, @dsmith-dev/mcp-server, @kernlang/mcp-server, @fractalizer/mcp-server-yandex-wiki, @mindstone/mcp-server-slack, @n8n/mcp-apps, @imgly/codesign-mcp, @simtlix/simfinity-mcp, @channel.io/open-api-mcp, @qwik.dev/mcp, @a2ui/catalog-mcp, @deepseek-ai/dsh-cua-mcp, @berthojoris/mcp-mysql-server, @domscribe/relay, @univerjs-pro/mcp-ui, @kingkyylian/agentgate, @mcp-b/react-webmcp, @tempo-ai/mcp, @vantageos/mcp-doctor, @attson/rootyard-mcp, @adobe/design-data-mcp, @stark-lin/jab, @richmeow/mcp-server, @accreta/mcp-server, @paperclipai/mcp-server, @benborla29/mcp-server-mysql, @microvac/mcp-server, @tarve/mcp, @ayepi/mcp, @pascal-app/mcp, @falkordb/mcpserver, @bratcliffe909/mcp-server-segmind, @testomatio/mcp, @skyramp/mcp, @bluspace/mssql-mcp-server, @xiaoyuzhzh/mcp-mysql-server, @convertcom/mcp-server, @indigoai-us/hq-cli, @imrieul/mysql-mcp-server, @iflow-mcp/mcp-graphql-schema, @dwk/mcp, @softistx/graxia-mcp, @florentine-ai/mcp, @equationalapplications/mcp-server, @penclipai/mcp-server, @appsyogi/gsc-mcp-server, @cairn-ink/memory, @connorbritain/mssql-mcp-server, @claude-flow/mcp, @specforge/canary-cli, @specforge/cli, @fruggr/zendesk-mcp-server, @procedures/mcp."
+}
