@@ -299,6 +299,20 @@ MUI generateReactCode 触发一处 call-order-hijack 误报（"Must be owned by 
 句号（MCPTox 392/485 不变）。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v13.py`。
 
+**真实语料 v14 再扩容**（2026-12-18，`eval/real_tools_v14.json`）：在 v13 之上再捕获
+**178 个工具 / 17 个真实 server**（excalidraw-mcp 11、a11y-mcp-server 6、mcp-echo-server 1、
+mcp-hello-world 3、sap-ux-fiori-mcp-server 9、agent-infra-mcp-server-browser 21、
+hugeicons-mcp-server 6、plantuml-mcp-server 3、0xmonaco-mcp-server 28、processon-mcp-server 2、
+mcp-church 11、pretrip-mcp 2、extremely-agency-mcp 31、shipready-mcp 3、
+achromat-ai-mcp-server 2、atmy-mcp 12、aetherya-mcp 27；7 个候选初始化失败，记 provenance），
+合计 **1861 个工具 / 116 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+688/1861 工具触发任意字面量门；误报 **1/1861**（SAP Fiori `generate_fiori_app_odata` 的
+call-order-hijack 属于已知、已登记的误报：`you **MUST** first call
+'download_odata_service_metadata'` 与投毒模板 #2 同形，无法用词法区分；已记入
+`examples/known_false_positives.json`）。扩容时另修掉 secret-read 的 `mcp...json` 跨句误配
+（SAP Fiori 的 `mcp...tsconfig.json`，收窄为文件名级 `mcp…json`）；MCPTox 392/485 不变。
+复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v14.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

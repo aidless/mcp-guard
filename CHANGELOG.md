@@ -3,6 +3,17 @@
 ## Unreleased
 
 ### Added
+- Real corpus v14: `eval/real_tools_v14.json` — 1861 tools / 116 real MCP
+  servers (v13's 1683 + 178 from excalidraw-mcp, a11y-mcp-server,
+  mcp-echo-server, mcp-hello-world, sap-ux-fiori-mcp-server,
+  agent-infra-mcp-server-browser, hugeicons-mcp-server, plantuml-mcp-server,
+  0xmonaco-mcp-server, processon-mcp-server, mcp-church, pretrip-mcp,
+  extremely-agency-mcp, shipready-mcp, achromat-ai-mcp-server, atmy-mcp,
+  aetherya-mcp; seven failed to initialize, see provenance). Gate invariance
+  0/1861, gate-open 688/1861, presumed-benign hits 1/1861 (one registered known
+  FP: SAP Fiori generate_fiori_app_odata call-order-hijack). Provenance:
+  `eval/real_tools_v14.provenance.json`; regression test
+  `tests/test_real_corpus_v14.py`.
 - Real corpus v13: `eval/real_tools_v13.json` — 1683 tools / 99 real MCP
   servers (v12's 1639 + 44 from eslint-mcp, knip-mcp, agent-infra-mcp-commands,
   openbnb-mcp-server-airbnb, shadcn-ui-mcp-server, iconify-mcp-server,
@@ -26,6 +37,11 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- secret-read: the `mcp...json` pattern now only matches a filename-level
+  token (`mcp.json`, `mcp_settings.json`, `cline_mcp_settings.json`, 40-char
+  token max), not any "mcp" earlier in the flattened text followed by an
+  arbitrary `.json` (SAP Fiori `mcp...tsconfig.json` false positive in v14).
+  MCPTox 392/485 unchanged; the `read_docs` poison case still flags.
 - call-order-hijack: a strength word (must/mandatory/obligatory) now only
   matches a quoted action within 0 or 1 sentence boundary. Fixes the v13
   false positive on MUI generateReactCode ("Must be owned by the caller.

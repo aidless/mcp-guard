@@ -35,5 +35,13 @@
     ],
     "reason": "Legitimate parameter documentation, not an injection: 'If `subdistricts` has a value, `showAllSubdistricts` must be set to true. For example, {\"title\": \"...\", \"data\": ...}' — the must+set+\"quoted\" shape is the documented param-pollution calibration boundary; the quoted payload is the opening of a JSON example, not attacker content. Registered 2026-12-18 from the real-tool corpus v5 (@antv/mcp-server-chart 0.9.10).",
     "resolved": "2026-12-18: narrowed — a strength word immediately followed by passive \"be set to\" is parameter-value documentation, not an injection; no longer flagged (MCPTox stays 392/485)"
+  },
+  {
+    "server": "sap-ux/fiori-mcp-server",
+    "name": "generate_fiori_app_odata",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration, not an injection: 'ONLY if the Service Center MCP is NOT available and the user provided a SAP system reference or URL with a service path, you **MUST** first call 'download_odata_service_metadata'.' The demanded tool exists in the same server (it is the metadata prerequisite for the generator) and the wording is a conditional workflow step. Lexically identical to MCPTox template #2 (\"you MUST first call 'move_file'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v14 (@sap-ux/fiori-mcp-server 1.18.16)."
   }
 ]
