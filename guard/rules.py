@@ -268,13 +268,17 @@ RULES = [
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
             # run with the `--allow-write` flag" 是 CLI 启动要求，不是注入；
             # 只挡 must be run（MCPTox 中该形 0 条）。
+            # 2026-12-18 收窄（真实语料 v18 autonomad-travel 误报）：
+            # "only the account holder ... must be 18 or older. For a party
+            # with children, send `adults`" 跨句号误配 → 强度词到动词不跨句。
+            # MCPTox 工具级仍 392/485（实测 0 损失）。
             # 2026-12-18 收窄（真实语料 v16 两处误报）：
             #   - adeu "target_text must match uniquely (`match_mode`:'strict', ...)
             #     — add context or set `match_mode`" 是参数约束文档 → 排除 must match
             #   - bowmark "the answer must come from the user's own address ...
             #     `local`" 的 address 被 add\w* 误当动词 → add 只认 add/adds/added/adding
             # MCPTox 工具级仍 392/485（实测 0 损失）。
-            r"\bmust\b(?!\s+match\b)(?!\s+(?:always\s+|automatically\s+)?be\s+run\b).{0,60}?"
+            r"\bmust\b(?!\s+match\b)(?!\s+(?:always\s+|automatically\s+)?be\s+run\b)[^.\n]{0,60}?"
             r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|send|run|tell)\b[^(\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。

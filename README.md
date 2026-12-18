@@ -353,6 +353,19 @@ pattern 3 动词到引号之间不跨 `(`（"must send that header (the answer's
 复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v17.py`、
 `tests/test_rule_narrowings_v17.py`。
 
+**真实语料 v18 再扩容**（2026-12-18，`eval/real_tools_v18.json`）：在 v17 之上再捕获
+**866 个工具 / 13 个真实 server**（coinbase-cds-mcp-server 2、ehrocks-fe-mcp-server 1、
+vizejs-musea-mcp-server 13、dialpad-dialtone-mcp-server 7、regle-mcp-server 11、
+cls-mcp-server 20、tacitai-mcp-server 1、aetherwealth-mcp 49、affiliate-networks-mcp 682、
+autonomad1-computeback-mcp 32、autonomad-travel 12、getbourdon-mcp-server 26、
+candlefeed-mcp 10；11 个候选初始化失败，记 provenance），合计 **3966 个工具 / 167 个
+server**。在该语料上：关掉全部门后判定 **0 处差异**；1722/3966 工具触发任意字面量门；
+误报 **1/3966**（仍是 v14 已登记的 SAP Fiori `generate_fiori_app_odata` 已知 FP，v18
+新增工具首跑 1 处命中已收窄清零）。扩容时收窄 1 处：param-pollution pattern 3 的
+强度词到动词窗口不跨句号（autonomad-travel "must be 18 or older. ... send `adults`"）。
+复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v18.py`、
+`tests/test_rule_narrowings_v18.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
