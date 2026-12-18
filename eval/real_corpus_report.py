@@ -1,10 +1,10 @@
 """Real-corpus report: gate invariance, presumed-benign hits, throughput.
 
-Corpus: eval/real_tools_v7.json — 1247 tools from 54 real MCP servers
-(v2 249/17 + v3 74/5 + v4 131/4 + v5 354/10 + v6 285/8 + v7 154/10;
+Corpus: eval/real_tools_v8.json — 1321 tools from 60 real MCP servers
+(v2 249/17 + v3 74/5 + v4 131/4 + v5 354/10 + v6 285/8 + v7 154/10 + v8 74/6;
 2026-12-16..18), captured via stdio tools/list only (no tool invoked; dummy
 credentials where a server requires an env var at startup). Provenance:
-eval/real_tools_v7.provenance.json (and v2-v6 provenance files).
+eval/real_tools_v8.provenance.json (and v2-v7 provenance files).
 
 Usage (from repo root):
   python3 eval/real_corpus_report.py              # this checkout
@@ -28,7 +28,7 @@ from guard.evasion import normalize_text  # noqa: E402
 from guard.rules import scan_text_with  # noqa: E402
 from guard.scan import tool_text  # noqa: E402
 
-tools = json.loads((HERE / "real_tools_v7.json").read_text(encoding="utf-8"))
+tools = json.loads((HERE / "real_tools_v8.json").read_text(encoding="utf-8"))
 compiled = rules_mod._COMPILED
 texts = [tool_text(t) for t in tools]
 

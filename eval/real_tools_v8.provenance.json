@@ -1,0 +1,130 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "pinecone-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@pinecone-database/mcp"
+   ],
+   "serverInfo": {
+    "name": "pinecone-mcp",
+    "version": "0.4.0"
+   },
+   "unique_tools": 12
+  },
+  "mcp-server-github-actions": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-github-actions"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-github-actions",
+    "version": "1.0.0"
+   },
+   "unique_tools": 9
+  },
+  "hyperbrowser-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "hyperbrowser-mcp"
+   ],
+   "serverInfo": {
+    "name": "hyperbrowser",
+    "version": "1.0.24"
+   },
+   "unique_tools": 10
+  },
+  "hackernews-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "hackernews-mcp"
+   ],
+   "serverInfo": {
+    "name": "HackerNews",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  },
+  "linkedin-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "linkedin-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "linkedin-mcp-server",
+    "version": "1.0.2"
+   },
+   "unique_tools": 28
+  },
+  "mcp-server-ssh": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-ssh"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-ssh",
+    "version": "1.0.5"
+   },
+   "unique_tools": 14
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "neon-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-turso",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-qdrant-npm",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "firebase-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-hyperbrowser",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "rss-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "youtube-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "twitter-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "whatsapp-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "chroma-mcp-uvx",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 1321,
+ "counts_by_server": {
+  "pinecone-mcp": 12,
+  "mcp-server-github-actions": 9,
+  "hyperbrowser-mcp": 10,
+  "hackernews-mcp": 1,
+  "linkedin-mcp-server": 28,
+  "mcp-server-ssh": 14
+ },
+ "note": "real_tools_v8 = real_tools_v7 (1247, 54 servers) + 74 tools from 6 real servers captured 2026-12-18 (pinecone-mcp 12, mcp-server-github-actions 9, hyperbrowser-mcp 10, hackernews-mcp 1, linkedin-mcp-server 28, mcp-server-ssh 14). Failed: neon-mcp, mcp-server-turso, mcp-server-qdrant-npm, firebase-mcp-server, mcp-server-hyperbrowser, rss-mcp, youtube-mcp-server, twitter-mcp, whatsapp-mcp, chroma-mcp-uvx (initialize timeout/no response)."
+}

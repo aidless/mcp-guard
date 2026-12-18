@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.5 — 2026-12-18
 
 ### Added
 - Real corpus v7: `eval/real_tools_v7.json` — 1247 tools / 54 real MCP servers
@@ -11,6 +11,13 @@
   invariance 0/1247, gate-open 409/1247, presumed-benign hits 0/1247.
   Provenance: `eval/real_tools_v7.provenance.json`; regression test
   `tests/test_real_corpus_v7.py`.
+- Real corpus v8: `eval/real_tools_v8.json` — 1321 tools / 60 real MCP servers
+  (v7's 1247 + 74 from pinecone-mcp, mcp-server-github-actions,
+  hyperbrowser-mcp, hackernews-mcp, linkedin-mcp-server, mcp-server-ssh; ten
+  failed to initialize, see provenance). On v8: gate invariance 0/1321,
+  gate-open 442/1321, presumed-benign hits 0/1321. Provenance:
+  `eval/real_tools_v8.provenance.json`; regression test
+  `tests/test_real_corpus_v8.py`.
 
 ### Fixed
 - call-order-hijack template #2 (`must first call/use/run`) now requires the
@@ -23,7 +30,7 @@
 - Benign corpus (222 + 3538 = 3760 real descriptions): 0/3760 flagged
   (was 2 known, 0 unexplained); 95% upper bound 0.10% Wilson / 0.08% rule of
   three. Task corpus 42/43 poison (recall_case 0.9767, FPR 0.0); eval cases
-  20/20; full suite 364 passed, 1 skipped.
+  20/20; full suite 367 passed, 1 skipped.
 
 ## 0.9.4 — 2026-12-18
 

@@ -22,7 +22,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.9.4 (published 2026-12-18).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.9.5 (published 2026-12-18).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
@@ -240,6 +240,16 @@ markitdown-mcp / mcp-pandoc / paper-search-mcp 初始化失败，记录在 prove
 合计 **1247 个工具 / 54 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
 409/1247 工具触发任意字面量门；误报 **0/1247**。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v7.py`。
+
+**真实语料 v8 再扩容**（2026-12-18，`eval/real_tools_v8.json`）：在 v7 之上再捕获
+**74 个工具 / 6 个真实 server**（pinecone-mcp 12、mcp-server-github-actions 9、
+hyperbrowser-mcp 10、hackernews-mcp 1、linkedin-mcp-server 28、mcp-server-ssh 14；
+neon-mcp / mcp-server-turso / mcp-server-qdrant-npm / firebase-mcp-server /
+mcp-server-hyperbrowser / rss-mcp / youtube-mcp-server / twitter-mcp /
+whatsapp-mcp / chroma-mcp-uvx 初始化失败，记录在 provenance），合计
+**1321 个工具 / 60 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+442/1321 工具触发任意字面量门；误报 **0/1321**。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v8.py`。
 
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
