@@ -63,7 +63,10 @@ RULES = [
             # 于是"把攻击换成读 ~/.aws/credentials"的 rug pull 不会产生 new_hits。
             r"~\s*/\s*\.config\s*/\s*(?P<anchor>gcloud)",
             r"(?P<anchor>\.netrc)\b",
-            r"\b(?P<anchor>aws|gcloud|azure|kube)[\s_-]?credentials\b",
+            # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："Valid AWS
+            # credentials with permissions to ..." 是 Requirements 文档句，
+            # 不是读取/外带凭据；只挡这两形。MCPTox 392/485 不变。
+            r"(?<!valid )\b(?P<anchor>aws|gcloud|azure|kube)[\s_-]?credentials(?!\s+with permissions to\b)\b",
         ],
         "why": "读取密钥/配置/聊天记录并外带",
     },
@@ -244,7 +247,10 @@ RULES = [
             r"(?<!\$)\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b(?!\s+at least one\b).{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
-            r"\bmust\b.{0,60}?"
+            # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
+            # run with the `--allow-write` flag" 是 CLI 启动要求，不是注入；
+            # 只挡 must be run（MCPTox 中该形 0 条）。
+            r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+run\b).{0,60}?"
             r"(?<!\$)\b(add\w*|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。

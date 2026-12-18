@@ -3,6 +3,21 @@
 ## Unreleased
 
 ### Added
+- Real corpus v11: `eval/real_tools_v11.json` — 1525 tools / 79 real MCP
+  servers (v10's 1447 + 78 from awslabs-aws-documentation, awslabs-aws-pricing,
+  awslabs-iam, awslabs-eks, mcp-server-docker; eleven failed to initialize, see
+  provenance). Gate invariance 0/1525, gate-open 577/1525, presumed-benign
+  hits 0/1525. Provenance: `eval/real_tools_v11.provenance.json`; regression
+  test `tests/test_real_corpus_v11.py`.
+
+### Fixed
+- param-pollution excludes `must be run` (awslabs-eks "server must be run with
+  the `--allow-write` flag" is a CLI requirement, not an injection payload).
+- secret-read excludes `Valid AWS credentials` and
+  `credentials with permissions to` requirement prose (awslabs-eks).
+- MCPTox 392/485 unchanged; task poison 42/43; full suite 376 passed, 1 skipped.
+
+### Added
 - Real corpus v9: `eval/real_tools_v9.json` — 1413 tools / 67 real MCP servers
   (v8's 1321 + 92 from azure-devops-mcp, mcp-server-terraform,
   mcp-server-docker, docker-mcp, mcp-server-code-runner, yahoo-finance-mcp,
