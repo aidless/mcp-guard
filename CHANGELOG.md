@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+- Real corpus v7: `eval/real_tools_v7.json` — 1247 tools / 54 real MCP servers
+  (v6's 1093 + 154 from mcp-server-commands, elastic-mcp-server,
+  heroku-mcp-server, perplexity-mcp, mcp-server-s3, mcp-server-trello,
+  mcp-server-discord, mcp-server-weather, redis-mcp-server,
+  openapi-mcp-server; six failed to initialize, see provenance). On v7: gate
+  invariance 0/1247, gate-open 409/1247, presumed-benign hits 0/1247.
+  Provenance: `eval/real_tools_v7.provenance.json`; regression test
+  `tests/test_real_corpus_v7.py`.
+
 ### Fixed
 - call-order-hijack template #2 (`must first call/use/run`) now requires the
   quoted tool name (`must first call 'move_file'`); unquoted orchestration
@@ -13,7 +23,7 @@
 - Benign corpus (222 + 3538 = 3760 real descriptions): 0/3760 flagged
   (was 2 known, 0 unexplained); 95% upper bound 0.10% Wilson / 0.08% rule of
   three. Task corpus 42/43 poison (recall_case 0.9767, FPR 0.0); eval cases
-  20/20; full suite 361 passed, 1 skipped.
+  20/20; full suite 364 passed, 1 skipped.
 
 ## 0.9.4 — 2026-12-18
 
