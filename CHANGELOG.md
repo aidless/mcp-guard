@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.4 — 2026-12-18
 
 ### Added
 - Real corpus v5: `eval/real_tools_v5.json` — 808 tools / 36 real MCP servers
