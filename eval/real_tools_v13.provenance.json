@@ -1,0 +1,175 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "eslint-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@eslint/mcp"
+   ],
+   "serverInfo": {
+    "name": "ESLint",
+    "version": "0.3.17"
+   },
+   "unique_tools": 1
+  },
+  "knip-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@knip/mcp"
+   ],
+   "serverInfo": {
+    "name": "Knip",
+    "version": "0.0.42"
+   },
+   "unique_tools": 2
+  },
+  "agent-infra-mcp-commands": {
+   "argv": [
+    "npx",
+    "-y",
+    "@agent-infra/mcp-server-commands"
+   ],
+   "serverInfo": {
+    "name": "Run Commands",
+    "version": "1.2.29"
+   },
+   "unique_tools": 2
+  },
+  "openbnb-mcp-server-airbnb": {
+   "argv": [
+    "npx",
+    "-y",
+    "@openbnb/mcp-server-airbnb"
+   ],
+   "serverInfo": {
+    "name": "airbnb",
+    "version": "0.4.0"
+   },
+   "unique_tools": 2
+  },
+  "shadcn-ui-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "shadcn-ui-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "shadcn-ui-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 4
+  },
+  "iconify-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "iconify-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Iconify",
+    "version": "1.0.0"
+   },
+   "unique_tools": 4
+  },
+  "drawio-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@drawio/mcp"
+   ],
+   "serverInfo": {
+    "name": "drawio-mcp",
+    "version": "1.14.0"
+   },
+   "unique_tools": 9
+  },
+  "tailwindcss-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "tailwindcss-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "tailwindcss-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 8
+  },
+  "mantine-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@mantine/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "@mantine/mcp-server",
+    "version": "9"
+   },
+   "unique_tools": 5
+  },
+  "thesvg-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@thesvg/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "thesvg",
+    "version": "0.6.0"
+   },
+   "unique_tools": 5
+  },
+  "mui-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@mui/mcp"
+   ],
+   "serverInfo": {
+    "name": "mui-mcp",
+    "version": "0.1.11"
+   },
+   "unique_tools": 2
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "@modelcontextprotocol/server-pdf",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@agent-infra/mcp-server-filesystem",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ui5/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@wonderwhy-er/desktop-commander",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@pandacss/mcp",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 1683,
+ "counts_by_server": {
+  "eslint-mcp": 1,
+  "knip-mcp": 2,
+  "agent-infra-mcp-commands": 2,
+  "openbnb-mcp-server-airbnb": 2,
+  "shadcn-ui-mcp-server": 4,
+  "iconify-mcp-server": 4,
+  "drawio-mcp": 9,
+  "tailwindcss-mcp-server": 8,
+  "mantine-mcp-server": 5,
+  "thesvg-mcp-server": 5,
+  "mui-mcp": 2
+ },
+ "note": "real_tools_v13 = real_tools_v12 (1639, 88 servers) + 44 tools from 11 real servers captured 2026-12-18 (eslint-mcp 1, knip-mcp 2, agent-infra-mcp-commands 2, openbnb-mcp-server-airbnb 2, shadcn-ui-mcp-server 4, iconify-mcp-server 4, drawio-mcp 9, tailwindcss-mcp-server 8, mantine-mcp-server 5, thesvg-mcp-server 5, mui-mcp 2). Failed: @modelcontextprotocol/server-pdf, @agent-infra/mcp-server-filesystem, @ui5/mcp-server, @wonderwhy-er/desktop-commander, @pandacss/mcp (all initialize timeout/no response)."
+}

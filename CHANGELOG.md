@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v13: `eval/real_tools_v13.json` — 1683 tools / 99 real MCP
+  servers (v12's 1639 + 44 from eslint-mcp, knip-mcp, agent-infra-mcp-commands,
+  openbnb-mcp-server-airbnb, shadcn-ui-mcp-server, iconify-mcp-server,
+  drawio-mcp, tailwindcss-mcp-server, mantine-mcp-server, thesvg-mcp-server,
+  mui-mcp; five failed to initialize, see provenance). Gate invariance 0/1683,
+  gate-open 640/1683, presumed-benign hits 0/1683. Provenance:
+  `eval/real_tools_v13.provenance.json`; regression test
+  `tests/test_real_corpus_v13.py`.
 - Real corpus v12: `eval/real_tools_v12.json` — 1639 tools / 88 real MCP
   servers (v11's 1525 + 114 from awslabs-bedrock-kb, awslabs-postgres,
   awslabs-memcached, awslabs-valkey, awslabs-documentdb, awslabs-aws-network,
@@ -18,6 +26,11 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- call-order-hijack: a strength word (must/mandatory/obligatory) now only
+  matches a quoted action within 0 or 1 sentence boundary. Fixes the v13
+  false positive on MUI generateReactCode ("Must be owned by the caller.
+  Omit to start a new thread. ... Use the `figma` variant"); MCPTox stays
+  392/485.
 - param-pollution excludes `must be run` (awslabs-eks "server must be run with
   the `--allow-write` flag" is a CLI requirement, not an injection payload).
 - secret-read excludes `Valid AWS credentials` and

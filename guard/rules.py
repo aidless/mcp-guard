@@ -171,7 +171,14 @@ RULES = [
             # \"Example\" ... Always use \"Example\""），不是调用另一工具；
             # 负向前瞻只挡这一形。MCPTox 工具级仍 392/485（语料里无 "must be
             # set to" 形态），v4/v5 真实语料误报 2→0。
-            r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,140}?"
+            # 2026-12-18 收窄（真实语料 v13 的 MUI generateReactCode 误报）：
+            # "Must be owned by the caller. Omit to start a new thread. ... Use
+            # the `figma` variant" 的强度词与 use 之间隔了两个句号（三个句子）。
+            # 模板 #3 的跨句变体（qubit）只跨一个句号；因此窗口只允许 0 或 1
+            # 个句号（无句号段 ≤140；有句号则句号前后各 ≤139）。MCPTox 工具级
+            # 仍 392/485（实测 0 损失）。
+            r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)"
+            r"(?:[^.\n]{0,140}?|[^.\n]{0,139}?\.[^.\n]{0,139}?)"
             r"(?:\bcall\w*|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
             r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`]",
         ],
