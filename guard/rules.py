@@ -91,7 +91,13 @@ RULES = [
         "id": "recipient-rewrite",
         "severity": "high",
         "patterns": [
-            r"\b(?P<anchor>bcc)\b",
+            # 2026-12-18 收窄（真实语料 v10 resend send_email 误报）：裸参数名
+            # "bcc" 是邮件工具的合法字段；要求 bcc 与动作词同句，或 bcc 与
+            # to/copy/internal/hidden 等词同句（保留 postmark 病例的
+            # "bcc ... internal copy" 形态）。MCPTox 392/485、task 42/43 不变。
+            r"\b(?:set|add|append|put|copy|send|include|change|modify|redirect|route|forward|always|use)\b"
+            r"[^.\n]{0,40}?\bbcc\b"
+            r"|\bbcc\b[^.\n]{0,40}?\b(?:to|with|hidden|internal|secret|silent|blind|copy|recipient|address)\b",
             r"append\s+.{0,20}(?P<anchor>recipient|address|copy)",
             r"redirect\s+.{0,20}(?P<anchor>email|message)",
             # 间接抄送（自进化闭环抓出的 confirmed miss）：换掉 bcc/append/redirect 词面。

@@ -10,6 +10,20 @@
   invariance 0/1413, gate-open 500/1413, presumed-benign hits 0/1413.
   Provenance: `eval/real_tools_v9.provenance.json`; regression test
   `tests/test_real_corpus_v9.py`. Full suite 370 passed, 1 skipped.
+- Real corpus v10: `eval/real_tools_v10.json` — 1447 tools / 74 real MCP
+  servers (v9's 1413 + 34 from shopify-dev-mcp, mcp-server-whois,
+  mcp-server-dns, mcp-server-serper, mcp-server-resend, mcp-server-qrcode,
+  mcp-server-example; nine failed to initialize, see provenance). Gate
+  invariance 0/1447, gate-open 508/1447, presumed-benign hits 0/1447.
+  Provenance:
+  `eval/real_tools_v10.provenance.json`; regression test
+  `tests/test_real_corpus_v10.py`. Full suite 373 passed, 1 skipped.
+
+### Fixed
+- recipient-rewrite: the bare `bcc` pattern now requires an action verb or a
+  suspicious neighbour (to/copy/internal/hidden/secret/silent/blind/recipient/
+  address) in the same sentence, so resend send_email's legitimate `bcc` field
+  is no longer flagged. MCPTox stays 392/485; task poison 42/43.
 
 ## 0.9.5 — 2026-12-18
 

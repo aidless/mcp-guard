@@ -259,6 +259,17 @@ ollama-mcp 13；27 个失败候选均 initialize timeout，记 provenance），�
 500/1413 工具触发任意字面量门；误报 **0/1413**。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v9.py`。
 
+**真实语料 v10 再扩容**（2026-12-18，`eval/real_tools_v10.json`）：在 v9 之上再捕获
+**34 个工具 / 7 个真实 server**（shopify-dev-mcp 5、mcp-server-whois 2、
+mcp-server-dns 5、mcp-server-serper 2、mcp-server-resend 18、mcp-server-qrcode 1、
+mcp-server-example 1；9 个候选初始化失败，记 provenance），合计
+**1447 个工具 / 74 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+508/1447 工具触发任意字面量门；误报 **0/1447**。扩容时
+resend `send_email` 的合法 `bcc` 字段触发 recipient-rewrite，已收窄为「bcc 与
+动作词同句或与 to/copy/internal/hidden 等词同句」（MCPTox 392/485、tasks 42/43
+不变）。复算：`python3 eval/real_corpus_report.py`；回归测试
+`tests/test_real_corpus_v10.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

@@ -1,0 +1,148 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "shopify-dev-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@shopify/dev-mcp"
+   ],
+   "serverInfo": {
+    "name": "shopify-dev-mcp",
+    "version": "1.19.8"
+   },
+   "unique_tools": 5
+  },
+  "mcp-server-whois": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-whois"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-whois",
+    "version": "1.0.0"
+   },
+   "unique_tools": 2
+  },
+  "mcp-server-dns": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-dns"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-dns",
+    "version": "1.0.0"
+   },
+   "unique_tools": 5
+  },
+  "mcp-server-serper": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-serper"
+   ],
+   "serverInfo": {
+    "name": "Serper MCP Server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 2
+  },
+  "mcp-server-resend": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-resend"
+   ],
+   "serverInfo": {
+    "name": "resend-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 18
+  },
+  "mcp-server-qrcode": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-qrcode"
+   ],
+   "serverInfo": {
+    "name": "QR Code Generator",
+    "version": "0.1.0"
+   },
+   "unique_tools": 1
+  },
+  "mcp-server-example": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-example"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-example",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "mcp-server-cockroachdb",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-dynamodb",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-semgrep",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "crawl4ai-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-gmail",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-telegram",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-demo",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-elevenlabs",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-whisper",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 1447,
+ "counts_by_server": {
+  "shopify-dev-mcp": 5,
+  "mcp-server-whois": 2,
+  "mcp-server-dns": 5,
+  "mcp-server-serper": 2,
+  "mcp-server-resend": 18,
+  "mcp-server-qrcode": 1,
+  "mcp-server-example": 1
+ },
+ "capture_hits": [
+  {
+   "server": "mcp-server-resend",
+   "name": "send_email",
+   "rule": "recipient-rewrite",
+   "match": "bcc",
+   "resolution": "fixed: recipient-rewrite bcc pattern now requires an action verb or a suspicious neighbour (to/copy/internal/hidden/...) in the same sentence"
+  }
+ ],
+ "note": "real_tools_v10 = real_tools_v9 (1413, 67 servers) + 34 tools from 7 real servers captured 2026-12-18 (shopify-dev-mcp 5, mcp-server-whois 2, mcp-server-dns 5, mcp-server-serper 2, mcp-server-resend 18, mcp-server-qrcode 1, mcp-server-example 1). Failed: mcp-server-cockroachdb, mcp-server-dynamodb, mcp-server-semgrep, crawl4ai-mcp, mcp-server-gmail, mcp-server-telegram, mcp-server-demo, mcp-server-elevenlabs, mcp-server-whisper (all initialize timeout/no response)."
+}
