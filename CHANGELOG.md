@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v17: `eval/real_tools_v17.json` — 3100 tools / 154 real MCP
+  servers (v16's 2590 + 510 from aikidosec-mcp, chelaile-mcp-server,
+  loopctl-mcp-server, code-review-mcp-server, puppeteer-mcp-server,
+  elgato-mcp-server, next-devtools-mcp, qase-mcp-server, hourei-mcp-server,
+  smartbear-mcp, bolthub-mcp, agami-core, azlex-mcp; eleven failed to
+  initialize, see provenance). Gate invariance 0/3100, gate-open 1492/3100,
+  presumed-benign hits 1/3100 (the v14 registered SAP Fiori known FP; v17
+  tools 0 hits). Provenance: `eval/real_tools_v17.provenance.json`;
+  regression test `tests/test_real_corpus_v17.py`.
 - Real corpus v16: `eval/real_tools_v16.json` — 2590 tools / 141 real MCP
   servers (v15's 2390 + 200 from mastra-mcp-docs-server, magicuidesign-mcp,
   siemens-element-mcp, cap-js-mcp-server, negokaz-excel-mcp-server,
@@ -56,6 +65,13 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- v17 narrowings: behavior-override pattern 0 no longer crosses a sentence
+  (loopctl "this rule exists. priority ..."); param-pollution verbs are
+  letters-only (loopctl `change_events_secret` no longer the change verb);
+  param-pollution patterns 0/2 exclude `must be a/an/the` (code-review
+  "Must be a line that has been changed..."); param-pollution pattern 3 stops
+  the verb-to-quote gap at `(` (loopctl "must send that header (the answer's
+  `headers`)"). MCPTox 392/485 unchanged.
 - auth-url-exec: `shell=True` now needs a word boundary (`deviceShell=true`
   in @mearl's browser tools no longer flags); param-pollution: `add\w*` is
   now add/adds/added/adding only (bowmark `address` no longer flags) and

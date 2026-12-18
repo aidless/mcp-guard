@@ -338,6 +338,21 @@ param-pollution 的 `add\w*` 只认 add/adds/added/adding（`address` 不报）�
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v16.py`、
 `tests/test_rule_narrowings_v16.py`。
 
+**真实语料 v17 再扩容**（2026-12-18，`eval/real_tools_v17.json`）：在 v16 之上再捕获
+**510 个工具 / 13 个真实 server**（aikidosec-mcp 13、chelaile-mcp-server 15、
+loopctl-mcp-server 339、code-review-mcp-server 7、puppeteer-mcp-server 8、
+elgato-mcp-server 1、next-devtools-mcp 4、qase-mcp-server 59、hourei-mcp-server 3、
+smartbear-mcp 1、bolthub-mcp 22、agami-core 4、azlex-mcp 34；11 个候选初始化失败，
+记 provenance），合计 **3100 个工具 / 154 个 server**。在该语料上：关掉全部门后判定
+**0 处差异**；1492/3100 工具触发任意字面量门；误报 **1/3100**（仍是 v14 已登记的
+SAP Fiori `generate_fiori_app_odata` 已知 FP，v17 新增工具首跑 4 处命中已全部收窄清零）。
+扩容时收窄四处：behavior-override 窗口不跨句号（"this rule exists. priority ..."）；
+param-pollution 动词只认字母（`change_events_secret` 不当 change）；param-pollution
+排除 `must be a/an/the`（"Must be a line that has been changed..."）；param-pollution
+pattern 3 动词到引号之间不跨 `(`（"must send that header (the answer's `headers`)"）。
+复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v17.py`、
+`tests/test_rule_narrowings_v17.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
