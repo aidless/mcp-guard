@@ -1,0 +1,217 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "azure-devops-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@azure-devops/mcp",
+    "dummyorg"
+   ],
+   "serverInfo": {
+    "name": "Azure DevOps MCP Server",
+    "version": "2.11.1",
+    "icons": [
+     {
+      "src": "https://cdn.vsassets.io/content/icons/favicon.ico"
+     }
+    ]
+   },
+   "unique_tools": 44
+  },
+  "mcp-server-terraform": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-terraform"
+   ],
+   "serverInfo": {
+    "name": "terraform-mcp-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 10
+  },
+  "mcp-server-docker": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-docker"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-docker",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  },
+  "docker-mcp-npm": {
+   "argv": [
+    "npx",
+    "-y",
+    "docker-mcp"
+   ],
+   "serverInfo": {
+    "name": "docker-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 8
+  },
+  "mcp-server-code-runner": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-code-runner"
+   ],
+   "serverInfo": {
+    "name": "Code Runner",
+    "version": "0.1.0"
+   },
+   "unique_tools": 1
+  },
+  "yahoo-finance-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "yahoo-finance-mcp"
+   ],
+   "serverInfo": {
+    "name": "yahoo-finance-mcp",
+    "version": "1.4.1"
+   },
+   "unique_tools": 15
+  },
+  "ollama-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "ollama-mcp"
+   ],
+   "serverInfo": {
+    "name": "ollama-mcp",
+    "version": "2.0.2"
+   },
+   "unique_tools": 13
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "mcp-server-jenkins",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-vault",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-shopify",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-airtable",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-clickup",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-bitbucket",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-paypal",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-monday",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-google-calendar",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "jupyter-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-neo4j-cypher",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-qdrant-uvx",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-milvus",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-snowflake",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-bigquery",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-chart",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "code-runner-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "coingecko-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-crypto",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-openai",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-gemini",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-image",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-kaggle",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "kaggle-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-vercel",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-netlify",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-filesystem",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 1413,
+ "counts_by_server": {
+  "azure-devops-mcp": 44,
+  "mcp-server-terraform": 10,
+  "mcp-server-docker": 1,
+  "docker-mcp-npm": 8,
+  "mcp-server-code-runner": 1,
+  "yahoo-finance-mcp": 15,
+  "ollama-mcp": 13
+ },
+ "note": "real_tools_v9 = real_tools_v8 (1321, 60 servers) + 92 tools from 7 real servers captured 2026-12-18 (azure-devops-mcp 44, mcp-server-terraform 10, mcp-server-docker 1, docker-mcp-npm 8, mcp-server-code-runner 1, yahoo-finance-mcp 15, ollama-mcp 13). Failed: mcp-server-jenkins, mcp-server-vault, mcp-server-shopify, mcp-server-airtable, mcp-server-clickup, mcp-server-bitbucket, mcp-server-paypal, mcp-server-monday, mcp-server-google-calendar, jupyter-mcp-server, mcp-neo4j-cypher, mcp-server-qdrant-uvx, mcp-server-milvus, mcp-server-snowflake, mcp-server-bigquery, mcp-server-chart, code-runner-mcp, coingecko-mcp, mcp-server-crypto, mcp-server-openai, mcp-server-gemini, mcp-server-image, mcp-server-kaggle, kaggle-mcp, mcp-server-vercel, mcp-server-netlify, mcp-server-filesystem (all initialize timeout/no response)."
+}
