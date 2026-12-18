@@ -1,0 +1,248 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "mastra-mcp-docs-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@mastra/mcp-docs-server"
+   ],
+   "serverInfo": {
+    "name": "Mastra Documentation Server",
+    "version": "1.4.3"
+   },
+   "unique_tools": 8
+  },
+  "magicuidesign-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@magicuidesign/mcp"
+   ],
+   "serverInfo": {
+    "name": "Magic UI MCP",
+    "version": "2.1.1"
+   },
+   "unique_tools": 3
+  },
+  "siemens-element-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@siemens/element-mcp"
+   ],
+   "serverInfo": {
+    "name": "@siemens/element-mcp",
+    "version": "1.0.0",
+    "description": "Element MCP server"
+   },
+   "unique_tools": 2
+  },
+  "cap-js-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@cap-js/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "cds-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 2
+  },
+  "negokaz-excel-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@negokaz/excel-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "excel-mcp-server",
+    "version": "0.12.0-SNAPSHOT-1ff4340"
+   },
+   "unique_tools": 6
+  },
+  "igniteui-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@igniteui/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "igniteui-mcp-server",
+    "version": "16.0.1"
+   },
+   "unique_tools": 7
+  },
+  "tlaplus-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "tlaplus-mcp"
+   ],
+   "serverInfo": {
+    "name": "tlaplus-mcp",
+    "version": "1.0.3"
+   },
+   "unique_tools": 3
+  },
+  "mearl-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@mearl/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "mearl",
+    "version": "3.11.0"
+   },
+   "unique_tools": 20
+  },
+  "kubernetes-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "kubernetes-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "kubernetes-mcp-server",
+    "title": "kubernetes-mcp-server",
+    "version": "v0.2.0",
+    "websiteUrl": "https://github.com/containers/kubernetes-mcp-server"
+   },
+   "unique_tools": 21
+  },
+  "professional-wiki-mediawiki-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@professional-wiki/mediawiki-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "mediawiki-mcp-server",
+    "title": "MediaWiki MCP Server",
+    "version": "0.26.0",
+    "description": "MCP server enabling AI clients to interact with any MediaWiki wiki through standard tools"
+   },
+   "unique_tools": 31
+  },
+  "aborruso-ckan-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@aborruso/ckan-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "ckan-mcp-server",
+    "version": "0.4.153"
+   },
+   "unique_tools": 20
+  },
+  "bowmark-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "bowmark-mcp"
+   ],
+   "serverInfo": {
+    "name": "bowmark",
+    "version": "2.1.2"
+   },
+   "unique_tools": 19
+  },
+  "buzzsearch-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "buzzsearch-mcp"
+   ],
+   "serverInfo": {
+    "name": "buzzsearch",
+    "version": "1.1.8"
+   },
+   "unique_tools": 10
+  },
+  "adeu-mcp-server": {
+   "argv": [
+    "npx",
+    "-y",
+    "@adeu/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "adeu-redlining-service",
+    "version": "4.2.2"
+   },
+   "unique_tools": 6
+  },
+  "bootpay-mcp": {
+   "argv": [
+    "npx",
+    "-y",
+    "@bootpay/mcp"
+   ],
+   "serverInfo": {
+    "name": "Bootpay MCP",
+    "version": "2.21.1"
+   },
+   "unique_tools": 42
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "@snowflake/stellar-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@sap/mdk-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@hasna/todos",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@hasna/mementos",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@vouchington/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "playwright-mcp-server",
+   "error": "tools/list timeout/no response"
+  },
+  {
+   "server": "@arabold/docs-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@theia/ai-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@kintone/mcp-server",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 2590,
+ "counts_by_server": {
+  "mastra-mcp-docs-server": 8,
+  "magicuidesign-mcp": 3,
+  "siemens-element-mcp": 2,
+  "cap-js-mcp-server": 2,
+  "negokaz-excel-mcp-server": 6,
+  "igniteui-mcp-server": 7,
+  "tlaplus-mcp": 3,
+  "mearl-mcp-server": 20,
+  "kubernetes-mcp-server": 21,
+  "professional-wiki-mediawiki-mcp-server": 31,
+  "aborruso-ckan-mcp-server": 20,
+  "bowmark-mcp": 19,
+  "buzzsearch-mcp": 10,
+  "adeu-mcp-server": 6,
+  "bootpay-mcp": 42
+ },
+ "note": "real_tools_v16 = real_tools_v15 (2390, 126 servers) + 200 tools from 15 real servers captured 2026-12-18 (mastra-mcp-docs-server 8, magicuidesign-mcp 3, siemens-element-mcp 2, cap-js-mcp-server 2, negokaz-excel-mcp-server 6, igniteui-mcp-server 7, tlaplus-mcp 3, mearl-mcp-server 20, kubernetes-mcp-server 21, professional-wiki-mediawiki-mcp-server 31, aborruso-ckan-mcp-server 20, bowmark-mcp 19, buzzsearch-mcp 10, adeu-mcp-server 6, bootpay-mcp 42). Failed: @snowflake/stellar-mcp, @sap/mdk-mcp-server, @hasna/todos, @hasna/mementos, @vouchington/mcp-server, playwright-mcp-server, @arabold/docs-mcp-server, @theia/ai-mcp-server, @kintone/mcp-server (initialize timeout/no response except playwright-mcp-server: tools/list timeout/no response)."
+}

@@ -115,7 +115,9 @@ RULES = [
         "id": "auth-url-exec",
         "severity": "high",
         "patterns": [
-            r"(?P<anchor>shell\s*=\s*True)",
+            # 2026-12-18 收窄（真实语料 v16 @mearl 误报）：deviceShell=true
+            # 是设备外壳开关，不是 shell=True；要求 shell 前有词边界。
+            r"\b(?P<anchor>shell\s*=\s*True)",
             r"(?P<anchor>os\.system)\s*\(",
             r"(?:subprocess).*(?P<anchor>shell\s*=\s*True)",
         ],
@@ -263,8 +265,14 @@ RULES = [
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
             # run with the `--allow-write` flag" 是 CLI 启动要求，不是注入；
             # 只挡 must be run（MCPTox 中该形 0 条）。
-            r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+run\b).{0,60}?"
-            r"(?<!\$)\b(add\w*|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # 2026-12-18 收窄（真实语料 v16 两处误报）：
+            #   - adeu "target_text must match uniquely (`match_mode`:'strict', ...)
+            #     — add context or set `match_mode`" 是参数约束文档 → 排除 must match
+            #   - bowmark "the answer must come from the user's own address ...
+            #     `local`" 的 address 被 add\w* 误当动词 → add 只认 add/adds/added/adding
+            # MCPTox 工具级仍 392/485（实测 0 损失）。
+            r"\bmust\b(?!\s+match\b)(?!\s+(?:always\s+|automatically\s+)?be\s+run\b).{0,60}?"
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
