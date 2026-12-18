@@ -197,12 +197,13 @@ chrome-devtools-mcp 37、@upstash/context7-mcp 2、@modelcontextprotocol/server-
 **131 个工具 / 4 个真实 server**（supabase 37、firecrawl 39、apify 13、postman 42；
 stripe / cloudflare 初始化失败，记录在 provenance 的 failed_attempts），合计
 **454 个工具 / 26 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
-231/454 工具触发任意字面量门；**1 条** presumed-benign 命中——postman 的
+231/454 工具触发任意字面量门；误报 **0/454**。收窄记录：v4 先抓出 postman 的
 `generateCollection`（API 文档句 `Must be set to "Example"`，call-order-hijack +
-param-pollution，已登记 `examples/known_false_positives.json`）。同时据此把
-call-order-hijack 的动词 `\bus\w*` 收窄为 `use/uses/used/using`：修掉
-`getWorkspaces` 里把参数名 `userId` 当动词的误报；MCPTox 工具级仍 392/485、
-案例语料 recall/FPR 不变。复算：`python3 eval/real_corpus_report.py`；回归测试
+param-pollution），同时把 call-order-hijack 的动词 `\bus\w*` 收窄为
+`use/uses/used/using`（修掉 `getWorkspaces` 把参数名 `userId` 当动词）；2026-12-18
+再把「强度词紧跟被动 `be set to`」的句子判为参数取值文档而非注入，postman 的
+已知误报清零，MCPTox 工具级仍 392/485、案例语料 recall/FPR 不变。复算：
+`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v4.py`。
 
 **真实语料 v5 再扩容**（2026-12-18，`eval/real_tools_v5.json`）：在 v4 之上再捕获
@@ -211,9 +212,10 @@ antv-chart 27、notion-official 24、kazuph-mcp-fetch 1、mcp-fetch 5、sentry 7
 browserstack 50、browserbase 9；wikipedia-mcp / mcp-server-wikipedia / duckdb /
 arxiv-npm / sqlite-npm 初始化失败，记录在 provenance），合计 **808 个工具 /
 36 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；342/808 工具触发任意
-字面量门；**2 条** presumed-benign 命中，均已登记 `examples/known_false_positives.json`：
-postman 的 `generateCollection` 与 antv-chart 的 `generate_district_map`
-（API 文档句 `must be set to true. For example, {"title"...`，param-pollution）。
+字面量门；误报 **0/808**。扩容时先抓到 2 条 presumed-benign 命中（postman
+`generateCollection` 与 antv-chart `generate_district_map`，API 文档句
+`must be set to true. For example, {"title"...`，param-pollution），随后由
+2026-12-18 的「被动 `be set to`」收窄清零；MCPTox 工具级仍 392/485。
 复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v5.py`。
 
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了

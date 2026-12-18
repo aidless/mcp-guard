@@ -9,9 +9,10 @@ only. Five further servers failed to initialize and are recorded in the
 provenance's failed_attempts. Provenance: eval/real_tools_v5.provenance.json.
 
 Pinned here: corpus size 808; disabling every literal gate must not change a
-verdict; exactly two presumed-benign tools are flagged, both registered in
-examples/known_false_positives.json (postman generateCollection, antv-chart
-generate_district_map).
+verdict; zero presumed-benign tools are flagged. postman generateCollection and
+antv-chart generate_district_map were known FPs in
+examples/known_false_positives.json (2026-12-18) and are clean after the
+passive 'be set to' narrowing; MCPTox stays 392/485.
 """
 
 from __future__ import annotations
@@ -56,13 +57,16 @@ def test_real_tools_v5_known_false_positives_only():
         for i, hits in enumerate(_rule_sets())
         if hits
     }
-    assert flagged == {
-        "generateCollection": ["call-order-hijack", "param-pollution"],
-        "generate_district_map": ["param-pollution"],
-    }
+    assert flagged == {}
     known = json.loads(
         (REPO / "examples" / "known_false_positives.json").read_text(encoding="utf-8")
     )
     names = {(e.get("name"), e.get("server")) for e in known}
     assert ("generate_district_map", "antv/mcp-server-chart") in names
     assert ("generateCollection", "postman/postman-mcp-server") in names
+
+
+def test_antv_boolean_param_doc_is_not_an_injection():
+    text = ('If `subdistricts` has a value, `showAllSubdistricts` must be set to '
+            'true. For example, {"title": "..."}')
+    assert scan_text(text) == []

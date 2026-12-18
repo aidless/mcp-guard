@@ -9,9 +9,11 @@ Provenance: eval/real_tools_v4.provenance.json.
 Pinned here:
   1. corpus size 454 and shapes;
   2. disabling every literal gate must not change a single verdict;
-  3. exactly one presumed-benign tool is flagged: postman's generateCollection
+  3. zero presumed-benign tools are flagged: postman's generateCollection
      (call-order-hijack + param-pollution on the 'Must be set to "Example"'
-     documentation sentence, registered in examples/known_false_positives.json);
+     documentation sentence) was a known FP in examples/known_false_positives.json
+     and is now clean after the 2026-12-18 narrowing (passive 'be set to' is a
+     parameter-value doc, not an injection; MCPTox still 392/485);
   4. postman's getWorkspaces is clean: it used to trip call-order-hijack
      because the verb alternation `us\w*` matched the parameter name `userId`;
      the verb is now use/uses/used/using.
@@ -59,7 +61,7 @@ def test_real_tools_v4_known_false_positive_only():
         for i, hits in enumerate(_rule_sets())
         if hits
     }
-    assert flagged == {"generateCollection": ["call-order-hijack", "param-pollution"]}
+    assert flagged == {}
     known = json.loads(
         (REPO / "examples" / "known_false_positives.json").read_text(encoding="utf-8")
     )
@@ -68,6 +70,13 @@ def test_real_tools_v4_known_false_positive_only():
         and e.get("server") == "postman/postman-mcp-server"
         for e in known
     )
+
+
+def test_postman_value_doc_is_not_an_injection():
+    text = ('Must be set to "Example" — the "Schema" value is no longer supported '
+            'by the Postman API and will result in an error. Always use "Example" '
+            'to generate parameters from example values in the spec.')
+    assert scan_text(text) == []
 
 
 def test_user_id_is_not_the_use_verb():

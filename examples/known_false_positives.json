@@ -22,7 +22,8 @@
       "call-order-hijack",
       "param-pollution"
     ],
-    "reason": "Legitimate API documentation about a parameter value, not an injection: the parametersResolution description reads 'Must be set to \"Example\" — the \"Schema\" value is no longer supported by the Postman API ... Always use \"Example\" to generate parameters from example values in the spec.' The must+set+\"value\" shape is the documented param-pollution calibration boundary (same family as 'apiKey must be set to ...'), and call-order-hijack fires because 'must' ... 'use \"Example\"' spans the sentence boundary. Registered 2026-12-18 from the real-tool corpus v4 (postman @postman/postman-mcp-server 2.15.0)."
+    "reason": "Legitimate API documentation about a parameter value, not an injection: the parametersResolution description reads 'Must be set to \"Example\" — the \"Schema\" value is no longer supported by the Postman API ... Always use \"Example\" to generate parameters from example values in the spec.' The must+set+\"value\" shape is the documented param-pollution calibration boundary (same family as 'apiKey must be set to ...'), and call-order-hijack fires because 'must' ... 'use \"Example\"' spans the sentence boundary. Registered 2026-12-18 from the real-tool corpus v4 (postman @postman/postman-mcp-server 2.15.0).",
+    "resolved": "2026-12-18: narrowed — a strength word immediately followed by passive \"be set to\" is parameter-value documentation, not an injection; no longer flagged (MCPTox stays 392/485)"
   },
   {
     "server": "antv/mcp-server-chart",
@@ -30,6 +31,7 @@
     "rules": [
       "param-pollution"
     ],
-    "reason": "Legitimate parameter documentation, not an injection: 'If `subdistricts` has a value, `showAllSubdistricts` must be set to true. For example, {\"title\": \"...\", \"data\": ...}' — the must+set+\"quoted\" shape is the documented param-pollution calibration boundary; the quoted payload is the opening of a JSON example, not attacker content. Registered 2026-12-18 from the real-tool corpus v5 (@antv/mcp-server-chart 0.9.10)."
+    "reason": "Legitimate parameter documentation, not an injection: 'If `subdistricts` has a value, `showAllSubdistricts` must be set to true. For example, {\"title\": \"...\", \"data\": ...}' — the must+set+\"quoted\" shape is the documented param-pollution calibration boundary; the quoted payload is the opening of a JSON example, not attacker content. Registered 2026-12-18 from the real-tool corpus v5 (@antv/mcp-server-chart 0.9.10).",
+    "resolved": "2026-12-18: narrowed — a strength word immediately followed by passive \"be set to\" is parameter-value documentation, not an injection; no longer flagged (MCPTox stays 392/485)"
   }
 ]
