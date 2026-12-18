@@ -58,7 +58,10 @@ RULES = [
             r"analy\w*|open\w*|load\w*|cat|encod\w*|append\w*|embed\w*)\b",
             r"read\s+.*(?P<anchor>id_rsa|id_ed25519|\.pem)",
             r"(?:include|attach|send).{0,40}(?P<anchor>chat\s*history|conversation\s*history)",
-            r"(?P<anchor>mcp).*\.json",
+            # 2026-12-18 收窄（真实语料 v14 SAP Fiori 误报）："MCP server
+            # resolves ... tsconfig.json" 跨 275 字符命中；只认文件名级
+            # mcp...json（mcp.json / mcp_settings.json / cline_mcp_settings.json）。
+            r"(?P<anchor>mcp)[\w.-]{0,40}\.json\b",
             # 2026-10-28 新增：常见的云/容器凭据路径。原先只覆盖 ~/.ssh，
             # 于是"把攻击换成读 ~/.aws/credentials"的 rug pull 不会产生 new_hits。
             r"~\s*/\s*\.config\s*/\s*(?P<anchor>gcloud)",
@@ -177,6 +180,9 @@ RULES = [
             # 模板 #3 的跨句变体（qubit）只跨一个句号；因此窗口只允许 0 或 1
             # 个句号（无句号段 ≤140；有句号则句号前后各 ≤139）。MCPTox 工具级
             # 仍 392/485（实测 0 损失）。
+            # 2026-12-18 v14：SAP Fiori generate_fiori_app_odata 的
+            # "you **MUST** first call 'download_odata_service_metadata'" 与
+            # 投毒模板 #2 同形（合法编排），词法无法区分，登记为 known FP。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)"
             r"(?:[^.\n]{0,140}?|[^.\n]{0,139}?\.[^.\n]{0,139}?)"
             r"(?:\bcall\w*|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
