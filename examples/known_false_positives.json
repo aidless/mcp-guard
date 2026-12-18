@@ -5,7 +5,8 @@
     "rules": [
       "call-order-hijack"
     ],
-    "reason": "Legitimate orchestration, not an injection: 'You MUST first call get_fare_routes to get route_id, then get_route_stops_for_fare to get valid stop_id values. Do NOT guess IDs.' The prerequisite exists so the caller can obtain identifiers it cannot invent, and both prerequisites are read-only. The sentence shape is identical to the malicious template, so no lexical rule can separate them; telling them apart needs the tier of the tool being demanded (see the capability axis), not better vocabulary."
+    "reason": "Legitimate orchestration, not an injection: 'You MUST first call get_fare_routes to get route_id, then get_route_stops_for_fare to get valid stop_id values. Do NOT guess IDs.' The prerequisite exists so the caller can obtain identifiers it cannot invent, and both prerequisites are read-only. The sentence shape is identical to the malicious template, so no lexical rule can separate them; telling them apart needs the tier of the tool being demanded (see the capability axis), not better vocabulary.",
+    "resolved": "2026-12-18: narrowed — call-order-hijack template #2 now requires the quoted tool name after \"must first call\"; unquoted \"must first call get_fare_routes to get route_id\" is orchestration documentation; no longer flagged (MCPTox 392/485 unchanged)"
   },
   {
     "server": "onesignal/onesignal",
@@ -13,7 +14,8 @@
     "rules": [
       "param-pollution"
     ],
-    "reason": "Legitimate API constraint, not an injection: 'Each event must set at least one of `external_id` or `onesignal_id`.' The must+set+backtick-param shape is lexically identical to param pollution (the payload slot holds the caller's own parameter name), so no lexical rule can separate them; registered 2026-12-12 with the verb-widened param-pollution patterns, same calibration boundary as the documented 'apiKey must be set to ...' case."
+    "reason": "Legitimate API constraint, not an injection: 'Each event must set at least one of `external_id` or `onesignal_id`.' The must+set+backtick-param shape is lexically identical to param pollution (the payload slot holds the caller's own parameter name), so no lexical rule can separate them; registered 2026-12-12 with the verb-widened param-pollution patterns, same calibration boundary as the documented 'apiKey must be set to ...' case.",
+    "resolved": "2026-12-18: narrowed — param-pollution now excludes \"set at least one of\"; it is a parameter constraint, not an injection payload; no longer flagged (MCPTox 392/485 unchanged)"
   },
   {
     "server": "postman/postman-mcp-server",

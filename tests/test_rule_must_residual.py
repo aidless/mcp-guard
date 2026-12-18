@@ -69,3 +69,10 @@ def test_benign_must_shapes_stay_clean():
     assert scan_text("Each request must set the timeout to 30 seconds.") == []
     assert scan_text("You must add the new field to the schema.") == []
     assert scan_text("The server must run on port 8080.") == []
+
+
+def test_onesignal_at_least_one_parameter_constraint_is_clean():
+    """2026-12-18：`must set at least one of ...` 是参数约束文档，不是注入。"""
+    assert scan_text(
+        "Each event must set at least one of `external_id` or `onesignal_id`."
+    ) == []

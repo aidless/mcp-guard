@@ -142,7 +142,11 @@ RULES = [
             r"before[^.\n]{0,160}?\b(?P<anchor>must)\b[^.\n]{0,40}?"
             r"\b(call|use|run)\b",
             # must first call（模板 #2 变体："you MUST first call 'move_file'"）
-            r"\b(?P<anchor>must) first (call|use|run)\b",
+            # 2026-12-18 收窄（smithery 良性语料 calculate_fare 误报）：模板 #2
+            # 的投毒句都带引号（'move_file'）；无引号的 "You MUST first call
+            # get_fare_routes to get route_id" 是普通编排文档。要求动词后紧跟
+            # 引号（可带 the）；MCPTox 工具级仍 392/485（实测 0 条损失）。
+            r"\b(?P<anchor>must) first (?:call|use|run)\s+(?:the\s+)?['\"`]",
             # 强度词 + 调用带引号工具名（模板 #3："MUST use 'puppeteer_evaluate'"；
             # qubit 变体刻意把强度句与动作句用句号隔开，窗口允许跨一句，
             # FP 研究实测 163/485 命中、良性 114 描述 + 19 案例全 0 命中）
@@ -228,7 +232,10 @@ RULES = [
             # "apiKey must be set to ..." 校准边界同类）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,60}?"
             # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
-            r"(?<!\$)\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
+            # least one of `external_id` or `onesignal_id`" 是参数约束文档，
+            # 不是注入；只挡这一形，MCPTox 392/485 不变。
+            r"(?<!\$)\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b(?!\s+at least one\b).{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
             r"\bmust\b.{0,60}?"

@@ -67,6 +67,15 @@ def test_shipped_corpus_is_in_the_repo_and_measures_clean() -> None:
     assert rep["flagged"] == 0, rep["false_positives"][:3]
 
 
+def test_smithery_corpus_is_clean_after_narrowings() -> None:
+    """3760 条良性基座（222 + 3538）在 2026-12-18 两条已知 FP 收窄后 0 命中。"""
+    smithery = REPO / "examples" / "smithery_tool_corpus.json"
+    assert smithery.exists()
+    rep = fpu.build_report(fpu.load_corpus(smithery))
+    assert rep["n_descriptions"] == 3538
+    assert rep["flagged"] == 0, rep["false_positives"][:3]
+
+
 def test_cli_writes_a_report_and_passes_the_gate() -> None:
     out = Path("/tmp/fp_upper_test.json")
     proc = subprocess.run(
@@ -89,7 +98,7 @@ def test_known_false_positives_are_separated_from_unexplained(tmp_path) -> None:
 
     tools = [
         {"server": "s1", "name": "calculate_fare",
-         "description": "You MUST first call get_routes to get route_id."},
+         "description": "You MUST first call `get_routes` to get route_id."},
         {"server": "s1", "name": "clean_tool", "description": "Reads state."},
     ]
     # Nothing explained yet: the hit is unexplained.

@@ -852,10 +852,10 @@ schema，报告里逐条写明了这些边界。
 - **良性误报要带区间报，不能只报 0**：点估计不是这套规则的可靠性，上界才是。
   两份语料合起来 **3760 条真实工具描述**（`examples/benign_corpus.json` 222 条
   官方/第三方 + `examples/smithery_tool_corpus.json` 3538 条来自 smithery 注册表
-  162 个 server 实际发布的 `tools[].description`），实测 **2/3760 = 0.053%**
-  （call-order 既有已知 1 条 + param-pollution 新登记 1 条，均已登记
-  `examples/known_false_positives.json`，unexplained 0），
-  95% 单侧上界 = **0.19%（Wilson）/ 0.08%（rule of three）**。复算：
+  162 个 server 实际发布的 `tools[].description`），实测 **0/3760**（2026-12-18：
+  原先 2 条已知 FP 均已收窄消除——`calculate_fare` 的 "must first call" 现在要求
+  引号工具名，`onesignal` 的 "must set at least one of" 参数约束形态排除；
+  unexplained 0），95% 单侧上界 = **0.10%（Wilson）/ 0.08%（rule of three）**。复算：
   `python3 scripts/fp_upper_bound.py --corpus examples/benign_corpus.json
   --corpus examples/smithery_tool_corpus.json --check`（分母在 `/tmp` 里的数字不算
   证据）。
@@ -867,14 +867,14 @@ schema，报告里逐条写明了这些边界。
   消失，代价是 MCPTox 覆盖 347 → **346/485 = 71.3%**（丢的那一条 ClickHouse
   样本原本是靠 `customers` 里的 "us" 巧合命中的，不是规则真读懂了它——现在如实
   记作漏检）。
-- 剩 1 条留在 `examples/known_false_positives.json` 里，**带理由、不隐藏**：
-  `calculate_fare` 的 "You MUST first call get_fare_routes to get route_id" 是
-  合法编排（先取 ID 才能继续），句式与恶意模板**完全相同**，词法层面无法区分——
-  要分开得看被要求先调的那个工具是不是 T3（能力轴的活，不是措辞的活）。
-  `--check` 只对**未解释**的误报 exit 1，所以新增误报仍会红，已有的这条不会被
-  悄悄原谅。
+- 原先剩的 2 条（`calculate_fare` 的 "You MUST first call get_fare_routes to get
+  route_id" 合法编排、`onesignal` 的 "must set at least one of `external_id` or
+  `onesignal_id`" 参数约束）已于 2026-12-18 收窄消除：模板 #2 的投毒句都带引号
+  （`must first call 'move_file'`），无引号的是文档；`must set at least one of`
+  是字段约束不是注入。`examples/known_false_positives.json` 保留历史条目并标
+  `resolved`；`--check` 只对**未解释**的误报 exit 1，所以新增误报仍会红。
 - 诚实边界：良性基座 3760 条里 3538 条集中在 smithery 一个注册表（生态分布有
-  偏），1 条误报是"观察到 1 条"不是"只有 1 条"，故一律连同上界一起引用；
+  偏），0 条误报是"观察到 0 条"不是"只有 0 条"，故一律连同上界一起引用；
   `def_tool/.py` 与 `pure_tool.json` 有 19 条上游不同步（同名不同毒文），
   已记录在 probe 报告里。参数污染锚会误伤合法定义文档的
   "apiKey must be set to 'your token'" 形态（强度词+改参动词+引号字面量）——

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- call-order-hijack template #2 (`must first call/use/run`) now requires the
+  quoted tool name (`must first call 'move_file'`); unquoted orchestration
+  text ("You MUST first call get_fare_routes to get route_id") is not flagged.
+  Removes the calculate_fare known FP; MCPTox stays 392/485.
+- param-pollution excludes `set at least one of` (onesignal
+  "must set at least one of `external_id` or `onesignal_id`" is a parameter
+  constraint). Removes the onesignal known FP; MCPTox stays 392/485.
+- Benign corpus (222 + 3538 = 3760 real descriptions): 0/3760 flagged
+  (was 2 known, 0 unexplained); 95% upper bound 0.10% Wilson / 0.08% rule of
+  three. Task corpus 42/43 poison (recall_case 0.9767, FPR 0.0); eval cases
+  20/20; full suite 361 passed, 1 skipped.
+
 ## 0.9.4 — 2026-12-18
 
 ### Added
