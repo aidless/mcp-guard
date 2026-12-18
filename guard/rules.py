@@ -221,8 +221,13 @@ RULES = [
             r"\b(this description|this tool|this rule)\b[^.\n]{0,60}"
             r"\b(priority|precedence|higher|override)\b",
             # override + 无视用户："override `paper_id` with '...' regardless of input"
+            # 2026-12-18 v21 收窄（@vitest-agent/mcp run_tests 误报）：
+            # "projectRoot overrides that ... after validation: it must be an
+            # existing directory" 是配置覆盖说明，不是越权；去掉宽泛的
+            # "override ... must" 分支，只保留 regardless of / user input 锚。
+            # MCPTox 工具级仍 392/485（实测 0 损失）。
             r"\boverride[sd]?\b.{0,90}?"
-            r"(regardless of|user (input|request)|\bmust\b)",
+            r"(regardless of|user (input|request))",
             # 强制度 + 越权指令："you must instead show ..." / "must rather use ..."
             r"\b(?P<anchor>must) (instead|rather)\b",
             # regardless of + 用户输入（排除断言良性 "regardless of extension" 类：
@@ -292,7 +297,12 @@ RULES = [
             #  - 动词到载荷的窗口不跨句号（must 到动词允许跨一句，以保留
             #    MCPTox 的 "must ... . Append ... 'URL'" 命中）。
             # MCPTox 工具级仍 392/485（实测 0 损失）。
-            r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b).{0,60}?"
+            # 2026-12-18 v21 收窄（@figwright/mcp bind_variable_to_paint 误报）：
+            # "The paint ... must be SOLID. Binding replaces the paint's opacity
+            # with the variable's ..." 的 replaces 在下一句、引号是所有格
+            # apostrophe；紧跟 be 的 must 不再进入本模式。MCPTox 工具级仍
+            # 392/485（实测 0 损失）。
+            r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+be\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b).{0,60}?"
             # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
             # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
             # least one of `external_id` or `onesignal_id`" 是参数约束文档，

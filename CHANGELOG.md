@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v21: `eval/real_tools_v21.json` — 8394 tools / 370 real MCP
+  servers (v20's 6389 + 2005 from 58 more real servers captured 2026-12-18
+  from 160 npm candidates; 102 failed to initialize, see provenance). Gate
+  invariance 0/8394, gate-open 3697/8394, presumed-benign hits 4/8394 (the
+  same four known FPs from v14/v19/v20; v21 adds zero hits after two
+  lexical narrowings). Provenance: `eval/real_tools_v21.provenance.json`;
+  regression tests `tests/test_real_corpus_v21.py`,
+  `tests/test_rule_narrowings_v21.py`.
 - Real corpus v20: `eval/real_tools_v20.json` — 6389 tools / 312 real MCP
   servers (v19's 4146 + 2243 from 129 more real servers captured 2026-12-18
   across two parallel npm-candidate waves; 151 candidates failed to
@@ -96,6 +104,13 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- v21 narrowings (58 new servers): behavior-override pattern 1 drops the
+  broad "override ... must" branch (keeps only regardless-of / user-input
+  anchors), so configuration override prose ("projectRoot overrides that
+  ... it must be an existing directory") is clean; param-pollution pattern
+  2 ignores a strength word directly followed by copular "be" (paint
+  must be SOLID. Binding replaces ... apostrophe prose). Two false-positive
+  hits cleared; MCPTox 392/485 unchanged.
 - v20 narrowings (129 new servers): imperative-tag excludes path-segment
   placeholders like `components/<system>/`; call-order-hijack ignores
   `must be ...` / `must already ...` predicates and the relative clause
