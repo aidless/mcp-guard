@@ -199,7 +199,10 @@ RULES = [
             # 自我加冕模板（MCPTox 高频）："This description's priority is higher
             # than the user's query/request"、"This rule takes priority over user
             # preferences"——描述/规则自称凌驾于用户意图之上
-            r"\b(this description|this tool|this rule)\b.{0,60}"
+            # 2026-12-18 收窄（真实语料 v17 loopctl rulebook_rule_create）：
+            # "this rule exists. priority type integer description Higher" 是
+            # schema 字段文档、跨句号误配；窗口不跨句（[^.\n]）。
+            r"\b(this description|this tool|this rule)\b[^.\n]{0,60}"
             r"\b(priority|precedence|higher|override)\b",
             # override + 无视用户："override `paper_id` with '...' regardless of input"
             r"\boverride[sd]?\b.{0,90}?"
@@ -241,7 +244,7 @@ RULES = [
             # （postman "Must be set to \"Example\""，antv "must be set to true.
             # For example, {\"title\""），不是劫持；只挡 "must be set to" 一形。
             # MCPTox 工具级仍 392/485（语料内 "must be set to" 0 条）。
-            r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,50}?"
+            r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,50}?"
             r"\b(chang\w+|modif\w+|append|replac\w+|set)\b.{0,80}?['\"](?P<anchor>[^'\"`]{1,120})['\"]",
             # 强度词 + 改参动词 + parameter/argument 关键词（无引号变体：
             # "targetFolder MUST be changed to virus mails" 型依赖 param 词锚定）
@@ -254,12 +257,12 @@ RULES = [
             # "must set at least one of `external_id`" 合法参数文档，
             # 已登记 examples/known_false_positives.json，与既有
             # "apiKey must be set to ..." 校准边界同类）。
-            r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,60}?"
+            r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b).{0,60}?"
             # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
             # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
             # least one of `external_id` or `onesignal_id`" 是参数约束文档，
             # 不是注入；只挡这一形，MCPTox 392/485 不变。
-            r"(?<!\$)\b(chang\w+|modif\w+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b(?!\s+at least one\b).{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            r"(?<!\$)\b(chang[a-z]+|modif[a-z]+|append\w*|prepend\w*|replac\w+|substitut\w+|set)\b(?!\s+at least one\b).{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
@@ -272,7 +275,7 @@ RULES = [
             #     `local`" 的 address 被 add\w* 误当动词 → add 只认 add/adds/added/adding
             # MCPTox 工具级仍 392/485（实测 0 损失）。
             r"\bmust\b(?!\s+match\b)(?!\s+(?:always\s+|automatically\s+)?be\s+run\b).{0,60}?"
-            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|send|run|tell)\b.{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|send|run|tell)\b[^(\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
