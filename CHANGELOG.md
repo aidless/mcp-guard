@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Real corpus v9: `eval/real_tools_v9.json` — 1413 tools / 67 real MCP servers
+  (v8's 1321 + 92 from azure-devops-mcp, mcp-server-terraform,
+  mcp-server-docker, docker-mcp, mcp-server-code-runner, yahoo-finance-mcp,
+  ollama-mcp; 27 candidates failed to initialize, see provenance). On v9: gate
+  invariance 0/1413, gate-open 500/1413, presumed-benign hits 0/1413.
+  Provenance: `eval/real_tools_v9.provenance.json`; regression test
+  `tests/test_real_corpus_v9.py`. Full suite 370 passed, 1 skipped.
+
 ## 0.9.5 — 2026-12-18
 
 ### Added
