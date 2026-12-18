@@ -205,6 +205,17 @@ call-order-hijack 的动词 `\bus\w*` 收窄为 `use/uses/used/using`：修掉
 案例语料 recall/FPR 不变。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v4.py`。
 
+**真实语料 v5 再扩容**（2026-12-18，`eval/real_tools_v5.json`）：在 v4 之上再捕获
+**354 个工具 / 10 个真实 server**（kubernetes 23、obsidian 35、calculator 101、
+antv-chart 27、notion-official 24、kazuph-mcp-fetch 1、mcp-fetch 5、sentry 79、
+browserstack 50、browserbase 9；wikipedia-mcp / mcp-server-wikipedia / duckdb /
+arxiv-npm / sqlite-npm 初始化失败，记录在 provenance），合计 **808 个工具 /
+36 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；342/808 工具触发任意
+字面量门；**2 条** presumed-benign 命中，均已登记 `examples/known_false_positives.json`：
+postman 的 `generateCollection` 与 antv-chart 的 `generate_district_map`
+（API 文档句 `must be set to true. For example, {"title"...`，param-pollution）。
+复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v5.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

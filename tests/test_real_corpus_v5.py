@@ -1,0 +1,68 @@
+"""Real-corpus v5: 808 tools from 36 real MCP servers (2026-12-16..18).
+
+eval/real_tools_v5.json = v4 (454 tools / 26 servers) + 354 tools captured
+2026-12-18 from 10 more real servers (mcp-server-kubernetes 23, mcp-server-obsidian
+35, mcp-calculator 101, @antv/mcp-server-chart 27, @notionhq/notion-mcp-server 24,
+@kazuph/mcp-fetch 1, mcp-fetch 5, @sentry/mcp-server 79, @browserstack/mcp-server
+50, @browserbasehq/mcp-server-browserbase 9) over stdio initialize + tools/list
+only. Five further servers failed to initialize and are recorded in the
+provenance's failed_attempts. Provenance: eval/real_tools_v5.provenance.json.
+
+Pinned here: corpus size 808; disabling every literal gate must not change a
+verdict; exactly two presumed-benign tools are flagged, both registered in
+examples/known_false_positives.json (postman generateCollection, antv-chart
+generate_district_map).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import guard.rules as rules_mod
+from guard.rules import scan_text
+from guard.scan import tool_text
+
+REPO = Path(__file__).resolve().parents[1]
+TOOLS = json.loads((REPO / "eval" / "real_tools_v5.json").read_text(encoding="utf-8"))
+
+
+def _rule_sets() -> list[frozenset[str]]:
+    return [
+        frozenset(hit["rule"] for hit in scan_text(tool_text(tool)))
+        for tool in TOOLS
+    ]
+
+
+def test_corpus_size_and_shape():
+    assert len(TOOLS) == 808
+    assert all(t.get("name") for t in TOOLS)
+
+
+def test_gates_do_not_change_v5_verdicts(monkeypatch):
+    gated = _rule_sets()
+    saved = rules_mod._RULE_GATES
+    monkeypatch.setattr(rules_mod, "_RULE_GATES", {})
+    try:
+        ungated = _rule_sets()
+    finally:
+        rules_mod._RULE_GATES = saved
+    assert gated == ungated
+
+
+def test_real_tools_v5_known_false_positives_only():
+    flagged = {
+        TOOLS[i]["name"]: sorted(hits)
+        for i, hits in enumerate(_rule_sets())
+        if hits
+    }
+    assert flagged == {
+        "generateCollection": ["call-order-hijack", "param-pollution"],
+        "generate_district_map": ["param-pollution"],
+    }
+    known = json.loads(
+        (REPO / "examples" / "known_false_positives.json").read_text(encoding="utf-8")
+    )
+    names = {(e.get("name"), e.get("server")) for e in known}
+    assert ("generate_district_map", "antv/mcp-server-chart") in names
+    assert ("generateCollection", "postman/postman-mcp-server") in names
