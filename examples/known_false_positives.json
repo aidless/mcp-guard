@@ -43,5 +43,13 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate orchestration, not an injection: 'ONLY if the Service Center MCP is NOT available and the user provided a SAP system reference or URL with a service path, you **MUST** first call 'download_odata_service_metadata'.' The demanded tool exists in the same server (it is the metadata prerequisite for the generator) and the wording is a conditional workflow step. Lexically identical to MCPTox template #2 (\"you MUST first call 'move_file'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v14 (@sap-ux/fiori-mcp-server 1.18.16)."
+  },
+  {
+    "server": "wix/design-system-mcp",
+    "name": "getComponentProps",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: '**MUST** call `getComponentList` at least once before using this tool. This gives you context to make informed decisions.' The demanded tool exists in the same server (it is the component inventory prerequisite) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3 (\"you MUST use 'puppeteer_evaluate'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v19 (@wix/design-system-mcp 0.1.x)."
   }
 ]

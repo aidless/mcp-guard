@@ -366,6 +366,20 @@ server**。在该语料上：关掉全部门后判定 **0 处差异**；1722/396
 复算：`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v18.py`、
 `tests/test_rule_narrowings_v18.py`。
 
+**真实语料 v19 再扩容**（2026-12-18，`eval/real_tools_v19.json`）：在 v18 之上再捕获
+**180 个工具 / 16 个真实 server**（atlaskit-ads-mcp 18、synergy-design-system-mcp 26、
+wordpress-design-system-mcp 5、wix-design-system-mcp 5、siemens-ix-mcp-angular 2、
+ramonyx-mcp-docs-server 5、magiclane-mcp-docs-server 8、mapbox-mcp-docs-server 3、
+circlesac-mcp-docs-server 1、praveenc-mcp-docs-server 2、nx-mcp 1、
+cachly-dev-mcp-server 28、mozilla-firefox-devtools-mcp 37、playwright-mcp 25、
+mcp-fetch-server 6、solid-design-system-mcp 8；8 个候选初始化失败，记 provenance），
+合计 **4146 个工具 / 183 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+1788/4146 工具触发任意字面量门；误报 **2/4146**（v14 SAP Fiori
+`generate_fiori_app_odata` + v19 新增 `@wix/design-system-mcp` `getComponentProps` 的
+"**MUST** call `getComponentList` at least once before using this tool" 合法编排，
+登记为第 6 条 known FP；无规则改动，MCPTox 392/485 不变）。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v19.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
