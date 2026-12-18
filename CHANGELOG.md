@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Real corpus v5: `eval/real_tools_v5.json` — 808 tools / 36 real MCP servers
+  (v4's 454 + 354 from kubernetes, obsidian, calculator, antv-chart,
+  notion-official, kazuph-mcp-fetch, mcp-fetch, sentry-npm, browserstack,
+  browserbase; stdio tools/list only, no tool invoked). On v5: gate
+  invariance 0/808, gate-open 342/808, 2 presumed-benign hits (both
+  registered in `examples/known_false_positives.json`: postman
+  generateCollection, antv-chart generate_district_map). Provenance:
+  `eval/real_tools_v5.provenance.json`; regression test
+  `tests/test_real_corpus_v5.py`.
+
 ## 0.9.3 — 2026-12-18
 
 ### Fixed

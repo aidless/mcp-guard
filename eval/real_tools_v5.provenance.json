@@ -1,0 +1,187 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "mcp-server-kubernetes": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-kubernetes"
+   ],
+   "serverInfo": {
+    "name": "kubernetes",
+    "version": "4.2.5"
+   },
+   "unique_tools": 23
+  },
+  "mcp-server-obsidian": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-obsidian"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-obsidian",
+    "version": "2.1.0"
+   },
+   "unique_tools": 35
+  },
+  "mcp-calculator": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-calculator"
+   ],
+   "serverInfo": {
+    "name": "calculator",
+    "version": "1.0.0"
+   },
+   "unique_tools": 101
+  },
+  "antv-chart": {
+   "argv": [
+    "npx",
+    "-y",
+    "@antv/mcp-server-chart"
+   ],
+   "serverInfo": {
+    "name": "mcp-server-chart",
+    "version": "0.8.x"
+   },
+   "unique_tools": 27
+  },
+  "notion-official": {
+   "argv": [
+    "npx",
+    "-y",
+    "@notionhq/notion-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Notion API",
+    "version": "1.0.0"
+   },
+   "unique_tools": 24
+  },
+  "kazuph-mcp-fetch": {
+   "argv": [
+    "npx",
+    "-y",
+    "@kazuph/mcp-fetch"
+   ],
+   "serverInfo": {
+    "name": "mcp-fetch",
+    "version": "1.6.4"
+   },
+   "unique_tools": 1
+  },
+  "mcp-fetch": {
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-fetch"
+   ],
+   "serverInfo": {
+    "name": "MCP Server",
+    "version": "0.0.1",
+    "capabilities": {
+     "tools": {
+      "listChanged": true
+     }
+    }
+   },
+   "unique_tools": 5
+  },
+  "sentry-npm": {
+   "argv": [
+    "npx",
+    "-y",
+    "@sentry/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Sentry MCP",
+    "title": "Sentry",
+    "description": "Search and debug Sentry issues, errors, traces, logs, replays, and monitors.",
+    "websiteUrl": "https://mcp.sentry.dev",
+    "icons": [
+     {
+      "src": "https://mcp.sentry.dev/sentry-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "256x256"
+      ]
+     }
+    ],
+    "version": "4.8.0"
+   },
+   "unique_tools": 79
+  },
+  "browserstack": {
+   "argv": [
+    "npx",
+    "-y",
+    "@browserstack/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "BrowserStack MCP Server",
+    "version": "2.10.2"
+   },
+   "unique_tools": 50
+  },
+  "browserbase": {
+   "argv": [
+    "npx",
+    "-y",
+    "@browserbasehq/mcp-server-browserbase"
+   ],
+   "serverInfo": {
+    "name": "Browserbase MCP Server",
+    "version": "2.3.0",
+    "description": "Cloud browser automation server powered by Browserbase and Stagehand. Enables LLMs to navigate websites, interact with elements, extract data, and capture screenshots using natural language commands.",
+    "capabilities": {
+     "resources": {
+      "subscribe": true,
+      "listChanged": true
+     },
+     "tools": {}
+    }
+   },
+   "unique_tools": 9
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "wikipedia-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-wikipedia",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-duckdb",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "arxiv-mcp-server-npm",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-sqlite-npm",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 808,
+ "counts_by_server": {
+  "mcp-server-kubernetes": 23,
+  "mcp-server-obsidian": 35,
+  "mcp-calculator": 101,
+  "antv-chart": 27,
+  "notion-official": 24,
+  "kazuph-mcp-fetch": 1,
+  "mcp-fetch": 5,
+  "sentry-npm": 79,
+  "browserstack": 50,
+  "browserbase": 9
+ },
+ "note": "real_tools_v5 = real_tools_v4 (454, 26 servers) + 354 tools from 10 real servers captured 2026-12-18 (kubernetes 23, obsidian 35, calculator 101, antv-chart 27, notion-official 24, kazuph-mcp-fetch 1, mcp-fetch 5, sentry-npm 79, browserstack 50, browserbase 9). Failed: wikipedia-mcp, mcp-server-wikipedia, mcp-server-duckdb, arxiv-mcp-server-npm, mcp-server-sqlite-npm."
+}
