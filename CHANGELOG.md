@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v15: `eval/real_tools_v15.json` — 2390 tools / 126 real MCP
+  servers (v14's 1861 + 529 from aquex-reasonbook, appteck-agent-firewall-mcp,
+  augmentev-fabric-verify-mcp, anyforge-mcp-server, autonomous-ai-harness-mcp,
+  autenai-mcp, adtest-mcp, agent-bev-mcp-server, arcangel-ai-mcp,
+  llmindset-hf-mcp-server; fourteen failed to initialize, see provenance).
+  Gate invariance 0/2390, gate-open 1068/2390, presumed-benign hits 1/2390
+  (the v14 registered SAP Fiori known FP; v15 tools 0 hits). Provenance:
+  `eval/real_tools_v15.provenance.json`; regression test
+  `tests/test_real_corpus_v15.py`.
 - Real corpus v14: `eval/real_tools_v14.json` — 1861 tools / 116 real MCP
   servers (v13's 1683 + 178 from excalidraw-mcp, a11y-mcp-server,
   mcp-echo-server, mcp-hello-world, sap-ux-fiori-mcp-server,
