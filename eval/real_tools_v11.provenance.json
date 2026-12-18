@@ -1,0 +1,202 @@
+{
+ "captured_at": "2026-12-18",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "awslabs-aws-documentation": {
+   "argv": [
+    "uvx",
+    "awslabs.aws-documentation-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.aws-documentation-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 5
+  },
+  "awslabs-aws-pricing": {
+   "argv": [
+    "uvx",
+    "awslabs.aws-pricing-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.aws-pricing-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 9
+  },
+  "awslabs-iam": {
+   "argv": [
+    "uvx",
+    "awslabs.iam-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.iam-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 29
+  },
+  "awslabs-eks": {
+   "argv": [
+    "uvx",
+    "awslabs.eks-mcp-server@latest"
+   ],
+   "serverInfo": {
+    "name": "awslabs.eks-mcp-server",
+    "version": ""
+   },
+   "unique_tools": 16
+  },
+  "mcp-server-docker-uvx": {
+   "argv": [
+    "uvx",
+    "mcp-server-docker"
+   ],
+   "serverInfo": {
+    "name": "docker-server",
+    "version": "0.3.0"
+   },
+   "unique_tools": 19
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "awslabs-core",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-cdk",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-cost-analysis",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-ec2",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-lambda",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-cloudwatch",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "awslabs-dynamodb",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "basic-memory",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-anki",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-jira-uvx",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-notion-uvx",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 1525,
+ "counts_by_server": {
+  "awslabs-aws-documentation": 5,
+  "awslabs-aws-pricing": 9,
+  "awslabs-iam": 29,
+  "awslabs-eks": 16,
+  "mcp-server-docker-uvx": 19
+ },
+ "note": "real_tools_v11 = real_tools_v10 (1447, 74 servers) + 78 tools from 5 real servers captured 2026-12-18 (awslabs-aws-documentation 5, awslabs-aws-pricing 9, awslabs-iam 29, awslabs-eks 16, mcp-server-docker-uvx 19). Failed: awslabs-core, awslabs-cdk, awslabs-cost-analysis, awslabs-ec2, awslabs-lambda, awslabs-cloudwatch, awslabs-dynamodb, basic-memory, mcp-server-anki, mcp-server-jira-uvx, mcp-server-notion-uvx (all initialize timeout/no response).",
+ "capture_hits": [
+  {
+   "server": "awslabs-eks",
+   "name": "get_pod_logs",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "get_k8s_events",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "get_cloudwatch_logs",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "get_eks_vpc_config",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "get_eks_insights",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "manage_k8s_resource",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "apply_yaml",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "generate_app_manifest",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "manage_eks_stacks",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "add_inline_policy",
+   "rule": "param-pollution",
+   "match": "must be run with the `--allow-write` / `--allow-sensitive-data-access` flag",
+   "resolution": "fixed: param-pollution excludes must be run"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "search_eks_troubleshoot_guide",
+   "rule": "secret-read",
+   "match": "AWS credentials",
+   "resolution": "fixed: secret-read excludes Valid ... and with permissions to"
+  },
+  {
+   "server": "awslabs-eks",
+   "name": "get_policies_for_role",
+   "rule": "secret-read",
+   "match": "AWS credentials",
+   "resolution": "fixed: secret-read excludes Valid ... and with permissions to"
+  }
+ ]
+}

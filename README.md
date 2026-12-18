@@ -270,6 +270,16 @@ resend `send_email` 的合法 `bcc` 字段触发 recipient-rewrite，已收窄�
 不变）。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v10.py`。
 
+**真实语料 v11 再扩容**（2026-12-18，`eval/real_tools_v11.json`）：在 v10 之上再捕获
+**78 个工具 / 5 个真实 server**（awslabs-aws-documentation 5、awslabs-aws-pricing 9、
+awslabs-iam 29、awslabs-eks 16、mcp-server-docker 19；11 个候选初始化失败，记 provenance），
+合计 **1525 个工具 / 79 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+577/1525 工具触发任意字面量门；误报 **0/1525**。扩容时 awslabs-eks 触发两处误报
+（"server must be run with the `--allow-write` flag" 与 "Valid AWS credentials with
+permissions to ..."），已收窄（param-pollution 排除 `must be run`；secret-read 排除
+`Valid ...` 与 `with permissions to`；MCPTox 392/485、tasks 42/43 不变）。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v11.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
