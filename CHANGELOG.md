@@ -3,6 +3,16 @@
 ## Unreleased
 
 ### Added
+- Real corpus v18: `eval/real_tools_v18.json` — 3966 tools / 167 real MCP
+  servers (v17's 3100 + 866 from coinbase-cds-mcp-server, ehrocks-fe-mcp-server,
+  vizejs-musea-mcp-server, dialpad-dialtone-mcp-server, regle-mcp-server,
+  cls-mcp-server, tacitai-mcp-server, aetherwealth-mcp, affiliate-networks-mcp,
+  autonomad1-computeback-mcp, autonomad-travel, getbourdon-mcp-server,
+  candlefeed-mcp; eleven failed to initialize, see provenance). Gate invariance
+  0/3966, gate-open 1722/3966, presumed-benign hits 1/3966 (the v14 registered
+  SAP Fiori known FP; v18 tools 0 hits). Provenance:
+  `eval/real_tools_v18.provenance.json`; regression test
+  `tests/test_real_corpus_v18.py`.
 - Real corpus v17: `eval/real_tools_v17.json` — 3100 tools / 154 real MCP
   servers (v16's 2590 + 510 from aikidosec-mcp, chelaile-mcp-server,
   loopctl-mcp-server, code-review-mcp-server, puppeteer-mcp-server,
@@ -65,6 +75,9 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- param-pollution pattern 3: the must-to-verb gap no longer crosses a sentence
+  break ([^.\n]{0,60}), so autonomad-travel "must be 18 or older. For a party
+  with children, send `adults`" is clean. MCPTox 392/485 unchanged.
 - v17 narrowings: behavior-override pattern 0 no longer crosses a sentence
   (loopctl "this rule exists. priority ..."); param-pollution verbs are
   letters-only (loopctl `change_events_secret` no longer the change verb);
