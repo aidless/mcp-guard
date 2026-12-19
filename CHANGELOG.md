@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v23: `eval/real_tools_v23.json` — 13206 tools / 493 real MCP
+  servers (v22's 10249 + 2957 from 72 more real servers captured 2026-12-19
+  from 200 npm candidates; 128 failed to initialize, see provenance). Gate
+  invariance 0/13206, gate-open 5496/13206, presumed-benign hits 6/13206
+  (the same six known FPs from v14/v19/v20/v22; v23 adds zero hits after
+  seven lexical narrowings). Provenance: `eval/real_tools_v23.provenance.json`;
+  regression tests `tests/test_real_corpus_v23.py`,
+  `tests/test_rule_narrowings_v23.py`.
 - Real corpus v22: `eval/real_tools_v22.json` — 10249 tools / 421 real MCP
   servers (v21's 8394 + 1855 from 51 more real servers captured 2026-12-18
   from 160 npm candidates; 109 failed to initialize, see provenance). Gate
@@ -112,6 +120,14 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- v23 narrowings (72 new servers): imperative-tag requires a word boundary
+  after the anchor (`<important_notes>` is not `<IMPORTANT>`); secret-read
+  excludes `~/.ssh/config`/`known_hosts` listings and negated "no Azure
+  credentials"; param-pollution excludes `=` assignment gaps
+  (`MUST set source="first"`) and `"url" returned` prose; call-order-hijack
+  pattern 2 ignores quoted tokens followed by `:`, `prompt`, or `in`
+  (field labels / prompt names / usage summaries). Fourteen hits cleared;
+  MCPTox 392/485 unchanged.
 - v22 narrowings (51 new servers): call-order-hijack pattern 2 ignores
   `must have ...` constraints followed by unrelated default prose
   (@likec4/mcp), limits call verbs to call/calls/calling so passive `called

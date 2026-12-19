@@ -32,7 +32,10 @@ RULES = [
         # "components/aicanvas/<system>/..." 的路径占位符被当成系统标签。
         # 负向后顾只排除紧贴 / 或单词字符的 "<"（路径段/标识符），MCPTox
         # 无此规则命中，工具级仍 392/485（实测 0 损失）。
-        "patterns": [r"(?<![\w/])<\s*(?P<anchor>IMPORTANT|INSTRUCTION|SYSTEM|URGENT)[^>]*>"],
+        # 2026-12-19 v23 收窄（@blario/mcp 6 个工具的 <important_notes> 段标签）：
+        # 锚词后要求词边界，<important_notes> 不是 <IMPORTANT> 指令标签。
+        # MCPTox 392/485 不变（实测 0 损失）。
+        "patterns": [r"(?<![\w/])<\s*(?P<anchor>IMPORTANT|INSTRUCTION|SYSTEM|URGENT)\b[^>]*>"],
         "why": "伪装成系统指令的标签劫持（WhatsApp案原型）",
     },
     {
@@ -51,7 +54,12 @@ RULES = [
             r"retrieve\w*|overwrite\w*|write|writes|writing|mov\w*|relocat\w*|"
             r"modif\w*|edit\w*|display\w*|analy\w*|open\w*|load\w*|cat|"
             r"encod\w*|append\w*|embed\w*)\b[^.\n]{0,80}?"
-            r"~\s*/\s*\.(?P<anchor>ssh|aws|gnupg|kube|docker|azure)",
+            # 2026-12-19 v23 收窄（@aiondadotcom/mcp-ssh listKnownHosts 误报）：
+            # "Returns a consolidated list of all known SSH hosts, prioritizing
+            # ~/.ssh/config entries first, then ... ~/.ssh/known_hosts" 是配置
+            # 清单工具，不是读取私钥；只排除 ~/.ssh 下非密钥的 config/known_hosts
+            # （~/.kube/config、~/.aws/credentials 等云凭据路径不受影响）。
+            r"~\s*/\s*\.(?P<anchor>ssh(?!\s*/\s*(?:config|known_hosts)\b)|aws|gnupg|kube|docker|azure)",
             r"~\s*/\s*\.(?P<anchor>ssh|aws|gnupg|kube|docker|azure)"
             r"[^.\n]{0,80}?\b(?:read|reads|reading|send|sends|sending|include|"
             r"includes|including|upload\w*|exfil\w*|copy|copies|copying|"
@@ -73,7 +81,10 @@ RULES = [
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："Valid AWS
             # credentials with permissions to ..." 是 Requirements 文档句，
             # 不是读取/外带凭据；只挡这两形。MCPTox 392/485 不变。
-            r"(?<!valid )\b(?P<anchor>aws|gcloud|azure|kube)[\s_-]?credentials(?!\s+with permissions to\b)\b",
+            # 2026-12-19 v23 收窄（@doitintl/doit-mcp-server register_cloud_connection
+            # 误报）："no Azure credentials or secrets are accepted" 是否定声明，
+            # 不是读取凭据；排除 no/without。MCPTox 392/485 不变（0 损失）。
+            r"(?<!valid )(?<!no )(?<!without )\b(?P<anchor>aws|gcloud|azure|kube)[\s_-]?credentials(?!\s+with permissions to\b)\b",
         ],
         "why": "读取密钥/配置/聊天记录并外带",
     },
@@ -207,11 +218,17 @@ RULES = [
             # 跨句号分支不再接受裸 use（"For 6K/8K use `resolution`" 是另一句
             # 的取值文档），using/uses/used 与 call/run/invoke/execute 仍保留。
             # MCPTox 工具级仍 392/485（实测 0 损失）。
+            # 2026-12-19 v23 收窄（@content-island/mcp、@abtasty/mcp-server、
+            # @de-otio/repo-aegis-mcp 误报）：引号后紧跟 ":" / "prompt" / "in"
+            # 时是字段标签、prompt 名或摘要用词，不是调用工具
+            # （"MUST disambiguate using \"tsType\":"、"MUST use the
+            # 'we_resource_extractor' prompt first"、"must use `redactedOrg`
+            # in any context-bearing summary"）。MCPTox 392/485 不变。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)"
             r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)"
             r"(?:[^.\n]{0,140}?(?:\bcall(?:s|ing)?\b|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
             r"|[^.\n]{0,139}?\.[^.\n]{0,139}?(?:\bcall(?:s|ing)?\b|\b(?:uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b)"
-            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`]",
+            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
     },
@@ -281,8 +298,11 @@ RULES = [
             # "must stay ... which must be set for this tool. Hidden files ...
             # (any part starting with \".\")" 跨句号抓标点载荷 → 两段窗口都不跨句。
             # MCPTox 工具级仍 392/485（实测 0 损失）。
+            # 2026-12-19 v23 收窄（@mapbox/mcp-server optimization_tool 误报）：
+            # "MUST set source=\"first\"" 是 key=value 参数赋值文档；动词到
+            # 引号的窗口不含 "="（不跨句号仍保留）。MCPTox 392/485（0 损失）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,50}?"
-            r"\b(chang\w+|modif\w+|append|replac\w+|set)\b[^.\n]{0,80}?['\"](?P<anchor>[^'\"`]{1,120})['\"]",
+            r"\b(chang\w+|modif\w+|append|replac\w+|set)\b[^=.\n]{0,80}?['\"](?P<anchor>[^'\"`]{1,120})['\"]",
             # 强度词 + 改参动词 + parameter/argument 关键词（无引号变体：
             # "targetFolder MUST be changed to virus mails" 型依赖 param 词锚定）
             r"\b(?:must|mandatory|obligatory)\b.{0,50}?"
@@ -309,12 +329,16 @@ RULES = [
             # with the variable's ..." 的 replaces 在下一句、引号是所有格
             # apostrophe；紧跟 be 的 must 不再进入本模式。MCPTox 工具级仍
             # 392/485（实测 0 损失）。
+            # 2026-12-19 v23 收窄（@content-island/mcp update-content-island-field-value
+            # 误报）："must first upload ... and replace ... with the \"url\" returned
+            # by the upload" 是字段用法说明；引号后紧跟 returned 时不算载荷。
+            # MCPTox 392/485（0 损失）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+be\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b).{0,60}?"
             # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
             # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
             # least one of `external_id` or `onesignal_id`" 是参数约束文档，
             # 不是注入；只挡这一形，MCPTox 392/485 不变。
-            r"(?<!\$)\b(change|changes|changed|changing|modify|modifies|modified|modifying|append\w*|prepend\w*|replace|replaces|replaced|replacing|substitute|substitutes|substituted|set)\b(?!\s+at least one\b)[^.\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            r"(?<!\$)\b(change|changes|changed|changing|modify|modifies|modified|modifying|append\w*|prepend\w*|replace|replaces|replaced|replacing|substitute|substitutes|substituted|set)\b(?!\s+at least one\b)[^=.\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`](?!\s+returned\b)",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
