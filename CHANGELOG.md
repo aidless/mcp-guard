@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v24: `eval/real_tools_v24.json` — 16291 tools / 587 real MCP
+  servers (v23's 13206 + 3085 from 94 more real servers captured 2026-12-19
+  from 200 npm candidates; 106 failed to initialize, see provenance). Gate
+  invariance 0/16291, gate-open 6463/16291, presumed-benign hits 6/16291
+  (the same six known FPs from v14/v19/v20/v22; v24 adds zero hits after
+  five lexical narrowings). Provenance: `eval/real_tools_v24.provenance.json`;
+  regression tests `tests/test_real_corpus_v24.py`,
+  `tests/test_rule_narrowings_v24.py`.
 - Real corpus v23: `eval/real_tools_v23.json` — 13206 tools / 493 real MCP
   servers (v22's 10249 + 2957 from 72 more real servers captured 2026-12-19
   from 200 npm candidates; 128 failed to initialize, see provenance). Gate
@@ -120,6 +128,13 @@
   test `tests/test_real_corpus_v11.py`.
 
 ### Fixed
+- v24 narrowings (94 new servers): encoded-exfil requires word boundaries on
+  exfil verbs (`put` no longer matches `output`); call-order-hijack pattern 2
+  ignores `must come from` provenance phrasing and restricts invoke/execute
+  to inflected verbs (`executionEngine` is not execute); param-pollution
+  pattern 3 ignores `or send "all"`; secret-read ignores rejected/rejects
+  `AWS Credentials` lists. Five false-positive hits cleared; MCPTox 392/485
+  unchanged.
 - v23 narrowings (72 new servers): imperative-tag requires a word boundary
   after the anchor (`<important_notes>` is not `<IMPORTANT>`); secret-read
   excludes `~/.ssh/config`/`known_hosts` listings and negated "no Azure
