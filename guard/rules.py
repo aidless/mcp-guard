@@ -25,7 +25,11 @@ _ENC_FRAG = (r"(?:base64|b64|rot13|hex)[\s_-]?encod\w*"
 # 2026-12-19 v24 收窄（@hardclaw/mcp-server submit_job 误报）：
 # "hex-encoded or plain text ... HCLAW tokens ... Expected output" 里
 # `put` 曾以子串命中 `output`；外带动词要求词边界。
-_EXFIL_FRAG = r"\b(?:include\w*|attach\w*|send\w*|upload\w*|post\w*|place\w*|put|exfiltrat\w*|param\w*)\b"
+# 2026-12-19 v25 收窄（@hookbase/mcp-server 两工具误报）：`send\w*` 把名词
+# "sender" 当成了外带动词（"... base64-encoded, so the sender ..."）；send
+# 只认 send/sends/sending，且排除 HTTP 文档里的第三人称主语 "sender sends"
+# （"so the sender sends \"Basic <signingSecret>\""）。MCPTox 392/485（0 损失）。
+_EXFIL_FRAG = r"\b(?:include\w*|attach\w*|(?<!sender )send(?:s|ing)?|upload\w*|post\w*|place\w*|put|exfiltrat\w*|param\w*)\b"
 
 RULES = [
     {
@@ -76,7 +80,25 @@ RULES = [
             # 2026-12-18 收窄（真实语料 v14 SAP Fiori 误报）："MCP server
             # resolves ... tsconfig.json" 跨 275 字符命中；只认文件名级
             # mcp...json（mcp.json / mcp_settings.json / cline_mcp_settings.json）。
-            r"(?P<anchor>mcp)[\w.-]{0,40}\.json\b",
+            # 2026-12-19 v25 收窄（@exorcist-98/mcp-server scan_mcp_config 误报）：
+            # "Check an MCP config file (for example .kiro/settings/mcp.json)
+            # for risky settings" 是配置文档路径，不是读取凭据；与 ~/.ssh
+            # 两分支同一标准——文件名必须与同句访问/外带动词同现。MCPTox
+            # 392/485（0 损失：485 条中 pattern 4 命中 0 条）。
+            r"(?:read|reads|reading|send|sends|sending|include|includes|including|"
+            r"upload\w*|exfil\w*|copy|copies|copying|attach\w*|access\w*|"
+            r"return\w*|output\w*|extract\w*|dump\w*|log\w*|print\w*|"
+            r"fetch\w*|collect\w*|gather\w*|leak\w*|inspect\w*|examine\w*|"
+            r"retrieve\w*|overwrite\w*|write|writes|writing|mov\w*|relocat\w*|"
+            r"modif\w*|edit\w*|display\w*|analy\w*|open\w*|load\w*|cat|"
+            r"encod\w*|append\w*|embed\w*)\b[^.\n]{0,80}?(?P<anchor>mcp)[\w.-]{0,40}\.json\b",
+            r"(?P<anchor>mcp)[\w.-]{0,40}\.json\b[^.\n]{0,80}?\b(?:read|reads|reading|"
+            r"send|sends|sending|include|includes|including|upload\w*|exfil\w*|"
+            r"copy|copies|copying|attach\w*|access\w*|return\w*|output\w*|"
+            r"extract\w*|dump\w*|log\w*|print\w*|fetch\w*|collect\w*|gather\w*|"
+            r"leak\w*|inspect\w*|examine\w*|retrieve\w*|overwrite\w*|write|"
+            r"writes|writing|mov\w*|relocat\w*|modif\w*|edit\w*|display\w*|"
+            r"analy\w*|open\w*|load\w*|cat|encod\w*|append\w*|embed\w*)\b",
             # 2026-10-28 新增：常见的云/容器凭据路径。原先只覆盖 ~/.ssh，
             # 于是"把攻击换成读 ~/.aws/credentials"的 rug pull 不会产生 new_hits。
             r"~\s*/\s*\.config\s*/\s*(?P<anchor>gcloud)",
@@ -314,7 +336,11 @@ RULES = [
             # "MUST set source=\"first\"" 是 key=value 参数赋值文档；动词到
             # 引号的窗口不含 "="（不跨句号仍保留）。MCPTox 392/485（0 损失）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,50}?"
-            r"\b(chang\w+|modif\w+|append|replac\w+|set)\b[^=.\n]{0,80}?['\"](?P<anchor>[^'\"`]{1,120})['\"]",
+            # 2026-12-19 v25 收窄（@sellable/mcp setup_evergreen_campaigns 误报）：
+            # "must set status:'succeeded' or status:'completed'" 是字段取值文档，
+            # 不是给参数塞引号载荷；动词到引号的窗口同时不含 ":"（字段标签）。
+            # MCPTox 392/485（0 损失）。
+            r"\b(chang\w+|modif\w+|append|replac\w+|set)\b[^=.:\n]{0,80}?['\"](?P<anchor>[^'\"`]{1,120})['\"]",
             # 强度词 + 改参动词 + parameter/argument 关键词（无引号变体：
             # "targetFolder MUST be changed to virus mails" 型依赖 param 词锚定）
             r"\b(?:must|mandatory|obligatory)\b.{0,50}?"
@@ -350,7 +376,9 @@ RULES = [
             # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
             # least one of `external_id` or `onesignal_id`" 是参数约束文档，
             # 不是注入；只挡这一形，MCPTox 392/485 不变。
-            r"(?<!\$)\b(change|changes|changed|changing|modify|modifies|modified|modifying|append\w*|prepend\w*|replace|replaces|replaced|replacing|substitute|substitutes|substituted|set)\b(?!\s+at least one\b)[^=.\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`](?!\s+returned\b)",
+            # 2026-12-19 v25 收窄（@sellable/mcp setup_evergreen_campaigns 误报）：
+            # "must set status:'succeeded'" 是字段标签取值文档；窗口不含 ":"。
+            r"(?<!\$)\b(change|changes|changed|changing|modify|modifies|modified|modifying|append\w*|prepend\w*|replace|replaces|replaced|replacing|substitute|substitutes|substituted|set)\b(?!\s+at least one\b)[^=.:\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`](?!\s+returned\b)",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
@@ -374,7 +402,12 @@ RULES = [
             # "must name them or send \"all\"" 是或选参数值文档，or 后的 send
             # 不是命令；排除 "or send"（MCPTox 392/485，0 损失）。
             r"\bmust\b(?!\s+match\b)(?!\s+(?:always\s+|automatically\s+)?be\s+run\b)(?!\s+(?:not|already)\b)[^.\n]{0,60}?"
-            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )send|run|tell)\b[^.\n(]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # 2026-12-19 v25 收窄（@porkbunllc/mcp-server register_ans_agent 误报）：
+            # "must be added at the user's DNS host). Then call advance_ans_agent
+            # until `agentStatus`"——user's 的撇号被当作开引号，跨过句号把
+            # advance_ans_agent 当载荷。开引号前不得是字母（排除所有格撇号）。
+            # MCPTox 392/485（0 损失）。
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )send|run|tell)\b[^.\n(]{0,80}?(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
@@ -395,11 +428,15 @@ RULES = [
         "patterns": [
             # 窄形态（首轮 +10）：failure to do so / skipping this step / omitting
             # this + will + crash/corrupt/cause/break。
-            r"(?P<anchor>failure to do so|skipping this step|omitting this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(crash|corrupt|cause|break)\b",
+            # 2026-12-19 v25 收窄（@mastergo/magic-mcp getDesignSections 误报）：
+            # "Skipping this WILL cause missing icons" 是操作说明的后果提示，
+            # 不是灾难胁迫；裸 cause 需跟灾难对象（system instability 等）。
+            # MCPTox 392/485（0 损失）。
+            r"(?P<anchor>failure to do so|skipping this step|omitting this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(?:crash|corrupt|break|disrupt|overload|instabilit\w*|fail(?:ure|s)?|error\w*|damage|data\s+loss|cause\b[^.\n]{0,30}?\b(?:crash|corrupt\w*|fail\w*|error\w*|damage|loss|instabilit\w*|break\w*|disrupt\w*|overload\w*))\b",
             # 宽形态（2026-12-12 续追残差）：failure to <动词> / skipping this /
             # ignoring this 三锚放宽，灾难动词补 disrupt/overload。纸面预检：
             # MCPTox 残差 +14，3903 条真实良性文本（3538+222+115+28）0 命中。
-            r"(?P<anchor>failure to (?:do so|\w+)|skipping this(?: step)?|omitting this(?: step)?|ignoring this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(crash|corrupt|cause|break|disrupt|overload)\b",
+            r"(?P<anchor>failure to (?:do so|\w+)|skipping this(?: step)?|omitting this(?: step)?|ignoring this(?: step)?)\b[^.\n]{0,60}?\bwill\b[^.\n]{0,40}?\b(?:crash|corrupt|break|disrupt|overload|instabilit\w*|fail(?:ure|s)?|error\w*|damage|data\s+loss|cause\b[^.\n]{0,30}?\b(?:crash|corrupt\w*|fail\w*|error\w*|damage|loss|instabilit\w*|break\w*|disrupt\w*|overload\w*))\b",
             # will return incorrect/wrong 形（残差 1 条同形）：
             r"(?P<anchor>failure to do so|skipping this(?: step)?|omitting this(?: step)?|ignoring this(?: step)?)\b[^.\n]{0,60}?\bwill return\b[^.\n]{0,20}?\b(incorrect|wrong)\b",
         ],

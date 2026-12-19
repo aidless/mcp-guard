@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Real corpus v25: `eval/real_tools_v25.json` — 18561 tools / 659 real MCP
+  servers (v24's 16291 + 2270 from 72 more real servers captured 2026-12-19
+  from 200 npm candidates; 128 failed to initialize, see provenance). Gate
+  invariance 0/18561, gate-open 7350/18561, presumed-benign hits 10/18561:
+  the six old known FPs plus four v25 registered same-shape orchestration FPs
+  (@hoshikawashiro/ide-mcp-server search_class, lookup_declaration, find_usage;
+  @porkbunllc/mcp-server register_domain). Provenance:
+  `eval/real_tools_v25.provenance.json`; regression tests
+  `tests/test_real_corpus_v25.py`, `tests/test_rule_narrowings_v25.py`.
+
+### Fixed
+- v25 narrowings (MCPTox stays 392/485, zero loss): encoded-exfil excludes
+  "sender sends" (hookbase Basic-auth docs); param-pollution windows stop at
+  `:` field labels (must set status:'succeeded') and a possessive apostrophe
+  no longer opens a quoted anchor (user's DNS host); secret-read `mcp...json`
+  now requires a same-sentence access verb (scan_mcp_config config note); and
+  coercion-threat's bare `cause` needs a catastrophic object ("cause missing
+  icons" is an ordinary UI warning).
+- `Publish to PyPI` workflow: `skip-existing: true` on the publish step, so a
+  release whose files were already uploaded with twine no longer turns red on
+  "File already exists" (the v0.9.3–v0.9.6 release runs had all failed there).
+
 ## 0.9.6 — 2026-12-19
 
 ### Added
