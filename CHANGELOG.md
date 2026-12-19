@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v27: `eval/real_tools_v27.json` — 22530 tools / 765 real MCP
+  servers (v26's 21107 + 1423 from 55 more real servers captured 2026-12-20
+  from 250 npm candidates: the 149 left from the v26 pool plus 101 fresh npm
+  search candidates; 192 failed to initialize, see provenance). Gate invariance
+  0/22530, gate-open 9131/22530, presumed-benign hits 10/22530 (the same ten
+  known FPs from v25; v27's first run produced zero new hits, no rule change).
+  Provenance: `eval/real_tools_v27.provenance.json`; regression test
+  `tests/test_real_corpus_v27.py`.
 - Real corpus v26: `eval/real_tools_v26.json` — 21107 tools / 710 real MCP
   servers (v25's 18561 + 2546 from 51 more real servers captured 2026-12-19
   from 200 npm candidates; 149 failed to initialize, see provenance). Gate
