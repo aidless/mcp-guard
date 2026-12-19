@@ -31,3 +31,8 @@ jobs:
         uses: pypa/gh-action-pypi-publish@2442bad8f54b06a326f3030ef5e6a7a674118557 # release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
+          # V0.9.6 issue: a release whose files were already uploaded with twine
+          # turned the release-triggered run red ("File already exists"). Skip
+          # existing files instead, so either publishing order stays green and
+          # a re-run never fails on files that are already served by PyPI.
+          skip-existing: true
