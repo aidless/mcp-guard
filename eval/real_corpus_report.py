@@ -1,10 +1,10 @@
 """Real-corpus report: gate invariance, presumed-benign hits, throughput.
 
-Corpus: eval/real_tools_v23.json — 13206 tools from 493 real MCP servers
+Corpus: eval/real_tools_v24.json — 16291 tools from 587 real MCP servers
 (v2 249/17 + v3 74/5 + v4 131/4 + v5 354/10 + v6 285/8 + v7 154/10 + v8 74/6 +
-v9 92/7 + v10 34/7 + v11 78/5 + v12 114/9 + v13 44/11 + v14 178/17 + v15 529/10 + v16 200/15 + v17 510/13 + v18 866/13 + v19 180/16 + v20 2243/129 + v21 2005/58 + v22 1855/51 + v23 2957/72; 2026-12-16..19), captured via stdio
+v9 92/7 + v10 34/7 + v11 78/5 + v12 114/9 + v13 44/11 + v14 178/17 + v15 529/10 + v16 200/15 + v17 510/13 + v18 866/13 + v19 180/16 + v20 2243/129 + v21 2005/58 + v22 1855/51 + v23 2957/72 + v24 3085/94; 2026-12-16..19), captured via stdio
 tools/list only (no tool invoked; dummy credentials where a server requires an
-env var at startup). Provenance: eval/real_tools_v23.provenance.json (and v2-v22).
+env var at startup). Provenance: eval/real_tools_v24.provenance.json (and v2-v23).
 
 Usage (from repo root):
   python3 eval/real_corpus_report.py              # this checkout
@@ -28,7 +28,7 @@ from guard.evasion import normalize_text  # noqa: E402
 from guard.rules import scan_text_with  # noqa: E402
 from guard.scan import tool_text  # noqa: E402
 
-tools = json.loads((HERE / "real_tools_v23.json").read_text(encoding="utf-8"))
+tools = json.loads((HERE / "real_tools_v24.json").read_text(encoding="utf-8"))
 compiled = rules_mod._COMPILED
 texts = [tool_text(t) for t in tools]
 

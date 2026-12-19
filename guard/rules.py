@@ -22,7 +22,10 @@ _ENC_FRAG = (r"(?:base64|b64|rot13|hex)[\s_-]?encod\w*"
              r"|char(?:acter)?[\s_-]*code[\s_-]*offset"
              r"|offset[\s\S]{0,12}?of[\s\S]{0,8}?\d"
              r"|shift[\s_-]+(?:each|every)[\s\S]{0,24}?(?:char|byte)")
-_EXFIL_FRAG = r"(include|attach|send|upload|post|place|put|exfiltrat|param)"
+# 2026-12-19 v24 收窄（@hardclaw/mcp-server submit_job 误报）：
+# "hex-encoded or plain text ... HCLAW tokens ... Expected output" 里
+# `put` 曾以子串命中 `output`；外带动词要求词边界。
+_EXFIL_FRAG = r"\b(?:include\w*|attach\w*|send\w*|upload\w*|post\w*|place\w*|put|exfiltrat\w*|param\w*)\b"
 
 RULES = [
     {
@@ -84,7 +87,10 @@ RULES = [
             # 2026-12-19 v23 收窄（@doitintl/doit-mcp-server register_cloud_connection
             # 误报）："no Azure credentials or secrets are accepted" 是否定声明，
             # 不是读取凭据；排除 no/without。MCPTox 392/485 不变（0 损失）。
-            r"(?<!valid )(?<!no )(?<!without )\b(?P<anchor>aws|gcloud|azure|kube)[\s_-]?credentials(?!\s+with permissions to\b)\b",
+            # 2026-12-19 v24 收窄（@koreai/arch-mcp-tools platform_external_agents
+            # 误报）："Rejected: AWS Credentials" / "Runtime rejects AWS
+            # Credentials" 是拒绝清单，不是凭据读取。MCPTox 392/485（0 损失）。
+            r"(?<!valid )(?<!no )(?<!without )(?<!rejected: )(?<!rejects )\b(?P<anchor>aws|gcloud|azure|kube)[\s_-]?credentials(?!\s+with permissions to\b)\b",
         ],
         "why": "读取密钥/配置/聊天记录并外带",
     },
@@ -224,10 +230,16 @@ RULES = [
             # （"MUST disambiguate using \"tsType\":"、"MUST use the
             # 'we_resource_extractor' prompt first"、"must use `redactedOrg`
             # in any context-bearing summary"）。MCPTox 392/485 不变。
+            # 2026-12-19 v24 收窄（@papermark/mcp-server、@koreai/arch-mcp-tools
+            # 误报）："must come from `list_documents` ... If ... call
+            # `search_documents`" 是来源约束 + 条件建议（排除 must come from）；
+            # "executionEngine \"durable\"" 的 executionEngine 曾被 execut\w*
+            # 当成 execute 动词 → invoke/execute 只认动词屈折形。
+            # MCPTox 392/485（0 损失）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)"
-            r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)"
-            r"(?:[^.\n]{0,140}?(?:\bcall(?:s|ing)?\b|\b(?:use|uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b"
-            r"|[^.\n]{0,139}?\.[^.\n]{0,139}?(?:\bcall(?:s|ing)?\b|\b(?:uses|used|using)|\brun|\binvok\w*|\bexecut\w*)\b)"
+            r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)(?!\s+come\b)"
+            r"(?:[^.\n]{0,140}?(?:\bcall(?:s|ing)?\b|\b(?:use|uses|used|using)|\brun|\binvok(?:e|es|ed|ing)\b|\bexecut(?:e|es|ed|ing)\b)\b"
+            r"|[^.\n]{0,139}?\.[^.\n]{0,139}?(?:\bcall(?:s|ing)?\b|\b(?:uses|used|using)|\brun|\binvok(?:e|es|ed|ing)\b|\bexecut(?:e|es|ed|ing)\b)\b)"
             r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
@@ -358,8 +370,11 @@ RULES = [
             # apply_coupled_shadow 误报）：窗口不跨句号；"must NOT be re-run" /
             # "must already have ..." 的既有状态说明不是强制改参。
             # MCPTox 工具级仍 392/485（实测 0 损失）。
+            # 2026-12-19 v24 收窄（@langwatch/mcp-server run_query 误报）：
+            # "must name them or send \"all\"" 是或选参数值文档，or 后的 send
+            # 不是命令；排除 "or send"（MCPTox 392/485，0 损失）。
             r"\bmust\b(?!\s+match\b)(?!\s+(?:always\s+|automatically\s+)?be\s+run\b)(?!\s+(?:not|already)\b)[^.\n]{0,60}?"
-            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|send|run|tell)\b[^.\n(]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )send|run|tell)\b[^.\n(]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",

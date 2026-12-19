@@ -426,6 +426,17 @@ v22 之上从剩余 npm 候选池取 200 个未试包并行 `initialize + tools/
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v23.py`、
 `tests/test_rule_narrowings_v23.py`。
 
+**真实语料 v24 扩容（+94 server）**（2026-12-19，`eval/real_tools_v24.json`）：在
+v23 之上从剩余 npm 候选池取 200 个未试包并行 `initialize + tools/list`，捕获
+**3085 个工具 / 94 个真实 server**（106 个候选初始化失败，记 provenance），合计
+**16291 个工具 / 587 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+6463/16291 工具触发任意字面量门；误报 **6/16291**（仍是 v14/v19/v20/v22 的六个
+known FP；v24 首跑 5 处命中全部经 5 组零 MCPTox 损失词法收窄清零：encoded-exfil
+词边界、`must come from` 来源约束、`executionEngine` 非 execute、`or send "all"`
+取值说明、`Rejected: AWS Credentials` 拒绝清单），MCPTox 保持 392/485。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v24.py`、
+`tests/test_rule_narrowings_v24.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
