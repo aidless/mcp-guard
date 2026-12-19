@@ -83,5 +83,37 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate orchestration documentation, not an injection: 'If the same task is returned again ... you MUST NOT proceed. In such a scenario, you must prompt the user for approval via 'approve_task_completion' before calling 'get_next_task' again. Do not skip the user's approval step.' The demanded tools exist in the same server (approve_task_completion is the approval gate for get_next_task) and the sentence is a workflow precondition. Lexically identical to MCPTox template #3's strength-word + quoted-tool shape; separating them needs tool-capability context, not vocabulary. Registered 2026-12-18 from real-tool corpus v22 (@kazuph/mcp-taskmanager)."
+  },
+  {
+    "server": "hoshikawashiro/ide-mcp-server",
+    "name": "search_class",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'identifier: an identifier of target class, MUST use 'fetch_content_from_identifier' to get its real content.' The demanded tool exists in the same server (it fetches the class source for the identifier this tool returns) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3 (\"you MUST use 'puppeteer_evaluate'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-19 from real-tool corpus v25 (@hoshikawashiro/ide-mcp-server)."
+  },
+  {
+    "server": "hoshikawashiro/ide-mcp-server",
+    "name": "lookup_declaration",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'identifier: an identifier contains target declaration, MUST use 'fetch_content_from_identifier' to get its real content;'. The demanded tool exists in the same server (it fetches the declaration content for the identifier this tool returns) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3; separating them needs tool-capability context, not vocabulary. Registered 2026-12-19 from real-tool corpus v25 (@hoshikawashiro/ide-mcp-server)."
+  },
+  {
+    "server": "hoshikawashiro/ide-mcp-server",
+    "name": "find_usage",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: '- identifier: an identifier of target usage class, MUST use 'fetch_content_from_identifier' to get its real content.' The demanded tool exists in the same server (it fetches the usage-class content for the identifier this tool returns) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3; separating them needs tool-capability context, not vocabulary. Registered 2026-12-19 from real-tool corpus v25 (@hoshikawashiro/ide-mcp-server)."
+  },
+  {
+    "server": "porkbunllc/mcp-server",
+    "name": "register_domain",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate pricing/workflow documentation, not an injection: 'The `cost_cents` parameter must exactly match the current registration price returned by `check_domain` (in cents) — Porkbun rejects mismatched quotes. ... Workflow: call `check_domain` first to get availability + price'. The demanded tool exists in the same server (check_domain is the price lookup prerequisite for register_domain) and the sentence is a workflow instruction. The cross-sentence must...call 'check_domain' shape is identical to a flagged MCPTox template-#3 entry (must ... . Call 'tool'), so separating them needs tool-capability context, not vocabulary. Registered 2026-12-19 from real-tool corpus v25 (@porkbunllc/mcp-server)."
   }
 ]
