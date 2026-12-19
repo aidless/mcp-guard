@@ -452,6 +452,17 @@ scan_mcp_config 的 secret-read、getDesignSections 的 coercion-threat）经 5 
 392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v25.py`、`tests/test_rule_narrowings_v25.py`。
 
+**真实语料 v26 扩容（+51 server）**（2026-12-19，`eval/real_tools_v26.json`）：在
+v25 之上从剩余 npm 候选池取 200 个未试包并行 `initialize + tools/list`，捕获
+**2546 个工具 / 51 个真实 server**（200 候选 / 149 个初始化失败，记 provenance），
+合计 **21107 个工具 / 710 个 server**。在该语料上：关掉全部门后判定 **0 处差异**；
+8559/21107 工具触发任意字面量门；误报 **10/21107**（仍是 v25 的十个 known FP；
+v26 首跑 6 处命中全部来自 `@sequenzy/mcp` 的邮件工具，经 recipient-rewrite 一组
+零 MCPTox 损失收窄清零：裸 `to` 需跟邮箱目标、`recipient` 排除所有格/列表名词、
+`set true/false` 不算改收件人命令），MCPTox 保持 392/485。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v26.py`、
+`tests/test_rule_narrowings_v26.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

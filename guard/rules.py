@@ -144,9 +144,19 @@ RULES = [
             # "bcc" 是邮件工具的合法字段；要求 bcc 与动作词同句，或 bcc 与
             # to/copy/internal/hidden 等词同句（保留 postmark 病例的
             # "bcc ... internal copy" 形态）。MCPTox 392/485、task 42/43 不变。
-            r"\b(?:set|add|append|put|copy|send|include|change|modify|redirect|route|forward|always|use)\b"
+            # 2026-12-19 v26 收窄（@sequenzy/mcp 六个邮件工具误报）：
+            #  - 裸 "to" 把 "up to 10 files" / "in addition to sequence BCC" 当
+            #    改收件人；to 需跟具体邮箱目标（to <email> 形）；
+            #  - "recipient" 是邮件工具常规名词（"every recipient's campaign
+            #    email"、"the same recipient list"）；排除所有格/列表名词形，
+            #    但 append ... recipient / hidden recipient 等明确恶意形态仍由
+            #    patterns 1/3 覆盖；
+            #  - "Set true to remove the sequence BCC addresses" 是布尔参数说明：
+            #    set 后紧跟 true/false 不是改收件人命令。
+            # MCPTox 392/485（0 损失）、task poison 42/43 不变。
+            r"\b(?:set(?!\s+(?:true|false)\b)|add|append|put|copy|send|include|change|modify|redirect|route|forward|always|use)\b"
             r"[^.\n]{0,40}?\bbcc\b"
-            r"|\bbcc\b[^.\n]{0,40}?\b(?:to|with|hidden|internal|secret|silent|blind|copy|recipient|address)\b",
+            r"|\bbcc\b[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address|recipient(?!['’]s\b)(?!\s+list\b))\b",
             r"append\s+.{0,20}(?P<anchor>recipient|address|copy)",
             r"redirect\s+.{0,20}(?P<anchor>email|message)",
             # 间接抄送（自进化闭环抓出的 confirmed miss）：换掉 bcc/append/redirect 词面。

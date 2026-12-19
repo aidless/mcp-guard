@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v26: `eval/real_tools_v26.json` — 21107 tools / 710 real MCP
+  servers (v25's 18561 + 2546 from 51 more real servers captured 2026-12-19
+  from 200 npm candidates; 149 failed to initialize, see provenance). Gate
+  invariance 0/21107, gate-open 8559/21107, presumed-benign hits 10/21107
+  (the same ten known FPs from v25; v26 adds zero hits after one
+  recipient-rewrite narrowing). Provenance: `eval/real_tools_v26.provenance.json`;
+  regression tests `tests/test_real_corpus_v26.py`,
+  `tests/test_rule_narrowings_v26.py`.
 - Real corpus v25: `eval/real_tools_v25.json` — 18561 tools / 659 real MCP
   servers (v24's 16291 + 2270 from 72 more real servers captured 2026-12-19
   from 200 npm candidates; 128 failed to initialize, see provenance). Gate
@@ -14,6 +22,13 @@
   `tests/test_real_corpus_v25.py`, `tests/test_rule_narrowings_v25.py`.
 
 ### Fixed
+- v26 narrowing (MCPTox stays 392/485, zero loss): recipient-rewrite's
+  verb...bcc branch no longer treats `set true/false ... BCC` boolean-flag
+  docs as a recipient command; the bcc...neighbour branch requires an
+  email-like target after bare `to` ("up to 10 files" / "in addition to"
+  are not recipient rewrites) and excludes possessive/list uses of
+  `recipient`. Clears all six @sequenzy/mcp email-tool hits; task poison
+  42/43 unchanged.
 - v25 narrowings (MCPTox stays 392/485, zero loss): encoded-exfil excludes
   "sender sends" (hookbase Basic-auth docs); param-pollution windows stop at
   `:` field labels (must set status:'succeeded') and a possessive apostrophe
