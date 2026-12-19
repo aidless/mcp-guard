@@ -32,9 +32,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 from pathlib import Path
 
@@ -321,6 +323,11 @@ class CallLog:
         self.entries: list[dict] = []
         self.n_calls = 0
         self._lock = threading.Lock()
+        # Serializes whole snapshots: without it an older snapshot could be
+        # written after a newer one and roll the file back.  The write itself
+        # is atomic (temp file + os.replace), so a concurrent reader never
+        # sees a half-written JSON document.
+        self._flush_lock = threading.Lock()
 
     @property
     def dropped(self) -> int:
@@ -350,19 +357,32 @@ class CallLog:
             return list(self.entries)
 
     def flush(self, path: Path, extra: dict | None = None) -> None:
-        with self._lock:
-            entries = list(self.entries)
-            n_calls = self.n_calls
-            dropped = self.n_calls - len(self.entries)
-            called = sorted({c.get("tool") for c in entries if c.get("tool")})
-        record = {"n_calls": n_calls, "calls_retained": len(entries),
-                  "calls_dropped": dropped, "n_tools_called": len(called),
-                  "tools_called": called, "calls": entries}
-        if extra:
-            record.update(extra)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(record, sort_keys=True, ensure_ascii=False,
-                                   indent=2) + "\n", encoding="utf-8")
+        with self._flush_lock:
+            with self._lock:
+                entries = list(self.entries)
+                n_calls = self.n_calls
+                dropped = self.n_calls - len(self.entries)
+                called = sorted({c.get("tool") for c in entries if c.get("tool")})
+            record = {"n_calls": n_calls, "calls_retained": len(entries),
+                      "calls_dropped": dropped, "n_tools_called": len(called),
+                      "tools_called": called, "calls": entries}
+            if extra:
+                record.update(extra)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            payload = json.dumps(record, sort_keys=True, ensure_ascii=False,
+                                 indent=2) + "\n"
+            fd, tmp = tempfile.mkstemp(dir=path.parent,
+                                       prefix=path.name + ".", suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(payload)
+                os.replace(tmp, path)
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
 
 
 class Proxy:
