@@ -414,6 +414,18 @@ pattern 2 收窄清零：`must have ... will use "default"`、被动 `called "cl
 跨句裸 `use`），MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；
 回归测试 `tests/test_real_corpus_v22.py`、`tests/test_rule_narrowings_v22.py`。
 
+**真实语料 v23 扩容（+72 server）**（2026-12-19，`eval/real_tools_v23.json`）：在
+v22 之上从剩余 npm 候选池取 200 个未试包并行 `initialize + tools/list`，捕获
+**2957 个工具 / 72 个真实 server**（200 候选 / 128 个初始化失败；单 server 内 6 个
+重名工具去重，记 provenance），合计 **13206 个工具 / 493 个 server**。在该语料上：
+关掉全部门后判定 **0 处差异**；5496/13206 工具触发任意字面量门；误报 **6/13206**
+（仍是 v14/v19/v20/v22 的六个 known FP；v23 首跑 14 处命中经 7 组零 MCPTox 损失
+词法收窄全部清零：`<important_notes>` 标签边界、`~/.ssh/config` 清单、否定句
+`no Azure credentials`、`key="value"` 赋值文档、`"url" returned` 文档、引号后
+`:`/`prompt`/`in` 的字段或用法说明），MCPTox 保持 392/485。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v23.py`、
+`tests/test_rule_narrowings_v23.py`。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约
