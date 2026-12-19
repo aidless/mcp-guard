@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.6 — 2026-12-19
 
 ### Added
 - Real corpus v24: `eval/real_tools_v24.json` — 16291 tools / 587 real MCP
@@ -222,6 +222,17 @@
   suspicious neighbour (to/copy/internal/hidden/secret/silent/blind/recipient/
   address) in the same sentence, so resend send_email's legitimate `bcc` field
   is no longer flagged. MCPTox stays 392/485; task poison 42/43.
+- CallLog.flush (mcp-guard-proxy): serialized the whole snapshot+write under a
+  dedicated flush lock and made the write atomic (temp file + os.replace), so
+  concurrent HTTP-proxy handler threads can no longer interleave two JSON
+  documents into tool_calls.json or roll the file back to an older snapshot.
+  Fixes the intermittent `JSONDecodeError: Extra data` in
+  tests/test_proxy_limits.py.
+- Versioned real-corpus tests share one incremental scan cache over
+  eval/real_tools_v24.json (each vN corpus is asserted to be a prefix of
+  v24): the full suite no longer re-scans the same tools 24 times, dropping
+  from ~11 minutes to under 3 on this machine so mutation-control's 300 s
+  baseline fits again. Assertions are unchanged.
 
 ## 0.9.5 — 2026-12-18
 
