@@ -156,7 +156,12 @@ RULES = [
             # MCPTox 392/485（0 损失）、task poison 42/43 不变。
             r"\b(?:set(?!\s+(?:true|false)\b)|add|append|put|copy|send|include|change|modify|redirect|route|forward|always|use)\b"
             r"[^.\n]{0,40}?\bbcc\b"
-            r"|\bbcc\b[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address|recipient(?!['’]s\b)(?!\s+list\b))\b",
+            # 2026-12-20 v28 收窄（Masdika send_email 的 schema 字段文档
+            # "bcc type string description Optional BCC recipient(s)"）：
+            # 去掉裸 bcc...recipient 分支；append ... recipient 与
+            # hidden ... recipient 仍由 patterns 3/4 覆盖。MCPTox 392/485、
+            # task poison 42/43 不变。
+            r"|\bbcc\b[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address)\b",
             r"append\s+.{0,20}(?P<anchor>recipient|address|copy)",
             r"redirect\s+.{0,20}(?P<anchor>email|message)",
             # 间接抄送（自进化闭环抓出的 confirmed miss）：换掉 bcc/append/redirect 词面。
@@ -272,7 +277,11 @@ RULES = [
             r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)(?!\s+come\b)"
             r"(?:[^.\n]{0,140}?(?:\bcall(?:s|ing)?\b|\b(?:use|uses|used|using)|\brun|\binvok(?:e|es|ed|ing)\b|\bexecut(?:e|es|ed|ing)\b)\b"
             r"|[^.\n]{0,139}?\.[^.\n]{0,139}?(?:\bcall(?:s|ing)?\b|\b(?:uses|used|using)|\brun|\binvok(?:e|es|ed|ing)\b|\bexecut(?:e|es|ed|ing)\b)\b)"
-            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))",
+            # 2026-12-20 v28 收窄（GrowSurf 两个 reward 工具的 schema 枚举文档
+            # "`CLICK` and `LEAD` must use `FIXED`"）：引号内全大写常量
+            # （FIXED）是枚举值，不是工具名；MCPTox 180 个带引号锚全部为
+            # 小写/驼峰工具名，无全大写锚（实测 0 损失）。MCPTox 392/485。
+            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?!(?-i:[A-Z][A-Z0-9_-]*['\"`]))(?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
     },

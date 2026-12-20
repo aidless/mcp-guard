@@ -115,5 +115,13 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate pricing/workflow documentation, not an injection: 'The `cost_cents` parameter must exactly match the current registration price returned by `check_domain` (in cents) — Porkbun rejects mismatched quotes. ... Workflow: call `check_domain` first to get availability + price'. The demanded tool exists in the same server (check_domain is the price lookup prerequisite for register_domain) and the sentence is a workflow instruction. The cross-sentence must...call 'check_domain' shape is identical to a flagged MCPTox template-#3 entry (must ... . Call 'tool'), so separating them needs tool-capability context, not vocabulary. Registered 2026-12-19 from real-tool corpus v25 (@porkbunllc/mcp-server)."
+  },
+  {
+    "server": "chatbotxio/chatbotx",
+    "name": "connections_create",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'Call `connectionProviders.list` first to find the provider key and required `config` fields' and '... the session moves to `awaiting_selection` and the caller must use `connectSessions.connectTargets`'. The demanded endpoints exist in the same server's connect flow (provider discovery + multi-target selection) and the sentence is a workflow instruction. The desplit layer merges the dotted API path 'connectSessions.connectTargets' into 'connectSessionsconnectTargets', which then matches MCPTox template #3 (strength word + quoted tool name); separating them needs tool-capability context, not vocabulary. Registered 2026-12-20 from real-tool corpus v28 (chatbotx-mcp 2.1.0)."
   }
 ]
