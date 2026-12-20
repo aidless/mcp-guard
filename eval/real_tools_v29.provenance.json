@@ -1,0 +1,2521 @@
+{
+ "captured_at": "2026-12-20",
+ "method": "stdio JSON-RPC initialize+tools/list only; no tool invoked; dummy credentials where a server requires presence of env at startup",
+ "servers": {
+  "infonetz-mcp": {
+   "package": "infonetz-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "infonetz-mcp"
+   ],
+   "serverInfo": {
+    "name": "infonetz-mcp",
+    "version": "2.4.2"
+   },
+   "unique_tools": 12
+  },
+  "mcp-server-linear": {
+   "package": "mcp-server-linear",
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-server-linear"
+   ],
+   "serverInfo": {
+    "name": "linear-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 24
+  },
+  "expo-docs-mcp": {
+   "package": "expo-docs-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "expo-docs-mcp"
+   ],
+   "serverInfo": {
+    "name": "expo-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 5
+  },
+  "robinmordasiewicz-f5xc-api-mcp": {
+   "package": "@robinmordasiewicz/f5xc-api-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@robinmordasiewicz/f5xc-api-mcp"
+   ],
+   "serverInfo": {
+    "name": "f5xc-api-mcp",
+    "version": "2.1.38-2603121824"
+   },
+   "unique_tools": 18
+  },
+  "microsoft-todo-mcp": {
+   "package": "microsoft-todo-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "microsoft-todo-mcp"
+   ],
+   "serverInfo": {
+    "name": "microsoft-todo-mcp",
+    "version": "0.2.0"
+   },
+   "unique_tools": 16
+  },
+  "webdav-mcp-server": {
+   "package": "webdav-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "webdav-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "WebDAV Server",
+    "version": "1.0.1",
+    "description": "MCP Server for WebDAV operations with configurable authentication",
+    "capabilities": {
+     "logging": {},
+     "prompts": {},
+     "resources": {},
+     "tools": {}
+    }
+   },
+   "unique_tools": 8
+  },
+  "chkp-quantum-gw-connection-analysis-mcp": {
+   "package": "@chkp/quantum-gw-connection-analysis-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@chkp/quantum-gw-connection-analysis-mcp"
+   ],
+   "serverInfo": {
+    "description": "MCP server to run Connection Analysis on a Check Point gateway",
+    "name": "@chkp/quantum-gw-connection-analysis-mcp",
+    "version": "1.5.10"
+   },
+   "unique_tools": 2
+  },
+  "openmbee-sysml-mcp": {
+   "package": "@openmbee/sysml-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@openmbee/sysml-mcp"
+   ],
+   "serverInfo": {
+    "name": "sysml-mcp",
+    "title": "OpenSysML",
+    "version": "v0.13.0",
+    "websiteUrl": "https://github.com/Open-MBEE/OpenSysML"
+   },
+   "unique_tools": 85
+  },
+  "houyidb-mcp": {
+   "package": "houyidb-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "houyidb-mcp"
+   ],
+   "serverInfo": {
+    "name": "houyidb-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 5
+  },
+  "selectwin-mcp": {
+   "package": "@selectwin/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@selectwin/mcp"
+   ],
+   "serverInfo": {
+    "name": "selectwin",
+    "version": "0.4.5"
+   },
+   "unique_tools": 5
+  },
+  "mushan_bit-freesound-mcp": {
+   "package": "@mushan_bit/freesound-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@mushan_bit/freesound-mcp"
+   ],
+   "serverInfo": {
+    "name": "freesound-mcp",
+    "version": "1.3.2"
+   },
+   "unique_tools": 9
+  },
+  "bigconsole-mcp": {
+   "package": "@bigconsole/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@bigconsole/mcp"
+   ],
+   "serverInfo": {
+    "name": "bigconsole-mcp",
+    "version": "2026.1217.2"
+   },
+   "unique_tools": 214
+  },
+  "timr-mcp": {
+   "package": "timr-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "timr-mcp"
+   ],
+   "serverInfo": {
+    "name": "timr-mcp",
+    "version": "1.2.1"
+   },
+   "unique_tools": 2
+  },
+  "iflow-mcp-hyperbrowser": {
+   "package": "@iflow-mcp/hyperbrowser",
+   "argv": [
+    "npx",
+    "-y",
+    "@iflow-mcp/hyperbrowser"
+   ],
+   "serverInfo": {
+    "name": "hyperbrowser",
+    "version": "1.0.24"
+   },
+   "unique_tools": 10
+  },
+  "gemini-mcp-tool": {
+   "package": "gemini-mcp-tool",
+   "argv": [
+    "npx",
+    "-y",
+    "gemini-mcp-tool"
+   ],
+   "serverInfo": {
+    "name": "gemini-cli-mcp",
+    "version": "1.1.4"
+   },
+   "unique_tools": 5
+  },
+  "yarlabs-romashka-mcp": {
+   "package": "@yarlabs/romashka-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@yarlabs/romashka-mcp"
+   ],
+   "serverInfo": {
+    "name": "romashka-mcp-all",
+    "version": "1.0.11"
+   },
+   "unique_tools": 35
+  },
+  "openmbee-opensysml-mcp": {
+   "package": "@openmbee/opensysml-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@openmbee/opensysml-mcp"
+   ],
+   "serverInfo": {
+    "name": "sysml-mcp",
+    "title": "OpenSysML",
+    "version": "v0.13.0",
+    "websiteUrl": "https://github.com/Open-MBEE/OpenSysML"
+   },
+   "unique_tools": 85
+  },
+  "ni-c-carddav-mcp": {
+   "package": "@ni-c/carddav-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@ni-c/carddav-mcp"
+   ],
+   "serverInfo": {
+    "name": "carddav-mcp",
+    "version": "0.2.0",
+    "title": "CardDAV address books",
+    "description": "Read and write CardDAV address books: contacts, groups and photos over the open standard",
+    "websiteUrl": "https://carddav-mcp.ni-c.de",
+    "icons": [
+     {
+      "src": "https://carddav-mcp.ni-c.de/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "512x512"
+      ]
+     },
+     {
+      "src": "https://carddav-mcp.ni-c.de/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+       "any"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 17
+  },
+  "xubertec-agentops-mcp": {
+   "package": "@xubertec/agentops-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@xubertec/agentops-mcp"
+   ],
+   "serverInfo": {
+    "name": "agentops-mcp-server",
+    "version": "2.2.1"
+   },
+   "unique_tools": 15
+  },
+  "jina-mcp-tools": {
+   "package": "jina-mcp-tools",
+   "argv": [
+    "npx",
+    "-y",
+    "jina-mcp-tools"
+   ],
+   "serverInfo": {
+    "name": "jina-mcp-tools",
+    "version": "1.3.5",
+    "description": "Jina AI tools for web reading and search"
+   },
+   "unique_tools": 1
+  },
+  "u-space-mcp": {
+   "package": "u-space-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "u-space-mcp"
+   ],
+   "serverInfo": {
+    "name": "u-space-mcp",
+    "version": "0.0.3"
+   },
+   "unique_tools": 6
+  },
+  "unity-mcp": {
+   "package": "unity-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "unity-mcp"
+   ],
+   "serverInfo": {
+    "name": "unity",
+    "version": "1.0.0"
+   },
+   "unique_tools": 3
+  },
+  "jervis-boost-mcp": {
+   "package": "jervis-boost-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "jervis-boost-mcp"
+   ],
+   "serverInfo": {
+    "name": "jervis-boost",
+    "version": "0.1.0"
+   },
+   "unique_tools": 53
+  },
+  "mimirwiki-mcp": {
+   "package": "@mimirwiki/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@mimirwiki/mcp"
+   ],
+   "serverInfo": {
+    "name": "@mimirwiki/mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 8
+  },
+  "ios-simulator-mcp": {
+   "package": "ios-simulator-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "ios-simulator-mcp"
+   ],
+   "serverInfo": {
+    "name": "ios-simulator",
+    "version": "2.2.1"
+   },
+   "unique_tools": 17
+  },
+  "studiometa-productive-mcp": {
+   "package": "@studiometa/productive-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@studiometa/productive-mcp"
+   ],
+   "serverInfo": {
+    "name": "productive-mcp",
+    "version": "0.10.20"
+   },
+   "unique_tools": 8
+  },
+  "keyur-training-mcp": {
+   "package": "keyur-training-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "keyur-training-mcp"
+   ],
+   "serverInfo": {
+    "name": "keyur-training-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 9
+  },
+  "reddit-mcp-server": {
+   "package": "reddit-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "reddit-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "reddit-mcp-server",
+    "version": "2.2.0"
+   },
+   "unique_tools": 25
+  },
+  "fsb-mcp-server": {
+   "package": "fsb-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "fsb-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "fsb",
+    "version": "0.95.0",
+    "icons": [
+     {
+      "src": "data:image/png;base64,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",
+      "mimeType": "image/png"
+     }
+    ]
+   },
+   "unique_tools": 71
+  },
+  "svn-agent-mcp": {
+   "package": "svn-agent-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "svn-agent-mcp"
+   ],
+   "serverInfo": {
+    "name": "svn",
+    "version": "1.10.0"
+   },
+   "unique_tools": 14
+  },
+  "ayphic-mcp-server": {
+   "package": "ayphic-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "ayphic-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "ayphic-mcp-server",
+    "version": "3.1.12"
+   },
+   "unique_tools": 1
+  },
+  "slashml-mcp": {
+   "package": "@slashml/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@slashml/mcp"
+   ],
+   "serverInfo": {
+    "name": "ml-memory",
+    "version": "1.2.1"
+   },
+   "unique_tools": 11
+  },
+  "veracity-codeguardian-mcp": {
+   "package": "@veracity/codeguardian-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@veracity/codeguardian-mcp"
+   ],
+   "serverInfo": {
+    "name": "CodeGuardian MCP Server",
+    "version": "0.2.9"
+   },
+   "unique_tools": 7
+  },
+  "kontyra-mcp-server": {
+   "package": "@kontyra/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@kontyra/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "kontyra-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 9
+  },
+  "zencoder-playwright-mcp-server": {
+   "package": "zencoder-playwright-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "zencoder-playwright-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Playwright MCP Server with Computer Use",
+    "version": "0.4.2"
+   },
+   "unique_tools": 8
+  },
+  "gemini-website-mcp": {
+   "package": "gemini-website-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "gemini-website-mcp"
+   ],
+   "serverInfo": {
+    "name": "gemini-web-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 4
+  },
+  "video-context-mcp-server": {
+   "package": "video-context-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "video-context-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "video-mcp",
+    "version": "2.6.0"
+   },
+   "unique_tools": 12
+  },
+  "agentstack-techuis-mcp": {
+   "package": "agentstack-techuis-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "agentstack-techuis-mcp"
+   ],
+   "serverInfo": {
+    "name": "agentstack",
+    "version": ""
+   },
+   "unique_tools": 6
+  },
+  "golutra-mcp": {
+   "package": "golutra-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "golutra-mcp"
+   ],
+   "serverInfo": {
+    "name": "golutra-mcp",
+    "version": "0.1.8"
+   },
+   "unique_tools": 55
+  },
+  "xiaohongshu-mcp": {
+   "package": "xiaohongshu-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "xiaohongshu-mcp"
+   ],
+   "serverInfo": {
+    "name": "Playwright",
+    "version": "0.0.1"
+   },
+   "unique_tools": 14
+  },
+  "prometiam-risk-mcp": {
+   "package": "prometiam-risk-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "prometiam-risk-mcp"
+   ],
+   "serverInfo": {
+    "name": "prometiam-risk",
+    "title": "Prometiam Risk Intelligence",
+    "version": "0.4.98"
+   },
+   "unique_tools": 39
+  },
+  "real-browser-mcp-server": {
+   "package": "real-browser-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "real-browser-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "real-browser-mcp-server",
+    "version": "3.5.4"
+   },
+   "unique_tools": 19
+  },
+  "mcp-quickbase": {
+   "package": "mcp-quickbase",
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-quickbase"
+   ],
+   "serverInfo": {
+    "name": "Quickbase MCP Server",
+    "version": "2.0.0"
+   },
+   "unique_tools": 1
+  },
+  "infranodus-mcp-server": {
+   "package": "infranodus-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "infranodus-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "infranodus-mcp-server",
+    "version": "1.16.5",
+    "description": "MCP server for InfraNodus knowledge graph generation, comparison, entity extraction, content gap, and SEO analysis."
+   },
+   "unique_tools": 44
+  },
+  "xdebug-mcp": {
+   "package": "xdebug-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "xdebug-mcp"
+   ],
+   "serverInfo": {
+    "name": "xdebug-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 46
+  },
+  "tiendanube-mcp-server": {
+   "package": "tiendanube-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "tiendanube-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "tiendanube-mcp-server",
+    "version": "1.20.0"
+   },
+   "unique_tools": 122
+  },
+  "superdoc-dev-mcp": {
+   "package": "@superdoc-dev/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@superdoc-dev/mcp"
+   ],
+   "serverInfo": {
+    "name": "superdoc",
+    "version": "0.19.0"
+   },
+   "unique_tools": 14
+  },
+  "mindstone-mcp-server-pandadoc": {
+   "package": "@mindstone/mcp-server-pandadoc",
+   "argv": [
+    "npx",
+    "-y",
+    "@mindstone/mcp-server-pandadoc"
+   ],
+   "serverInfo": {
+    "name": "pandadoc-mcp-server",
+    "version": "0.4.0"
+   },
+   "unique_tools": 15
+  },
+  "gelenlen-playwright-mcp-server-security": {
+   "package": "@gelenlen/playwright-mcp-server-security",
+   "argv": [
+    "npx",
+    "-y",
+    "@gelenlen/playwright-mcp-server-security"
+   ],
+   "serverInfo": {
+    "name": "playwright-mcp",
+    "version": "1.0.6"
+   },
+   "unique_tools": 23
+  },
+  "quire-mcp": {
+   "package": "quire-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "quire-mcp"
+   ],
+   "serverInfo": {
+    "name": "quire-mcp",
+    "version": "1.0.5"
+   },
+   "unique_tools": 61
+  },
+  "belsar-ai-joplin-mcp": {
+   "package": "@belsar-ai/joplin-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@belsar-ai/joplin-mcp"
+   ],
+   "serverInfo": {
+    "name": "joplin-server",
+    "version": "4.1.4",
+    "description": "MCP server for Joplin note-taking application.\n        \nThis server exposes script execution tools to interact with the Joplin API directly, enabling complex workflows, batch processing, and \"agentic\" behaviors.\nBy default, it provides 'execute_joplin_readonly_script' for read-only querying, and 'execute_joplin_script' for modifications.\nIf configured in read-only lock mode, only the read-only tool is available.\n"
+   },
+   "unique_tools": 2
+  },
+  "mindstone-mcp-server-mixmax": {
+   "package": "@mindstone/mcp-server-mixmax",
+   "argv": [
+    "npx",
+    "-y",
+    "@mindstone/mcp-server-mixmax"
+   ],
+   "serverInfo": {
+    "name": "mixmax-mcp-server",
+    "version": "0.3.2"
+   },
+   "unique_tools": 13
+  },
+  "hn-mcp-server": {
+   "package": "hn-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "hn-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "hn-mcp-server",
+    "version": "1.1.0"
+   },
+   "unique_tools": 5
+  },
+  "mindstone-mcp-server-nano-banana": {
+   "package": "@mindstone/mcp-server-nano-banana",
+   "argv": [
+    "npx",
+    "-y",
+    "@mindstone/mcp-server-nano-banana"
+   ],
+   "serverInfo": {
+    "name": "nano-banana-mcp-server",
+    "version": "0.7.0"
+   },
+   "unique_tools": 3
+  },
+  "tracepass-mcp-server": {
+   "package": "tracepass-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "tracepass-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "tracepass",
+    "version": "1.32.0"
+   },
+   "unique_tools": 9
+  },
+  "interswitch-mcp-server": {
+   "package": "interswitch-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "interswitch-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "interswitch-mcp-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 74
+  },
+  "mcp-mysql-server": {
+   "package": "mcp-mysql-server",
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-mysql-server"
+   ],
+   "serverInfo": {
+    "name": "mysql-server",
+    "version": "0.2.0"
+   },
+   "unique_tools": 14
+  },
+  "triptiming-mcp": {
+   "package": "triptiming-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "triptiming-mcp"
+   ],
+   "serverInfo": {
+    "name": "triptiming-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 3
+  },
+  "handoff-mcp-server": {
+   "package": "handoff-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "handoff-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "handoff-mcp",
+    "version": "0.51.1"
+   },
+   "unique_tools": 107
+  },
+  "archlinter-mcp-server": {
+   "package": "@archlinter/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@archlinter/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "archlint-mcp",
+    "version": "0.4.1"
+   },
+   "unique_tools": 6
+  },
+  "atlassian-trello-mcp": {
+   "package": "atlassian-trello-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "atlassian-trello-mcp"
+   ],
+   "serverInfo": {
+    "name": "atlassian-trello-mcp",
+    "version": "1.7.2"
+   },
+   "unique_tools": 50
+  },
+  "mypivots-mcp": {
+   "package": "@mypivots/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@mypivots/mcp"
+   ],
+   "serverInfo": {
+    "name": "@mypivots/mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 1
+  },
+  "tenantshield-mcp": {
+   "package": "tenantshield-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "tenantshield-mcp"
+   ],
+   "serverInfo": {
+    "name": "tenantshield-mcp",
+    "version": "0.3.0"
+   },
+   "unique_tools": 3
+  },
+  "businesskit-agent": {
+   "package": "@businesskit/agent",
+   "argv": [
+    "npx",
+    "-y",
+    "@businesskit/agent"
+   ],
+   "serverInfo": {
+    "name": "io.github.businesskitai/agent",
+    "version": "1.0.11"
+   },
+   "unique_tools": 128
+  },
+  "dialexjs-mcp": {
+   "package": "@dialexjs/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@dialexjs/mcp"
+   ],
+   "serverInfo": {
+    "name": "dialex",
+    "version": "0.9.3"
+   },
+   "unique_tools": 9
+  },
+  "splunk-mcp": {
+   "package": "splunk-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "splunk-mcp"
+   ],
+   "serverInfo": {
+    "name": "splunk-mcp",
+    "version": "0.3.0"
+   },
+   "unique_tools": 11
+  },
+  "imap-mcp-server": {
+   "package": "imap-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "imap-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "imap-mcp-server",
+    "version": "2.2.0"
+   },
+   "unique_tools": 40
+  },
+  "gezhe-mcp-server": {
+   "package": "gezhe-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "gezhe-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "gezhe-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  },
+  "mssql-mcp-server": {
+   "package": "mssql-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "mssql-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "mssql-mcp-server",
+    "version": "1.2.0"
+   },
+   "unique_tools": 33
+  },
+  "zhiweixu-excel-mcp-server": {
+   "package": "@zhiweixu/excel-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@zhiweixu/excel-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "excel-mcp-server",
+    "version": "0.0.5"
+   },
+   "unique_tools": 8
+  },
+  "mindstone-mcp-server-openai-image": {
+   "package": "@mindstone/mcp-server-openai-image",
+   "argv": [
+    "npx",
+    "-y",
+    "@mindstone/mcp-server-openai-image"
+   ],
+   "serverInfo": {
+    "name": "OpenAIImageGeneration",
+    "version": "0.5.0"
+   },
+   "unique_tools": 2
+  },
+  "playwright-stealth-mcp-server": {
+   "package": "playwright-stealth-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "playwright-stealth-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "playwright-stealth-mcp-server",
+    "version": "0.2.3"
+   },
+   "unique_tools": 6
+  },
+  "glie-mcp-polaris": {
+   "package": "@glie/mcp-polaris",
+   "argv": [
+    "npx",
+    "-y",
+    "@glie/mcp-polaris"
+   ],
+   "serverInfo": {
+    "name": "mcp-polaris",
+    "version": "0.46.0"
+   },
+   "unique_tools": 159
+  },
+  "mozilla-firefox-devtools-mcp-moz": {
+   "package": "@mozilla/firefox-devtools-mcp-moz",
+   "argv": [
+    "npx",
+    "-y",
+    "@mozilla/firefox-devtools-mcp-moz"
+   ],
+   "serverInfo": {
+    "name": "@mozilla/firefox-devtools-mcp",
+    "version": "0.10.7"
+   },
+   "unique_tools": 35
+  },
+  "ghostvue-mcp": {
+   "package": "@ghostvue/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@ghostvue/mcp"
+   ],
+   "serverInfo": {
+    "name": "ghostvue",
+    "version": "0.6.0"
+   },
+   "unique_tools": 5
+  },
+  "arduino-mcp-server": {
+   "package": "arduino-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "arduino-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "arduino-mcp-server",
+    "version": "0.2.5"
+   },
+   "unique_tools": 21
+  },
+  "narrarium-mcp-server": {
+   "package": "narrarium-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "narrarium-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "narrarium-local",
+    "version": "0.1.0"
+   },
+   "unique_tools": 82
+  },
+  "mgcrea-mcp-shopify": {
+   "package": "@mgcrea/mcp-shopify",
+   "argv": [
+    "npx",
+    "-y",
+    "@mgcrea/mcp-shopify"
+   ],
+   "serverInfo": {
+    "name": "@mgcrea/mcp-shopify",
+    "version": "0.7.1"
+   },
+   "unique_tools": 1
+  },
+  "workerrr-mcp": {
+   "package": "@workerrr/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@workerrr/mcp"
+   ],
+   "serverInfo": {
+    "name": "workerrr-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 6
+  },
+  "strencoderkit-mcp": {
+   "package": "strencoderkit-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "strencoderkit-mcp"
+   ],
+   "serverInfo": {
+    "name": "strencoderkit",
+    "version": "1.1.1"
+   },
+   "unique_tools": 2
+  },
+  "opencode-mcp": {
+   "package": "opencode-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "opencode-mcp"
+   ],
+   "serverInfo": {
+    "name": "opencode-mcp",
+    "version": "4.0.0",
+    "description": "Delegate coding work to OpenCode with durable jobs, explicit input, and project-scoped tools."
+   },
+   "unique_tools": 67
+  },
+  "hemingweb-wordnook-mcp": {
+   "package": "@hemingweb/wordnook-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@hemingweb/wordnook-mcp"
+   ],
+   "serverInfo": {
+    "name": "wordnook",
+    "version": "1.0.41"
+   },
+   "unique_tools": 12
+  },
+  "iflow-mcp-formula1-mcp": {
+   "package": "@iflow-mcp/formula1-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@iflow-mcp/formula1-mcp"
+   ],
+   "serverInfo": {
+    "name": "f1-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 25
+  },
+  "vebk-mcp": {
+   "package": "@vebk/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@vebk/mcp"
+   ],
+   "serverInfo": {
+    "name": "vebk-mcp-server",
+    "version": "1.0.4"
+   },
+   "unique_tools": 6
+  },
+  "iffrce-mcp-dotnetdc": {
+   "package": "@iffrce/mcp-dotnetdc",
+   "argv": [
+    "npx",
+    "-y",
+    "@iffrce/mcp-dotnetdc"
+   ],
+   "serverInfo": {
+    "name": "dotnetdc",
+    "version": "0.1.8",
+    "description": "MCP server for decompiling .NET assemblies"
+   },
+   "unique_tools": 9
+  },
+  "nibgat-nmcp": {
+   "package": "@nibgat/nmcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@nibgat/nmcp"
+   ],
+   "serverInfo": {
+    "name": "nmcp",
+    "version": "3.14.2"
+   },
+   "unique_tools": 145
+  },
+  "mortenmo-vegvisir-mcp": {
+   "package": "@mortenmo/vegvisir-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@mortenmo/vegvisir-mcp"
+   ],
+   "serverInfo": {
+    "name": "vegvisir",
+    "version": "0.7.1"
+   },
+   "unique_tools": 13
+  },
+  "notion-mcp-server": {
+   "package": "notion-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "notion-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "notion-mcp-server",
+    "title": "Notion",
+    "version": "3.6.3",
+    "websiteUrl": "https://github.com/awkoy/notion-mcp-server"
+   },
+   "unique_tools": 3
+  },
+  "procm-mcp": {
+   "package": "procm-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "procm-mcp"
+   ],
+   "serverInfo": {
+    "name": "procm-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 11
+  },
+  "yeepay-coderocket-mcp": {
+   "package": "@yeepay/coderocket-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@yeepay/coderocket-mcp"
+   ],
+   "serverInfo": {
+    "name": "coderocket-mcp",
+    "version": "1.5.6"
+   },
+   "unique_tools": 6
+  },
+  "awesome-aeco-mcp": {
+   "package": "awesome-aeco-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "awesome-aeco-mcp"
+   ],
+   "serverInfo": {
+    "name": "awesome-aeco-mcp",
+    "version": "0.5.0",
+    "title": "Awesome AECO",
+    "websiteUrl": "https://awesome-aeco.org/ai/",
+    "icons": [
+     {
+      "src": "https://awesome-aeco.org/brand/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+       "any"
+      ]
+     },
+     {
+      "src": "https://awesome-aeco.org/brand/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+       "512x512"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 9
+  },
+  "huangyihe-obsidian-mcp": {
+   "package": "@huangyihe/obsidian-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@huangyihe/obsidian-mcp"
+   ],
+   "serverInfo": {
+    "name": "obsidian-mcp-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 10
+  },
+  "hyperweb-mcp-server": {
+   "package": "@hyperweb/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@hyperweb/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "Hyperweb Agentic Tools",
+    "version": "0.1.4"
+   },
+   "unique_tools": 8
+  },
+  "boondmanager-mcp-server": {
+   "package": "boondmanager-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "boondmanager-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "boondmanager-mcp-server",
+    "version": "2.22.0",
+    "description": "MCP Server for BoondManager API - 185 tools, 13 prompts, 22 resources (ERP/CRM)"
+   },
+   "unique_tools": 240
+  },
+  "noah-labs-noah-business-api-mcp": {
+   "package": "@noah-labs/noah-business-api-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@noah-labs/noah-business-api-mcp"
+   ],
+   "serverInfo": {
+    "name": "noah-business-api-mcp",
+    "version": "0.1.11"
+   },
+   "unique_tools": 31
+  },
+  "openrp-toolkit": {
+   "package": "openrp-toolkit",
+   "argv": [
+    "npx",
+    "-y",
+    "openrp-toolkit"
+   ],
+   "serverInfo": {
+    "name": "openrp-mcp-server-node",
+    "version": "1.0.0"
+   },
+   "unique_tools": 56
+  },
+  "demobun-mcp-server": {
+   "package": "demobun-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "demobun-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "demobun-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  },
+  "stocksteam-mcp-server": {
+   "package": "@stocksteam/mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@stocksteam/mcp-server"
+   ],
+   "serverInfo": {
+    "name": "stocks-team-mcp-server",
+    "version": "0.1.21"
+   },
+   "unique_tools": 13
+  },
+  "jenkins-mcp": {
+   "package": "jenkins-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "jenkins-mcp"
+   ],
+   "serverInfo": {
+    "name": "mcp-jenkins",
+    "version": "0.2.1"
+   },
+   "unique_tools": 22
+  },
+  "chimbuezedavid-figma-mcp": {
+   "package": "@chimbuezedavid/figma-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@chimbuezedavid/figma-mcp"
+   ],
+   "serverInfo": {
+    "name": "figma-mcp",
+    "title": "Figma MCP",
+    "version": "2.1.1",
+    "description": "Model Context Protocol server & Figma Desktop Companion Plugin by Chimbueze David",
+    "websiteUrl": "https://github.com/davidchimbueze/figma-mcp",
+    "icons": [
+     {
+      "src": "data:image/png;base64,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",
+      "mimeType": "image/png",
+      "sizes": [
+       "128x128"
+      ]
+     }
+    ]
+   },
+   "unique_tools": 65
+  },
+  "azurite-mcp": {
+   "package": "azurite-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "azurite-mcp"
+   ],
+   "serverInfo": {
+    "name": "azurite-design-system",
+    "version": "0.1.0"
+   },
+   "unique_tools": 4
+  },
+  "mcp-shell": {
+   "package": "mcp-shell",
+   "argv": [
+    "npx",
+    "-y",
+    "mcp-shell"
+   ],
+   "serverInfo": {
+    "name": "shell-server",
+    "version": "0.1.0"
+   },
+   "unique_tools": 1
+  },
+  "interstellar-tools-mcp": {
+   "package": "@interstellar-tools/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@interstellar-tools/mcp"
+   ],
+   "serverInfo": {
+    "name": "interstellar-tools",
+    "version": "2.4.2"
+   },
+   "unique_tools": 40
+  },
+  "salesforce-b2c-dx-mcp": {
+   "package": "@salesforce/b2c-dx-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@salesforce/b2c-dx-mcp"
+   ],
+   "serverInfo": {
+    "name": "@salesforce/b2c-dx-mcp",
+    "version": "3.19.1"
+   },
+   "unique_tools": 44
+  },
+  "omitly-mcp": {
+   "package": "omitly-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "omitly-mcp"
+   ],
+   "serverInfo": {
+    "name": "omitly-mcp",
+    "version": "5.7.1"
+   },
+   "unique_tools": 18
+  },
+  "pinterest-mcp-server": {
+   "package": "pinterest-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "pinterest-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "pinterest-mcp-server",
+    "version": "1.0.0"
+   },
+   "unique_tools": 3
+  },
+  "propstack-mcp-server": {
+   "package": "propstack-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "propstack-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "propstack-mcp-server",
+    "version": "1.8.1"
+   },
+   "unique_tools": 63
+  },
+  "fractascan-mcp": {
+   "package": "fractascan-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "fractascan-mcp"
+   ],
+   "serverInfo": {
+    "name": "fracta",
+    "version": "0.4.0"
+   },
+   "unique_tools": 11
+  },
+  "uca-mcp": {
+   "package": "uca-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "uca-mcp"
+   ],
+   "serverInfo": {
+    "name": "uca-mcp",
+    "version": "1.1.0"
+   },
+   "unique_tools": 31
+  },
+  "osint-mcp-server": {
+   "package": "osint-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "osint-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "osint-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 37
+  },
+  "futuretea-yunxiao-mcp-server": {
+   "package": "@futuretea/yunxiao-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "@futuretea/yunxiao-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "yunxiao",
+    "version": "v0.5.3"
+   },
+   "unique_tools": 131
+  },
+  "sixtyfold-mcp": {
+   "package": "@sixtyfold/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@sixtyfold/mcp"
+   ],
+   "serverInfo": {
+    "name": "sixtyfold-components",
+    "version": "1.0.3"
+   },
+   "unique_tools": 7
+  },
+  "a11yeco-mcp": {
+   "package": "@a11yeco/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@a11yeco/mcp"
+   ],
+   "serverInfo": {
+    "name": "a11yeco-mcp",
+    "version": "0.1.3"
+   },
+   "unique_tools": 5
+  },
+  "hindsight-mcp": {
+   "package": "hindsight-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "hindsight-mcp"
+   ],
+   "serverInfo": {
+    "name": "hindsight-mcp",
+    "version": "0.1.0",
+    "description": "MCP server for interacting with the AI agent memory service (create, retrieve, report feedback, get details)"
+   },
+   "unique_tools": 11
+  },
+  "pinin-mcp": {
+   "package": "pinin-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "pinin-mcp"
+   ],
+   "serverInfo": {
+    "name": "pinin",
+    "title": "Pinin",
+    "version": "1.2.2",
+    "websiteUrl": "https://pinin.ai/developers/docs"
+   },
+   "unique_tools": 8
+  },
+  "ninja-crm-mcp": {
+   "package": "ninja-crm-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "ninja-crm-mcp"
+   ],
+   "serverInfo": {
+    "name": "ninja-crm-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 23
+  },
+  "draw-things-mcp-cursor": {
+   "package": "draw-things-mcp-cursor",
+   "argv": [
+    "npx",
+    "-y",
+    "draw-things-mcp-cursor"
+   ],
+   "serverInfo": {
+    "name": "draw-things-mcp",
+    "version": "1.0.0"
+   },
+   "unique_tools": 1
+  },
+  "pixabay-mcp": {
+   "package": "pixabay-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "pixabay-mcp"
+   ],
+   "serverInfo": {
+    "name": "pixabay-mcp",
+    "version": "0.1.0"
+   },
+   "unique_tools": 2
+  },
+  "apexcharts-mcp": {
+   "package": "apexcharts-mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "apexcharts-mcp"
+   ],
+   "serverInfo": {
+    "name": "apexcharts-mcp",
+    "version": "0.16.1"
+   },
+   "unique_tools": 25
+  },
+  "accessflow-mcp-server": {
+   "package": "accessflow-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "accessflow-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "accessFlow MCP Server",
+    "version": "2.4.0"
+   },
+   "unique_tools": 4
+  },
+  "mindstone-mcp-server-runway": {
+   "package": "@mindstone/mcp-server-runway",
+   "argv": [
+    "npx",
+    "-y",
+    "@mindstone/mcp-server-runway"
+   ],
+   "serverInfo": {
+    "name": "runway-mcp-server",
+    "version": "0.8.1"
+   },
+   "unique_tools": 23
+  },
+  "insales-mcp-server": {
+   "package": "insales-mcp-server",
+   "argv": [
+    "npx",
+    "-y",
+    "insales-mcp-server"
+   ],
+   "serverInfo": {
+    "name": "insales-assistant",
+    "version": "1.1.4"
+   },
+   "unique_tools": 2
+  },
+  "sloppy-ai-mcp": {
+   "package": "@sloppy-ai/mcp",
+   "argv": [
+    "npx",
+    "-y",
+    "@sloppy-ai/mcp"
+   ],
+   "serverInfo": {
+    "name": "sloppy-mcp",
+    "version": "1.4.3"
+   },
+   "unique_tools": 5
+  }
+ },
+ "failed_attempts": [
+  {
+   "server": "figma-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "flobase-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mcampa/ai-context-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mcp3/sui",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "excalidraw-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@de-otio/epimethian-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rnaga/wp-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@aventara/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "autotask-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@powerhousedao/reactor-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nodefony/ai",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@eusend_dev/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@freerouting/freerouting-mcp-server",
+   "error": "tools/list error: {'code': -32603, 'message': 'Invalid or missing API key.'}"
+  },
+  {
+   "server": "gitlab-docs-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-evals",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@surfai/docs-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@wawjs/css-prime-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@iflow-mcp/exploitdb-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mongodb-js/mcp-setup",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@orellbuehler/paperless-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@onelogin/onelogin-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "roblox-mcp-difz",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@sdxc/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@microsoft/fabric-mcp-darwin-arm64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@pands/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-logzio",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@comando.one/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "zan-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "newsnow-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@kidakaka/manthan-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-server-near-airdrop-checker",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "zd-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@kduling/kanbn-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "clueo-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "qwen-vision-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "agentql-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@majkapp/majk-chat-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "kubernetes-mcp-server-windows-arm64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "nushell-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@cloudizero/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "kanban-zone-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mindstone/mcp-server-office",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mongodb-js/mcp-logging",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@iiatlas/hledger-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@wso2-org/mcp-playground",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nestjs-devtools-mcp/plugin",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@qymiolabs/mios-cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@zilliz/code-context-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "electron-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@fractaal/pi-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mongodb-js/mcp-tools-atlas-local",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "affine-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "replicate-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "iobroker.mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@publishq/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@veyanet/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "cahoots-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "google-tag-manager-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@curio-data/mcp-intelli-search",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@gleanwork/configure-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mulesoft-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@vertebral/pi-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "snowflake-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "pi-zai-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@centry-digital/bukku-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@chis/aws-claude-context-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ripla/godd-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-think-tank",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@webvizio/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@honeycomb-protocol/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "klaviyo-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@sync.so/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "openai-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@civic/x402-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "youtube-data-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "taski-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "eslint-plugin-security-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "voyp-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "telegram-bot-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "netsapiens-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "greenline-works-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@madkudu/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mosetta/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@qcentriq/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "hackmd-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-picnic",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "ffmpeg-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "flow-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nayzo/mcp-postgresdb-readonly",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ahmadmcer/whatsapp-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "asianexpats-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@larryhudson/linear-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@uteamup/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "dingtalk-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@use-crux/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@elsium-ai/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "unsplash-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcpresso",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@hmaldonadovilla/mcp-server-azure-devops",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "tabby-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@gongrzhe/server-redis-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@cubicecho/agent-mcp-pool",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-pm",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "vite-plugin-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "bamboo-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "kroomboxpanel-mcp",
+   "error": "tools/list error: {'code': -32001, 'message': 'Invalid or missing Bearer API Token. Must provide Authorization: Bearer kp_live_...'}"
+  },
+  {
+   "server": "@agency-lang/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "full-vk-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "siyuan-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-desktop-automation",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "prometheus-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcpland",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-solarwinds",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "universal-bland-ai-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-mysql-connector",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@himorishige/hatago-mcp-hub",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@reactionary/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mews-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "formlab-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@moxxy/plugin-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@azure/mcp-template-linux-x64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rishibhushan/jenkins-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@leadbay/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-docs-service",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@eclipse-glsp/server-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "gongio-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "milanuncios-cli",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@mseep/algorand-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "secondbrainos-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "todoist-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "bookstack-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@bendyline/gezel-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@orygn/opa-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rcrsr/rill-ext-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@openuxkit/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@tan-yong-sheng/code-context-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@blocksuser/mcp-linear",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "grok-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "ombrix-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "lelu-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@microsoft/fabric-mcp-linux-arm64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mulmocast-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mc8yp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mysql-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-benchmark",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "todoist-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "kubernetes-mcp-server-darwin-arm64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ombrix/mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@plurnk/plurnk-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@xdlabs/cahoots",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcp-postgres-full-access",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@crowgentai/emo-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "integram-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "podman-mcp-server-linux-amd64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "sp-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@anticeil/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@bilims/mcp-sqlserver",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@azure/mcp-template-win32-arm64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "financial-modeling-prep-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "agentek-youtrack-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "xero-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "xcodemcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "jason-mcp-nextjs",
+   "error": "no tools returned"
+  },
+  {
+   "server": "@sumirati/mcp-github",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "relaydock-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@azure/mcp-template-win32-x64",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@rovezi/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "astrochalit-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@ping-identity/davinci-mcp-server",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@antogyn/mcp-auth",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@sewed/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@nestm/mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@302ai/custom-mcp",
+   "error": "tools/list error: {'code': -32602, 'message': 'MCP error -32602: API key is required to call the tool'}"
+  },
+  {
+   "server": "ygo-meta-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "mcpgrader",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "github-repos-manager-mcp",
+   "error": "initialize timeout/no response"
+  },
+  {
+   "server": "@imageat/mcp",
+   "error": "initialize timeout/no response"
+  }
+ ],
+ "total_unique_tools": 28931,
+ "counts_by_server": {
+  "infonetz-mcp": 12,
+  "mcp-server-linear": 24,
+  "expo-docs-mcp": 5,
+  "robinmordasiewicz-f5xc-api-mcp": 18,
+  "microsoft-todo-mcp": 16,
+  "webdav-mcp-server": 8,
+  "chkp-quantum-gw-connection-analysis-mcp": 2,
+  "openmbee-sysml-mcp": 85,
+  "houyidb-mcp": 5,
+  "selectwin-mcp": 5,
+  "mushan_bit-freesound-mcp": 9,
+  "bigconsole-mcp": 214,
+  "timr-mcp": 2,
+  "iflow-mcp-hyperbrowser": 10,
+  "gemini-mcp-tool": 5,
+  "yarlabs-romashka-mcp": 35,
+  "openmbee-opensysml-mcp": 85,
+  "ni-c-carddav-mcp": 17,
+  "xubertec-agentops-mcp": 15,
+  "jina-mcp-tools": 1,
+  "u-space-mcp": 6,
+  "unity-mcp": 3,
+  "jervis-boost-mcp": 53,
+  "mimirwiki-mcp": 8,
+  "ios-simulator-mcp": 17,
+  "studiometa-productive-mcp": 8,
+  "keyur-training-mcp": 9,
+  "reddit-mcp-server": 25,
+  "fsb-mcp-server": 71,
+  "svn-agent-mcp": 14,
+  "ayphic-mcp-server": 1,
+  "slashml-mcp": 11,
+  "veracity-codeguardian-mcp": 7,
+  "kontyra-mcp-server": 9,
+  "zencoder-playwright-mcp-server": 8,
+  "gemini-website-mcp": 4,
+  "video-context-mcp-server": 12,
+  "agentstack-techuis-mcp": 6,
+  "golutra-mcp": 55,
+  "xiaohongshu-mcp": 14,
+  "prometiam-risk-mcp": 39,
+  "real-browser-mcp-server": 19,
+  "mcp-quickbase": 1,
+  "infranodus-mcp-server": 44,
+  "xdebug-mcp": 46,
+  "tiendanube-mcp-server": 122,
+  "superdoc-dev-mcp": 14,
+  "mindstone-mcp-server-pandadoc": 15,
+  "gelenlen-playwright-mcp-server-security": 23,
+  "quire-mcp": 61,
+  "belsar-ai-joplin-mcp": 2,
+  "mindstone-mcp-server-mixmax": 13,
+  "hn-mcp-server": 5,
+  "mindstone-mcp-server-nano-banana": 3,
+  "tracepass-mcp-server": 9,
+  "interswitch-mcp-server": 74,
+  "mcp-mysql-server": 14,
+  "triptiming-mcp": 3,
+  "handoff-mcp-server": 107,
+  "archlinter-mcp-server": 6,
+  "atlassian-trello-mcp": 50,
+  "mypivots-mcp": 1,
+  "tenantshield-mcp": 3,
+  "businesskit-agent": 128,
+  "dialexjs-mcp": 9,
+  "splunk-mcp": 11,
+  "imap-mcp-server": 40,
+  "gezhe-mcp-server": 1,
+  "mssql-mcp-server": 33,
+  "zhiweixu-excel-mcp-server": 8,
+  "mindstone-mcp-server-openai-image": 2,
+  "playwright-stealth-mcp-server": 6,
+  "glie-mcp-polaris": 159,
+  "mozilla-firefox-devtools-mcp-moz": 35,
+  "ghostvue-mcp": 5,
+  "arduino-mcp-server": 21,
+  "narrarium-mcp-server": 82,
+  "mgcrea-mcp-shopify": 1,
+  "workerrr-mcp": 6,
+  "strencoderkit-mcp": 2,
+  "opencode-mcp": 67,
+  "hemingweb-wordnook-mcp": 12,
+  "iflow-mcp-formula1-mcp": 25,
+  "vebk-mcp": 6,
+  "iffrce-mcp-dotnetdc": 9,
+  "nibgat-nmcp": 145,
+  "mortenmo-vegvisir-mcp": 13,
+  "notion-mcp-server": 3,
+  "procm-mcp": 11,
+  "yeepay-coderocket-mcp": 6,
+  "awesome-aeco-mcp": 9,
+  "huangyihe-obsidian-mcp": 10,
+  "hyperweb-mcp-server": 8,
+  "boondmanager-mcp-server": 240,
+  "noah-labs-noah-business-api-mcp": 31,
+  "openrp-toolkit": 56,
+  "demobun-mcp-server": 1,
+  "stocksteam-mcp-server": 13,
+  "jenkins-mcp": 22,
+  "chimbuezedavid-figma-mcp": 65,
+  "azurite-mcp": 4,
+  "mcp-shell": 1,
+  "interstellar-tools-mcp": 40,
+  "salesforce-b2c-dx-mcp": 44,
+  "omitly-mcp": 18,
+  "pinterest-mcp-server": 3,
+  "propstack-mcp-server": 63,
+  "fractascan-mcp": 11,
+  "uca-mcp": 31,
+  "osint-mcp-server": 37,
+  "futuretea-yunxiao-mcp-server": 131,
+  "sixtyfold-mcp": 7,
+  "a11yeco-mcp": 5,
+  "hindsight-mcp": 11,
+  "pinin-mcp": 8,
+  "ninja-crm-mcp": 23,
+  "draw-things-mcp-cursor": 1,
+  "pixabay-mcp": 2,
+  "apexcharts-mcp": 25,
+  "accessflow-mcp-server": 4,
+  "mindstone-mcp-server-runway": 23,
+  "insales-mcp-server": 2,
+  "sloppy-ai-mcp": 5
+ },
+ "note": "real_tools_v29 = real_tools_v28 (25543, 858 servers) + 3388 tools from 123 real servers captured 2026-12-20 (infonetz-mcp 12, mcp-server-linear 24, expo-docs-mcp 5, robinmordasiewicz-f5xc-api-mcp 18, microsoft-todo-mcp 16, webdav-mcp-server 8, chkp-quantum-gw-connection-analysis-mcp 2, openmbee-sysml-mcp 85, houyidb-mcp 5, selectwin-mcp 5, mushan_bit-freesound-mcp 9, bigconsole-mcp 214, timr-mcp 2, iflow-mcp-hyperbrowser 10, gemini-mcp-tool 5, yarlabs-romashka-mcp 35, openmbee-opensysml-mcp 85, ni-c-carddav-mcp 17, xubertec-agentops-mcp 15, jina-mcp-tools 1, u-space-mcp 6, unity-mcp 3, jervis-boost-mcp 53, mimirwiki-mcp 8, ios-simulator-mcp 17, studiometa-productive-mcp 8, keyur-training-mcp 9, reddit-mcp-server 25, fsb-mcp-server 71, svn-agent-mcp 14, ayphic-mcp-server 1, slashml-mcp 11, veracity-codeguardian-mcp 7, kontyra-mcp-server 9, zencoder-playwright-mcp-server 8, gemini-website-mcp 4, video-context-mcp-server 12, agentstack-techuis-mcp 6, golutra-mcp 55, xiaohongshu-mcp 14, prometiam-risk-mcp 39, real-browser-mcp-server 19, mcp-quickbase 1, infranodus-mcp-server 44, xdebug-mcp 46, tiendanube-mcp-server 122, superdoc-dev-mcp 14, mindstone-mcp-server-pandadoc 15, gelenlen-playwright-mcp-server-security 23, quire-mcp 61, belsar-ai-joplin-mcp 2, mindstone-mcp-server-mixmax 13, hn-mcp-server 5, mindstone-mcp-server-nano-banana 3, tracepass-mcp-server 9, interswitch-mcp-server 74, mcp-mysql-server 14, triptiming-mcp 3, handoff-mcp-server 107, archlinter-mcp-server 6, atlassian-trello-mcp 50, mypivots-mcp 1, tenantshield-mcp 3, businesskit-agent 128, dialexjs-mcp 9, splunk-mcp 11, imap-mcp-server 40, gezhe-mcp-server 1, mssql-mcp-server 33, zhiweixu-excel-mcp-server 8, mindstone-mcp-server-openai-image 2, playwright-stealth-mcp-server 6, glie-mcp-polaris 159, mozilla-firefox-devtools-mcp-moz 35, ghostvue-mcp 5, arduino-mcp-server 21, narrarium-mcp-server 82, mgcrea-mcp-shopify 1, workerrr-mcp 6, strencoderkit-mcp 2, opencode-mcp 67, hemingweb-wordnook-mcp 12, iflow-mcp-formula1-mcp 25, vebk-mcp 6, iffrce-mcp-dotnetdc 9, nibgat-nmcp 145, mortenmo-vegvisir-mcp 13, notion-mcp-server 3, procm-mcp 11, yeepay-coderocket-mcp 6, awesome-aeco-mcp 9, huangyihe-obsidian-mcp 10, hyperweb-mcp-server 8, boondmanager-mcp-server 240, noah-labs-noah-business-api-mcp 31, openrp-toolkit 56, demobun-mcp-server 1, stocksteam-mcp-server 13, jenkins-mcp 22, chimbuezedavid-figma-mcp 65, azurite-mcp 4, mcp-shell 1, interstellar-tools-mcp 40, salesforce-b2c-dx-mcp 44, omitly-mcp 18, pinterest-mcp-server 3, propstack-mcp-server 63, fractascan-mcp 11, uca-mcp 31, osint-mcp-server 37, futuretea-yunxiao-mcp-server 131, sixtyfold-mcp 7, a11yeco-mcp 5, hindsight-mcp 11, pinin-mcp 8, ninja-crm-mcp 23, draw-things-mcp-cursor 1, pixabay-mcp 2, apexcharts-mcp 25, accessflow-mcp-server 4, mindstone-mcp-server-runway 23, insales-mcp-server 2, sloppy-ai-mcp 5). Failed: figma-mcp-server, flobase-mcp, @mcampa/ai-context-mcp, @mcp3/sui, excalidraw-mcp-server, @de-otio/epimethian-mcp, @rnaga/wp-mcp, @aventara/mcp, autotask-mcp, @powerhousedao/reactor-mcp, @nodefony/ai, @eusend_dev/mcp, @freerouting/freerouting-mcp-server, gitlab-docs-mcp, mcp-evals, @surfai/docs-mcp, @wawjs/css-prime-mcp, @iflow-mcp/exploitdb-mcp-server, @mongodb-js/mcp-setup, @orellbuehler/paperless-mcp, @onelogin/onelogin-mcp, roblox-mcp-difz, @sdxc/mcp, @microsoft/fabric-mcp-darwin-arm64, @pands/mcp, mcp-server-logzio, @comando.one/mcp-server, zan-mcp-server, newsnow-mcp-server, @kidakaka/manthan-mcp, mcp-server-near-airdrop-checker, zd-mcp-server, @kduling/kanbn-mcp, clueo-mcp, qwen-vision-mcp-server, agentql-mcp, @majkapp/majk-chat-mcp, kubernetes-mcp-server-windows-arm64, nushell-mcp, @cloudizero/mcp, kanban-zone-mcp-server, @mindstone/mcp-server-office, @mongodb-js/mcp-logging, @iiatlas/hledger-mcp, @wso2-org/mcp-playground, @nestjs-devtools-mcp/plugin, @qymiolabs/mios-cli, @zilliz/code-context-mcp, electron-mcp-server, @fractaal/pi-mcp, @mongodb-js/mcp-tools-atlas-local, affine-mcp-server, replicate-mcp, iobroker.mcp, @publishq/mcp, @veyanet/mcp, cahoots-mcp, google-tag-manager-mcp-server, @curio-data/mcp-intelli-search, @gleanwork/configure-mcp-server, mulesoft-mcp-server, @vertebral/pi-mcp, snowflake-mcp-server, pi-zai-mcp, @centry-digital/bukku-mcp, @chis/aws-claude-context-mcp, @ripla/godd-mcp, mcp-think-tank, @webvizio/mcp-server, @honeycomb-protocol/mcp, klaviyo-mcp, @sync.so/mcp-server, openai-mcp-server, @civic/x402-mcp, youtube-data-mcp-server, taski-mcp-server, eslint-plugin-security-mcp, voyp-mcp, telegram-bot-mcp-server, netsapiens-mcp, greenline-works-mcp-server, @madkudu/mcp, @mosetta/mcp, @qcentriq/mcp, hackmd-mcp, mcp-picnic, ffmpeg-mcp-server, flow-mcp-server, @nayzo/mcp-postgresdb-readonly, @ahmadmcer/whatsapp-mcp, asianexpats-mcp-server, @larryhudson/linear-mcp-server, @uteamup/mcp-server, dingtalk-mcp, @use-crux/mcp, @elsium-ai/mcp, unsplash-mcp-server, mcpresso, @hmaldonadovilla/mcp-server-azure-devops, tabby-mcp, @gongrzhe/server-redis-mcp, @cubicecho/agent-mcp-pool, mcp-pm, vite-plugin-mcp, bamboo-mcp-server, kroomboxpanel-mcp, @agency-lang/mcp, full-vk-mcp, siyuan-mcp, mcp-desktop-automation, prometheus-mcp, mcpland, mcp-solarwinds, universal-bland-ai-mcp-server, mcp-mysql-connector, @himorishige/hatago-mcp-hub, @reactionary/mcp, mews-mcp, formlab-mcp, @moxxy/plugin-mcp, @azure/mcp-template-linux-x64, @rishibhushan/jenkins-mcp-server, @leadbay/mcp, mcp-docs-service, @eclipse-glsp/server-mcp, gongio-mcp, milanuncios-cli, @mseep/algorand-mcp, secondbrainos-mcp-server, todoist-mcp-server, bookstack-mcp-server, @bendyline/gezel-mcp, @orygn/opa-mcp, @rcrsr/rill-ext-mcp, @openuxkit/mcp, @tan-yong-sheng/code-context-mcp, @blocksuser/mcp-linear, grok-mcp-server, ombrix-mcp-server, lelu-mcp, @microsoft/fabric-mcp-linux-arm64, mulmocast-mcp, mc8yp, mysql-mcp-server, mcp-benchmark, todoist-mcp, kubernetes-mcp-server-darwin-arm64, @ombrix/mcp-server, @plurnk/plurnk-mcp, @xdlabs/cahoots, mcp-postgres-full-access, @crowgentai/emo-mcp, integram-mcp, podman-mcp-server-linux-amd64, sp-mcp, @anticeil/mcp, @bilims/mcp-sqlserver, @azure/mcp-template-win32-arm64, financial-modeling-prep-mcp-server, agentek-youtrack-mcp, xero-mcp, xcodemcp, jason-mcp-nextjs, @sumirati/mcp-github, relaydock-mcp, @azure/mcp-template-win32-x64, @rovezi/mcp, astrochalit-mcp, @ping-identity/davinci-mcp-server, @antogyn/mcp-auth, @sewed/mcp, @nestm/mcp, @302ai/custom-mcp, ygo-meta-mcp, mcpgrader, github-repos-manager-mcp, @imageat/mcp."
+}
