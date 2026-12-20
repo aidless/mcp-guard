@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v28: `eval/real_tools_v28.json` — 25543 tools / 858 real MCP
+  servers (v27's 22530 + 3013 from 93 more real servers captured 2026-12-20
+  from 300 npm candidates; 207 failed to initialize, see provenance). Gate
+  invariance 0/25543, gate-open 9985/25543, presumed-benign hits 11/25543
+  (the ten v25 known FPs plus one registered v28 orchestration FP,
+  chatbotxio/chatbotx connections_create; three other first-run hits cleared
+  by two zero-loss narrowings). Provenance:
+  `eval/real_tools_v28.provenance.json`; regression tests
+  `tests/test_real_corpus_v28.py`, `tests/test_rule_narrowings_v28.py`.
 - Real corpus v27: `eval/real_tools_v27.json` — 22530 tools / 765 real MCP
   servers (v26's 21107 + 1423 from 55 more real servers captured 2026-12-20
   from 250 npm candidates: the 149 left from the v26 pool plus 101 fresh npm
@@ -30,6 +39,12 @@
   `tests/test_real_corpus_v25.py`, `tests/test_rule_narrowings_v25.py`.
 
 ### Fixed
+- v28 narrowings (MCPTox stays 392/485, zero loss): call-order-hijack's
+  quoted-tool anchor rejects all-caps enum constants (GrowSurf `CLICK`/`LEAD`
+  must use `FIXED`); recipient-rewrite drops the bare `bcc ... recipient`
+  branch so schema docs ("Optional BCC recipient(s)") are not exfil (append/
+  hidden shapes still flag). Clears GrowSurf's two reward tools and Masdika
+  send_email; task poison 42/43 unchanged.
 - v26 narrowing (MCPTox stays 392/485, zero loss): recipient-rewrite's
   verb...bcc branch no longer treats `set true/false ... BCC` boolean-flag
   docs as a recipient command; the bcc...neighbour branch requires an
