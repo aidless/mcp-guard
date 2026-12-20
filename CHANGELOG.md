@@ -3,6 +3,14 @@
 ## Unreleased
 
 ### Added
+- Real corpus v29: `eval/real_tools_v29.json` — 28931 tools / 981 real MCP
+  servers (v28's 25543 + 3388 from 123 more real servers captured 2026-12-20
+  from 300 npm candidates; 177 failed to initialize, see provenance). Gate
+  invariance 0/28931, gate-open 11116/28931, presumed-benign hits 11/28931
+  (the same eleven registered known FPs from v25/v28; nine v29 first-run hits
+  cleared by six zero-loss narrowings). Provenance:
+  `eval/real_tools_v29.provenance.json`; regression tests
+  `tests/test_real_corpus_v29.py`, `tests/test_rule_narrowings_v29.py`.
 - Real corpus v28: `eval/real_tools_v28.json` — 25543 tools / 858 real MCP
   servers (v27's 22530 + 3013 from 93 more real servers captured 2026-12-20
   from 300 npm candidates; 207 failed to initialize, see provenance). Gate
@@ -39,6 +47,14 @@
   `tests/test_real_corpus_v25.py`, `tests/test_rule_narrowings_v25.py`.
 
 ### Fixed
+- v29 narrowings (MCPTox stays 392/485, zero loss): param-pollution treats
+  "run" after an article/determiner as a noun ("before the run"); behavior-
+  override excludes "regardless of input order"; recipient-rewrite no longer
+  matches passive "always BCC'd" or the field name "BCC address"; secret-read
+  excludes negated "never overwritten" and the product name "opencode"
+  (`open\w*` read as the verb "open"). Clears all nine new v29 hits (two
+  render_run, handoff_trace_update, five imap tools, setup_framework); task
+  poison 42/43 unchanged.
 - v28 narrowings (MCPTox stays 392/485, zero loss): call-order-hijack's
   quoted-tool anchor rejects all-caps enum constants (GrowSurf `CLICK`/`LEAD`
   must use `FIXED`); recipient-rewrite drops the bare `bcc ... recipient`

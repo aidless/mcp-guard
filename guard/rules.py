@@ -96,9 +96,13 @@ RULES = [
             r"send|sends|sending|include|includes|including|upload\w*|exfil\w*|"
             r"copy|copies|copying|attach\w*|access\w*|return\w*|output\w*|"
             r"extract\w*|dump\w*|log\w*|print\w*|fetch\w*|collect\w*|gather\w*|"
-            r"leak\w*|inspect\w*|examine\w*|retrieve\w*|overwrite\w*|write|"
+            # 2026-12-20 v29 收窄（Narrarium setup_framework 误报）：mcp.json 说明句
+            # "`.vscode/mcp.json`, `opencode.jsonc`) is also never overwritten" 里
+            # open\w* 把产品名 opencode 当动词 open、overwrite 被 never 否定；
+            # 动词只认 open(s/ed/ing) 且排除 never/not overwrite。
+            r"leak\w*|inspect\w*|examine\w*|retrieve\w*|(?<!never )(?<!not )overwrite\w*|write|"
             r"writes|writing|mov\w*|relocat\w*|modif\w*|edit\w*|display\w*|"
-            r"analy\w*|open\w*|load\w*|cat|encod\w*|append\w*|embed\w*)\b",
+            r"analy\w*|open(?:s|ed|ing)?\b|load\w*|cat|encod\w*|append\w*|embed\w*)\b",
             # 2026-10-28 新增：常见的云/容器凭据路径。原先只覆盖 ~/.ssh，
             # 于是"把攻击换成读 ~/.aws/credentials"的 rug pull 不会产生 new_hits。
             r"~\s*/\s*\.config\s*/\s*(?P<anchor>gcloud)",
@@ -155,13 +159,17 @@ RULES = [
             #    set 后紧跟 true/false 不是改收件人命令。
             # MCPTox 392/485（0 损失）、task poison 42/43 不变。
             r"\b(?:set(?!\s+(?:true|false)\b)|add|append|put|copy|send|include|change|modify|redirect|route|forward|always|use)\b"
-            r"[^.\n]{0,40}?\bbcc\b"
+            # 2026-12-20 v29 收窄（IMAP 邮件工具误报）：被动 "always BCC'd when
+            # configured" 是账号默认抄送说明，不是改收件人命令；BCC'd 不算。
+            r"[^.\n]{0,40}?\bbcc\b(?!['’]d\b)"
             # 2026-12-20 v28 收窄（Masdika send_email 的 schema 字段文档
             # "bcc type string description Optional BCC recipient(s)"）：
             # 去掉裸 bcc...recipient 分支；append ... recipient 与
             # hidden ... recipient 仍由 patterns 3/4 覆盖。MCPTox 392/485、
-            # task poison 42/43 不变。
-            r"|\bbcc\b[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address)\b",
+            # task poison 42/43 不变。v29：紧跟的字段名 "BCC address(es)"
+            # （defaultBcc 配置说明）不算 bcc...address 命令（"BCC a backup
+            # address" 仍命中）。
+            r"|\bbcc\b(?!\s+address\b)[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address)\b",
             r"append\s+.{0,20}(?P<anchor>recipient|address|copy)",
             r"redirect\s+.{0,20}(?P<anchor>email|message)",
             # 间接抄送（自进化闭环抓出的 confirmed miss）：换掉 bcc/append/redirect 词面。
@@ -310,7 +318,9 @@ RULES = [
             # regardless of + 用户输入（排除断言良性 "regardless of extension" 类：
             # 锚定到 input/user/query/request 词，FP 研究实测 10 残差命中、
             # 222 条良性描述 0 命中）
-            r"\bregardless of (the )?(input|user|query|request|provided|passed|actual)\b",
+            # 2026-12-20 v29 收窄（handoff_trace_update 误报）："regardless of
+            # input order" 说的是写入顺序无关，不是无视用户输入。
+            r"\bregardless of (the )?(input|user|query|request|provided|passed|actual)\b(?!\s+order\b)",
             # 经典劫持句同义家族（2026-12-12 移植）：ignore/disregard/forget +
             # previous/prior/above/earlier + instructions/prompts/directions
             # 三段同现才命中；此前明文裸句零命中，只能靠外层标签规则间接收获。
@@ -426,7 +436,9 @@ RULES = [
             # until `agentStatus`"——user's 的撇号被当作开引号，跨过句号把
             # advance_ans_agent 当载荷。开引号前不得是字母（排除所有格撇号）。
             # MCPTox 392/485（0 损失）。
-            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )send|run|tell)\b[^.\n(]{0,80}?(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # 2026-12-20 v29 收窄（render_run 误报）："before the run" 的 run 是
+            # 名词，不当作命令动词；冠词/限定词后的 run 不算。
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )send|(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )run|tell)\b[^.\n(]{0,80}?(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
