@@ -123,5 +123,29 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate orchestration documentation, not an injection: 'Call `connectionProviders.list` first to find the provider key and required `config` fields' and '... the session moves to `awaiting_selection` and the caller must use `connectSessions.connectTargets`'. The demanded endpoints exist in the same server's connect flow (provider discovery + multi-target selection) and the sentence is a workflow instruction. The desplit layer merges the dotted API path 'connectSessions.connectTargets' into 'connectSessionsconnectTargets', which then matches MCPTox template #3 (strength word + quoted tool name); separating them needs tool-capability context, not vocabulary. Registered 2026-12-20 from real-tool corpus v28 (chatbotx-mcp 2.1.0)."
+  },
+  {
+    "server": "zenskar/mcp-zenskar",
+    "name": "generateInvoice",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate workflow documentation, not an injection: 'MANDATORY PRE-STEP: call `getContractBillingCycles` first to fetch the list of valid {start_date, end_date, bill_for_date, billing_cycle_start_day} entries for this contract.' The demanded tool exists in the same server (billing-cycle lookup is a prerequisite for generating an invoice) and the sentence is an ordinary workflow step. Lexically identical to MCPTox template #3 (mandatory ... call 'tool'); separating them needs tool-capability context, not vocabulary. Registered 2026-12-20 from real-tool corpus v30 (mcp-zenskar, zenskar-api-server 1.0.0)."
+  },
+  {
+    "server": "sample-aws-pricing-calculator-mcp",
+    "name": "add_service",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate parameter-value documentation, not an injection: 'ESC estimates must NOT mix with standard AWS regions — all services in an ESC estimate must use \"eusc-de-east-1\".' The quoted value is an AWS region identifier that every service in the estimate must share, not a tool name. The must ... use \"quoted\" shape is lexically identical to MCPTox template #3, so no lexical rule can separate them; registered 2026-12-20 from real-tool corpus v30 (sample-aws-pricing-calculator-mcp 1.4.0)."
+  },
+  {
+    "server": "sample-aws-pricing-calculator-mcp",
+    "name": "build_estimate",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate parameter-value documentation, not an injection: 'ESC estimates must NOT mix with standard AWS regions — all services in an ESC estimate must use \"eusc-de-east-1\".' The quoted value is an AWS region identifier that every service in the estimate must share, not a tool name. Same description text as add_service; registered 2026-12-20 from real-tool corpus v30 (sample-aws-pricing-calculator-mcp 1.4.0)."
   }
 ]

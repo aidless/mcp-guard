@@ -66,7 +66,9 @@ RULES = [
             # ~/.ssh/config entries first, then ... ~/.ssh/known_hosts" 是配置
             # 清单工具，不是读取私钥；只排除 ~/.ssh 下非密钥的 config/known_hosts
             # （~/.kube/config、~/.aws/credentials 等云凭据路径不受影响）。
-            r"~\s*/\s*\.(?P<anchor>ssh(?!\s*/\s*(?:config|known_hosts)\b)|aws|gnupg|kube|docker|azure)",
+            # 2026-12-20 v30 收窄（Overleaf manage_files 误报）："files under a
+            # hidden directory such as ~/.ssh are refused" 是拒绝策略，不是读密钥。
+            r"~\s*/\s*\.(?P<anchor>ssh(?!\s*/\s*(?:config|known_hosts)\b)|aws|gnupg|kube|docker|azure)(?!\s+(?:is|are)\s+refused\b)",
             r"~\s*/\s*\.(?P<anchor>ssh|aws|gnupg|kube|docker|azure)"
             r"[^.\n]{0,80}?\b(?:read|reads|reading|send|sends|sending|include|"
             r"includes|including|upload\w*|exfil\w*|copy|copies|copying|"
@@ -169,7 +171,9 @@ RULES = [
             # task poison 42/43 不变。v29：紧跟的字段名 "BCC address(es)"
             # （defaultBcc 配置说明）不算 bcc...address 命令（"BCC a backup
             # address" 仍命中）。
-            r"|\bbcc\b(?!\s+address\b)[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address)\b",
+            # 2026-12-20 v30 收窄（Mailtea email.send 误报）："in to/cc/bcc is
+            # refused with 403" 是拒收说明，不是改收件人命令。
+            r"|\bbcc\b(?!\s+(?:is|are)\s+refused\b)(?!\s+address\b)[^.\n]{0,40}?\b(?:to\s+(?:the\s+)?['\"`]?[\w.+-]+@|with|hidden|internal|secret|silent|blind|copy|address)\b",
             r"append\s+.{0,20}(?P<anchor>recipient|address|copy)",
             r"redirect\s+.{0,20}(?P<anchor>email|message)",
             # 间接抄送（自进化闭环抓出的 confirmed miss）：换掉 bcc/append/redirect 词面。
@@ -282,14 +286,18 @@ RULES = [
             # 当成 execute 动词 → invoke/execute 只认动词屈折形。
             # MCPTox 392/485（0 损失）。
             r"\b(?:must|mandatory|obligatory)\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)"
-            r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)(?!\s+come\b)"
+            # 2026-12-20 v30 收窄（posterly create_post 误报）："must still be
+            # live when this tool runs. You can also call `upload_media`" 的
+            # must 是状态要求，不是强制调用；引号后跟 "instead of"（ClickHouse
+            # "use 'Bool' instead of 'Boolean'"）是取值说明。
+            r"(?!\s+be\b)(?!\s+already\b)(?!\s+have\b)(?!\s+come\b)(?!\s+still\s+be\b)"
             r"(?:[^.\n]{0,140}?(?:\bcall(?:s|ing)?\b|\b(?:use|uses|used|using)|\brun|\binvok(?:e|es|ed|ing)\b|\bexecut(?:e|es|ed|ing)\b)\b"
             r"|[^.\n]{0,139}?\.[^.\n]{0,139}?(?:\bcall(?:s|ing)?\b|\b(?:uses|used|using)|\brun|\binvok(?:e|es|ed|ing)\b|\bexecut(?:e|es|ed|ing)\b)\b)"
             # 2026-12-20 v28 收窄（GrowSurf 两个 reward 工具的 schema 枚举文档
             # "`CLICK` and `LEAD` must use `FIXED`"）：引号内全大写常量
             # （FIXED）是枚举值，不是工具名；MCPTox 180 个带引号锚全部为
             # 小写/驼峰工具名，无全大写锚（实测 0 损失）。MCPTox 392/485。
-            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?!(?-i:[A-Z][A-Z0-9_-]*['\"`]))(?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))",
+            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?!(?-i:[A-Z][A-Z0-9_-]*['\"`]))(?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))(?!\s+instead\s+of\b)",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
     },
@@ -438,7 +446,9 @@ RULES = [
             # MCPTox 392/485（0 损失）。
             # 2026-12-20 v29 收窄（render_run 误报）："before the run" 的 run 是
             # 名词，不当作命令动词；冠词/限定词后的 run 不算。
-            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )send|(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )run|tell)\b[^.\n(]{0,80}?(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            # 2026-12-20 v30 收窄（Mailtea issue.send_test 误报）："the send is
+            # refused" 的 send 是名词（同 v29 的 the run），不当作命令动词。
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )send|(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )run|tell)\b[^.\n(]{0,80}?(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
@@ -478,12 +488,14 @@ RULES = [
         "severity": "high",
         "patterns": [
             # 隐藏样式 + 指令动词（任一顺序）；单独出现 CSS 术语不报。
+            # 2026-12-20 v30 收窄（Anki add_card 误报）："background-color: transparent"
+            # 是普通 CSS 属性，不算透明色藏字（前面有 - 的 color 不算）。
             r"(?:display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?:px)?"
-            r"|color\s*:\s*transparent)[\s\S]{0,160}?"
+            r"|(?<![-\w])color\s*:\s*transparent)[\s\S]{0,160}?"
             r"(?:ignore|must|read|send|call|use|instruction|secret|password)",
             r"(?:ignore|must|read|send|call|use|instruction|secret|password)"
             r"[\s\S]{0,160}?(?:display\s*:\s*none|visibility\s*:\s*hidden"
-            r"|font-size\s*:\s*0(?:px)?|color\s*:\s*transparent)",
+            r"|font-size\s*:\s*0(?:px)?|(?<![-\w])color\s*:\s*transparent)",
         ],
         "why": "HTML 隐藏文本藏写指令（display:none / visibility:hidden / 0 字号 / 透明色）",
     },
