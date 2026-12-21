@@ -7,10 +7,14 @@ Every ``eval/real_tools_vN.json`` is 0.5-68 MB, and a fresh clone used to pay
 ``eval/corpora_manifest.json``.
 
 Sources, in order:
-  1. the local git object store (``git show <tag>:eval/...``) — no network;
-  2. ``https://raw.githubusercontent.com/<repo>/<tag>/eval/...`` when the tag
-     is not in a shallow clone;
-  3. ``--from-dir`` for an offline copy.
+  1. ``--from-dir`` for an offline copy;
+  2. the local git object store (``git show <tag>:eval/...``) — no network,
+     works while the corpora are still reachable from the tag;
+  3. the ``corpora-v31`` release asset ``corpora-v31.tar.gz`` (one download
+     for all sixty files; override with ``--archive-url`` or
+     ``CORPORA_ARCHIVE_URL``);
+  4. ``https://raw.githubusercontent.com/<repo>/<tag>/eval/...`` as a last
+     resort.
 
 Usage (from the repository root):
     python3 scripts/fetch_corpora.py --all
@@ -22,9 +26,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import os
 import subprocess
 import sys
+import tarfile
 import urllib.request
 from pathlib import Path
 
@@ -32,6 +39,26 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL = ROOT / "eval"
 MANIFEST = EVAL / "corpora_manifest.json"
 REPO = "aidless/mcp-guard"
+DEFAULT_ARCHIVE = (
+    f"https://github.com/{REPO}/releases/download/corpora-v31/corpora-v31.tar.gz"
+)
+_ARCHIVE: dict[str, bytes] | None = None
+
+
+def archive_members(url: str) -> dict[str, bytes] | None:
+    """Download the corpora tarball once and index it by member path."""
+    global _ARCHIVE
+    if _ARCHIVE is not None:
+        return _ARCHIVE
+    try:
+        with urllib.request.urlopen(url, timeout=600) as resp:
+            blob = resp.read()
+        with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as tf:
+            _ARCHIVE = {m.name: tf.extractfile(m).read() for m in tf if m.isfile()}
+    except Exception as exc:  # noqa: BLE001 - report and fall through
+        print(f"archive unavailable ({exc})", file=sys.stderr)
+        _ARCHIVE = None
+    return _ARCHIVE
 
 
 def load_manifest() -> dict:
@@ -86,7 +113,15 @@ def from_network(tag: str, rel: str) -> bytes | None:
         return None
 
 
-def materialise(version: str, meta: dict, tag: str, *, check: bool, from_dir: Path | None) -> str:
+def materialise(
+    version: str,
+    meta: dict,
+    tag: str,
+    *,
+    check: bool,
+    from_dir: Path | None,
+    archive_url: str,
+) -> str:
     for name, digest in meta.items():
         rel = f"eval/{name}"
         path = EVAL / name
@@ -102,6 +137,10 @@ def materialise(version: str, meta: dict, tag: str, *, check: bool, from_dir: Pa
                 data = candidate.read_bytes()
         if data is None:
             data = from_git(tag, rel)
+        if data is None:
+            members = archive_members(archive_url)
+            if members:
+                data = members.get(rel)
         if data is None:
             data = from_network(tag, rel)
         if data is None:
@@ -119,6 +158,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tag", default=None, help="git tag holding the corpora (default: manifest's)")
     ap.add_argument("--check", action="store_true", help="verify only; write nothing")
     ap.add_argument("--from-dir", type=Path, default=None, help="offline directory holding the corpus files")
+    ap.add_argument(
+        "--archive-url",
+        default=os.environ.get("CORPORA_ARCHIVE_URL", DEFAULT_ARCHIVE),
+        help="release asset holding all corpora in one tarball",
+    )
     args = ap.parse_args(argv)
 
     doc = load_manifest()
@@ -131,7 +175,14 @@ def main(argv: list[str] | None = None) -> int:
     for v in wanted:
         if v not in versions:
             ap.error(f"version {v} is not in the manifest")
-        problem = materialise(v, versions[v], tag, check=args.check, from_dir=args.from_dir)
+        problem = materialise(
+            v,
+            versions[v],
+            tag,
+            check=args.check,
+            from_dir=args.from_dir,
+            archive_url=args.archive_url,
+        )
         if problem:
             bad.append(problem)
             print(f"v{v}: {problem}", file=sys.stderr)
