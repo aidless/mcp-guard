@@ -14,6 +14,8 @@ tools remain the eleven registered known FPs (ten from v25, one from v28).
 from __future__ import annotations
 
 import json
+
+import pytest
 import sys
 from pathlib import Path
 
@@ -21,7 +23,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _corpus_cache  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-TOOLS = json.loads((REPO / "eval" / "real_tools_v29.json").read_text(encoding="utf-8"))
+_CORPUS = REPO / "eval" / "real_tools_v29.json"
+if not _CORPUS.exists():
+    pytest.skip(
+        "corpus v29 is not checked out: run `python3 scripts/fetch_corpora.py --version 29`",
+        allow_module_level=True,
+    )
+TOOLS = json.loads(_CORPUS.read_text(encoding="utf-8"))
 
 
 def _rule_sets() -> list[frozenset[str]]:

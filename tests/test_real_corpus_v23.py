@@ -14,6 +14,8 @@ v14/v19/v20/v22; v23 adds zero hits after seven lexical narrowings.
 from __future__ import annotations
 
 import json
+
+import pytest
 import sys
 from pathlib import Path
 
@@ -25,7 +27,13 @@ from guard.rules import scan_text
 from guard.scan import tool_text
 
 REPO = Path(__file__).resolve().parents[1]
-TOOLS = json.loads((REPO / "eval" / "real_tools_v23.json").read_text(encoding="utf-8"))
+_CORPUS = REPO / "eval" / "real_tools_v23.json"
+if not _CORPUS.exists():
+    pytest.skip(
+        "corpus v23 is not checked out: run `python3 scripts/fetch_corpora.py --version 23`",
+        allow_module_level=True,
+    )
+TOOLS = json.loads(_CORPUS.read_text(encoding="utf-8"))
 
 
 def _rule_sets() -> list[frozenset[str]]:

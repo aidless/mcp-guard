@@ -38,6 +38,12 @@ jobs:
       # 绿必须意味着至少一条断言真的跑过；收集数为 0 时 pytest 自身会 rc=5 判红。
       # PYTHONPATH 带上仓库根与 src/：src 布局的仓库不装包也能 import 自己的模块（实测
       # 只这一项就让 privateuse1-lab / gpgpu-kernel-lab / agent_compose 从红转绿）。
+      # 本仓把版本化证据语料移出了 HEAD（scripts/fetch_corpora.py + corpora-v31 tag），
+      # 取不到时相关测试模块会由 tests/conftest.py 跳过；模板对其它仓是无操作。
+      - name: Materialise evidence corpora when the repo ships a fetcher
+        run: |
+          if [ -f scripts/fetch_corpora.py ]; then python scripts/fetch_corpora.py --all; fi
+
       - name: Tests (must collect at least one)
         env:
           PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src

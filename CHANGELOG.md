@@ -2,6 +2,18 @@
 
 ## 0.9.7 — 2026-12-21
 
+### Changed (repository, not the package)
+- The versioned evidence corpora (`eval/real_tools_v*.json`, 0.5–68 MB each,
+  ~550 MB in total) are no longer committed to the working tree: a full clone
+  used to pay all of it. They now live in the tag `corpora-v31`, and
+  `python3 scripts/fetch_corpora.py --all` materialises them on demand,
+  verifying every file against `eval/corpora_manifest.json` (sha256). Source
+  order is the local git object store, then `raw.githubusercontent.com` for
+  shallow clones, then `--from-dir` for offline use. `tests/conftest.py` and a
+  module-level guard skip the corpus modules when they are absent, so a clone
+  without the fetch still runs the rest of the suite green; the CI workflows
+  (ci, mutation-control, PR checks) fetch with `fetch-depth: 0` before pytest.
+
 ### Changed
 - sdist slims down from 25 MB to ~0.7 MB: `MANIFEST.in` no longer ships the
   versioned evidence corpora (`eval/real_tools_v*.json`, one file is now
