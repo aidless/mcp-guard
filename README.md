@@ -514,6 +514,15 @@ server**。在该语料上：关掉全部门后判定 **0 处差异**；12856/33
 MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v31.py`、`tests/test_rule_narrowings_v31.py`。
 
+**真实语料 v32 扩容（+74 server）**（2026-12-22，`eval/real_tools_v32.json`）：剩余
+npm 候选池 300 个未试包并行 `initialize + tools/list`，捕获 **1831 个工具 / 74 个
+真实 server**（226 个初始化失败，记 provenance），合计 **35120 个工具 / 1235 个
+server**。关掉全部门后判定 **0 处差异**；13455/35120 工具触发任意字面量门；误报
+**19/35120**（16 个既有 known FP + 3 个 v32 新登记：Context7 `get-library-docs`、
+`@blizzy/mcp-task-manager` `create_task`、`@contextium/mcp-server` `manage_org`，
+均为同形合法编排/文档，无规则改动），MCPTox 保持 392/485。复算：
+`python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v32.py`。
+
 **语料已移出工作树**（2026-12-21）：三十个版本化语料合计约 550 MB，完整 clone 曾要
 全付；现在它们只存在于 tag `corpora-v31`，按需取回：
 

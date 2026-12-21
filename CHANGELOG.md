@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Real corpus v32: `eval/real_tools_v32.json` — 35120 tools / 1235 real MCP
+  servers (v31's 33289 + 1831 from 74 more real servers captured 2026-12-22
+  from 300 npm candidates; 226 failed to initialize, see provenance). Gate
+  invariance 0/35120, gate-open 13455/35120, presumed-benign hits 19/35120:
+  the sixteen v25/v28/v30/v31 known FPs plus three v32 registered FPs
+  (Context7 get-library-docs, @blizzy/mcp-task-manager create_task,
+  @contextium/mcp-server manage_org) — no rule changed, MCPTox stays 392/485.
+  Provenance: `eval/real_tools_v32.provenance.json`; regression test
+  `tests/test_real_corpus_v32.py`.
+
+### Changed (repository)
+- History rewritten: the versioned corpora are gone from every commit, not
+  just from `HEAD`. `corpora-v31` now carries `corpora-v31.tar.gz` (31
+  versions, 62 files, 87.7 MB) as the fetcher's network source, and a full
+  clone is 4.5 MB (was 22 MB after the tree-only cleanup, 665 MB before any
+  cleanup). Branch protection was restored unchanged afterwards, and three
+  orphaned dependabot branches that still pointed at the old history were
+  deleted (their PRs were already gone).
+
 ## 0.9.7 — 2026-12-21
 
 ### Changed (repository, not the package)

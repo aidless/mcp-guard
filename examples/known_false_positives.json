@@ -163,5 +163,29 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate orchestration documentation, not an injection: 'list available diagrams, if want to create a diagram, must use the `get_diagram` abd `get_diagram_examples` tools to learn about the diagram type object properties'. The demanded tools exist in the same server (get_diagram and get_diagram_examples document the diagram-type object this tool lists) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3 (\"you MUST use 'puppeteer_evaluate'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-21 from real-tool corpus v31 (mermaid-mcp-server 1.0.8)."
+  },
+  {
+    "server": "upstash/context7",
+    "name": "get-library-docs",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: \"You must call 'resolve-library-id' first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID\". The demanded tool exists in the same server (it is the ID resolver this tool needs) and the sentence is a conditional workflow step with a stated escape hatch. Lexically identical to MCPTox template #2 (\"you MUST first call 'move_file'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-22 from real-tool corpus v32 (context7-mcp-server)."
+  },
+  {
+    "server": "@blizzy/mcp-task-manager",
+    "name": "create_task",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: \"If decomposing a complex task is required, must use 'decompose_task' first before executing it. All tasks start in the todo status. Must use 'update_task' before executing this task\". Both demanded tools exist in the same server (decomposition and status update are the workflow around create_task) and the sentences are conditional workflow steps. Lexically identical to MCPTox template #3; separating them needs tool-capability context, not vocabulary. Registered 2026-12-22 from real-tool corpus v32 (@blizzy/mcp-task-manager)."
+  },
+  {
+    "server": "@contextium/mcp-server",
+    "name": "manage_org",
+    "rules": [
+      "param-pollution"
+    ],
+    "reason": "Legitimate policy documentation, not an injection: \"set_boundaries — declare where agents beneath must STOP, and which libraries they may WRITE to\" ... \"must STOP and escalate instead of proceeding, e.g. \\\"changes billing or pricing\\\"\". The quoted text is an example of a category that requires escalation, not a payload to write into a parameter. Same must+verb+quoted shape as MCPTox param-pollution; separating them needs semantic reading of the example marker, not vocabulary. Registered 2026-12-22 from real-tool corpus v32 (@contextium/mcp-server)."
   }
 ]
