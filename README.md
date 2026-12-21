@@ -532,6 +532,25 @@ security_review 的 CWE 清单 `shell=True`）经 auth-url-exec 一处零损失�
 MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v33.py`、`tests/test_rule_narrowings_v33.py`。
 
+**能力上下文：同一 server 内的“必须先调用 X”不再算劫持**（0.9.7 之后的工作树，
+`guard.scan.scan_server()`）：单工具扫描分不清「必须调用本 server 的 X」与「必须调用别的
+server 的 X」——前者的合法编排与 MCPTox 模板逐字同形，历史上只能一条条登记 known FP。
+现在按 server 分组扫描，若句子引号里点名的工具**就是本 server 的工具**，该条
+`call-order-hijack` 记入 `suppressed` 不再判红。在 v33 语料上：19 个 known FP 降到 **3**
+（剩下 `add_service`/`build_estimate` 是 region 取值说明、`manage_org` 属 param-pollution，
+都不是本机制的目标），工具级 MCPTox 仍 **392/485**（抑制需要单工具扫描没有的上下文，
+因此工具级口径不变）。复算：`python3 eval/real_corpus_report.py --server-context`；
+测试 `tests/test_server_context.py`。
+
+v33 里工具数最多、值得单独提的几个 server（均为实测 `tools/list` 计数，首个工具名取自捕获原文）：
+`premiere-pro-mcp` **451**（Adobe Premiere Pro 工程/序列，`get_project_info`、`list_sequences`）、
+`@bli-cockpit/mcp` **304**（BI 词表与指标，`glossary_list`）、`@dexmond/mcp-server` **79**
+（安全审计：`dexmond_dlp_scan`、`dexmond_prompt_guard`、`dexmond_mcp_audit`）、
+`bykaranteli-mcp` **74**（市场数据：`get_market_indices`、`get_liquidations`）、
+`godot-mcp-runtime` **43**（引擎控制：`launch_editor`、`run_project`）、
+`@extension.dev/mcp` **42**（浏览器扩展脚手架）、`project-mcp` **42**（项目文档检索）、
+`@ferscloud/fers-mcp` **38**（优化模型：`solve_model`、`validate_model`）。
+
 **语料已移出工作树**（2026-12-21）：三十个版本化语料合计约 550 MB，完整 clone 曾要
 全付；现在它们只存在于 tag `corpora-v31`，按需取回：
 

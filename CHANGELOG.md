@@ -3,6 +3,17 @@
 ## Unreleased
 
 ### Added
+- `guard.scan.scan_server()` — the first place capability context exists. Scans
+  a server's tools together and suppresses `call-order-hijack` when the tool the
+  sentence demands is quoted and *is* one of that server's tools: an in-server
+  workflow step, which is the exact shape of every registered same-server
+  orchestration false positive (rule anchors are no use here — call-order-hijack
+  anchors on `must`). On corpus v33 the 19 known FPs drop to **3** with the
+  per-server pass, while the tool-level MCPTox score is unchanged at 392/485 by
+  construction (the suppression needs context a single-tool scan does not have).
+  Reproduce: `python3 eval/real_corpus_report.py --server-context`. Tests:
+  `tests/test_server_context.py` (six cases, including the cross-server
+  negative control and a dotted-API-path control).
 - Real corpus v33: `eval/real_tools_v33.json` — 36402 tools / 1260 real MCP
   servers (v32's 35120 + 1282 from 25 more real servers captured 2026-12-22
   from 300 npm candidates; 275 failed to initialize — the remaining pool is

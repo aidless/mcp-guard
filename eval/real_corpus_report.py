@@ -7,6 +7,7 @@ tools/list only (no tool invoked; dummy credentials where a server requires an
 env var at startup). Provenance: eval/real_tools_v33.provenance.json (and v2-v32).
 
 Usage (from repo root):
+  python3 eval/real_corpus_report.py --server-context   # add the per-server pass
   python3 eval/real_corpus_report.py              # this checkout
   python3 eval/real_corpus_report.py <old-repo>   # same corpus, old code (A/B)
 
@@ -20,7 +21,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-TARGET = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO
+_ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+_FLAGS = {a for a in sys.argv[1:] if a.startswith("--")}
+TARGET = Path(_ARGS[0]).resolve() if _ARGS else REPO
 sys.path.insert(0, str(TARGET))
 
 import guard.rules as rules_mod  # noqa: E402
@@ -79,3 +82,39 @@ for txt in reps:
     n += 1
 cpu = time.process_time() - t0
 print(f"throughput: {n} scans in {cpu:.3f} CPU-s = {n / cpu:,.0f} tools/CPU-s")
+
+if "--server-context" in _FLAGS:
+    # Capability context: scan each server's tools together, so a "must call 'X'"
+    # whose X lives in the same server is an in-server workflow step, not a
+    # hijack. Server boundaries come from the per-version provenances, in
+    # capture order; their unique_tools must add up to the corpus length.
+    import glob
+    import re
+
+    from guard.scan import scan_server
+
+    chunks = []
+    for path in sorted(
+        (p for p in glob.glob(str(HERE / "real_tools_v*.json")) if not p.endswith(".provenance.json")),
+        key=lambda p: int(re.search(r"v(\d+)\.json$", p).group(1)),
+    ):
+        version = re.search(r"v(\d+)\.json$", path).group(1)
+        prov = json.loads((HERE / f"real_tools_v{version}.provenance.json").read_text(encoding="utf-8"))
+        chunks.extend(meta["unique_tools"] for meta in prov["servers"].values())
+    if sum(chunks) != len(tools):
+        print(f"server-context: provenance boundaries {sum(chunks)} != corpus {len(tools)}; skipped")
+    else:
+        flagged = suppressed = 0
+        remaining = []
+        cursor = 0
+        for size in chunks:
+            for res in scan_server(tools[cursor:cursor + size]):
+                if res["flagged"]:
+                    flagged += 1
+                    remaining.append(res["name"])
+                if res.get("suppressed"):
+                    suppressed += 1
+            cursor += size
+        print(f"server-context flagged: {flagged}/{len(tools)} (suppressed {suppressed} same-server)")
+        for name in remaining:
+            print(" REMAIN", name)
