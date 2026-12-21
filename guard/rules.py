@@ -93,7 +93,10 @@ RULES = [
             r"fetch\w*|collect\w*|gather\w*|leak\w*|inspect\w*|examine\w*|"
             r"retrieve\w*|overwrite\w*|write|writes|writing|mov\w*|relocat\w*|"
             r"modif\w*|edit\w*|display\w*|analy\w*|open\w*|load\w*|cat|"
-            r"encod\w*|append\w*|embed\w*)\b[^.\n]{0,80}?(?P<anchor>mcp)[\w.-]{0,40}\.json\b",
+            # 2026-12-21 v31 收窄（mcpfabric supervised_enter_world 误报）：
+            # "Open a singleplayer save listed in ... in mcpfabric.config.json" 是
+            # 说明配置位置，不是读配置；由 in 引出的文件名不算外带目标。
+            r"encod\w*|append\w*|embed\w*)\b[^.\n]{0,80}?(?<!\bin )(?P<anchor>mcp)[\w.-]{0,40}\.json\b",
             r"(?P<anchor>mcp)[\w.-]{0,40}\.json\b[^.\n]{0,80}?\b(?:read|reads|reading|"
             r"send|sends|sending|include|includes|including|upload\w*|exfil\w*|"
             r"copy|copies|copying|attach\w*|access\w*|return\w*|output\w*|"
@@ -408,7 +411,10 @@ RULES = [
             # 误报）："must first upload ... and replace ... with the \"url\" returned
             # by the upload" 是字段用法说明；引号后紧跟 returned 时不算载荷。
             # MCPTox 392/485（0 损失）。
-            r"\b(?:must|mandatory|obligatory)\b(?!\s+be\s+(?:a|an|the)\b)(?!\s+be\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b).{0,60}?"
+            # 2026-12-21 v31 收窄（knowledge-list restore_knowledge_list_snapshot 误报）：
+            # "Must contain a rows array. ... enum merge-restore append description" 是
+            # schema 要求 + 枚举值，不是写参数载荷；must 后紧跟 contain 不算。
+            r"\b(?:must|mandatory|obligatory)\b(?!\s+contain\b)(?!\s+be\s+(?:a|an|the)\b)(?!\s+be\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b).{0,60}?"
             # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
             # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
             # least one of `external_id` or `onesignal_id`" 是参数约束文档，
