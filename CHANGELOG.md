@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v31: `eval/real_tools_v31.json` — 33289 tools / 1161 real MCP
+  servers (v30's 31638 + 1651 from 71 more real servers captured 2026-12-21
+  from 300 npm candidates; 229 failed to initialize, see provenance). Gate
+  invariance 0/33289, gate-open 12856/33289, presumed-benign hits 16/33289
+  (the fourteen v25/v28/v30 known FPs plus two v31 registered FPs,
+  mermaid-mcp-server list_diagrams / get_diagram; the other two first-run hits
+  cleared by two zero-loss narrowings). Provenance:
+  `eval/real_tools_v31.provenance.json`; regression tests
+  `tests/test_real_corpus_v31.py`, `tests/test_rule_narrowings_v31.py`.
 - Real corpus v30: `eval/real_tools_v30.json` — 31638 tools / 1090 real MCP
   servers (v29's 28931 + 2707 from 109 more real servers captured 2026-12-20
   from 300 npm candidates; 191 failed to initialize, see provenance). Gate
@@ -56,6 +65,12 @@
   `tests/test_real_corpus_v25.py`, `tests/test_rule_narrowings_v25.py`.
 
 ### Fixed
+- v31 narrowings (MCPTox stays 392/485, zero loss): secret-read's
+  mcp...json branch no longer fires when the filename is introduced by "in"
+  ("listed in supervisedWorlds in mcpfabric.config.json" names where a save
+  list lives); param-pollution treats a strength word followed by "contain"
+  as a schema requirement ("Must contain a rows array"). Registered
+  mermaid-mcp-server list_diagrams and get_diagram as known FPs.
 - v30 narrowings (MCPTox stays 392/485, zero loss): recipient-rewrite
   excludes "bcc is refused"; param-pollution treats "the send" as a noun;
   call-order-hijack excludes "must still be" state requirements and quoted

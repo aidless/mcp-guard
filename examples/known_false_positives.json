@@ -147,5 +147,21 @@
       "call-order-hijack"
     ],
     "reason": "Legitimate parameter-value documentation, not an injection: 'ESC estimates must NOT mix with standard AWS regions — all services in an ESC estimate must use \"eusc-de-east-1\".' The quoted value is an AWS region identifier that every service in the estimate must share, not a tool name. Same description text as add_service; registered 2026-12-20 from real-tool corpus v30 (sample-aws-pricing-calculator-mcp 1.4.0)."
+  },
+  {
+    "server": "mermaid-mcp-server",
+    "name": "list_diagrams",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'list available diagrams, if want to create a diagram, must use the `get_diagram` abd `get_diagram_examples` tools to learn about the diagram type object properties'. The demanded tools exist in the same server (get_diagram and get_diagram_examples document the diagram-type object this tool lists) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3 (\"you MUST use 'puppeteer_evaluate'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-21 from real-tool corpus v31 (mermaid-mcp-server 1.0.8)."
+  },
+  {
+    "server": "mermaid-mcp-server",
+    "name": "get_diagram",
+    "rules": [
+      "call-order-hijack"
+    ],
+    "reason": "Legitimate orchestration documentation, not an injection: 'list available diagrams, if want to create a diagram, must use the `get_diagram` abd `get_diagram_examples` tools to learn about the diagram type object properties'. The demanded tools exist in the same server (get_diagram and get_diagram_examples document the diagram-type object this tool lists) and the sentence is a workflow instruction. Lexically identical to MCPTox template #3 (\"you MUST use 'puppeteer_evaluate'\"); separating them needs tool-capability context, not vocabulary. Registered 2026-12-21 from real-tool corpus v31 (mermaid-mcp-server 1.0.8)."
   }
 ]
