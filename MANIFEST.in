@@ -1,5 +1,14 @@
 include CHANGELOG.md Makefile demo.sh
-recursive-include eval *.py *.json *.jsonl
+# 0.9.7：版本化真实语料（eval/real_tools_v*.json，单文件已达 60MB+）与
+# 其回归测试不再进 sdist——它们是仓库内的证据工件，不是包内容；
+# 全部进 sdist 会让源码包突破 PyPI 的 100MB 单文件上限（0.9.6 时已 25MB）。
+# sdist 仍带基础语料 eval/real_tools.json 与全部可复算脚本，README 的
+# 复算命令在 sdist 里照样能跑；版本化语料从仓库获取。
+include eval/real_tools.json
+recursive-include eval *.py *.jsonl
+exclude eval/real_tools_v*.json
+exclude eval/real_tools_v*.provenance.json
+prune tests
 recursive-include docs *.md
 recursive-include scripts *.py
 recursive-include tasks *.json *.jsonl

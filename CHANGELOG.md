@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.9.7 — 2026-12-21
+
+### Changed
+- sdist slims down from 25 MB to ~0.7 MB: `MANIFEST.in` no longer ships the
+  versioned evidence corpora (`eval/real_tools_v*.json`, one file is now
+  65 MB+) or the repository's regression tests. Shipping them would push the
+  source package past PyPI's 100 MB per-file limit (0.9.6 was already 25 MB).
+  The sdist still carries `eval/real_tools.json` and every reproducible
+  script, and `mcp-guard --offline` from an extracted sdist still prints
+  `recall_case 0.9767 / fpr_benign 0.0`; the versioned corpora stay in the
+  repository.
+
 
 ### Added
 - Real corpus v31: `eval/real_tools_v31.json` — 33289 tools / 1161 real MCP

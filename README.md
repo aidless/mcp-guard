@@ -22,7 +22,7 @@ mcp-guard-scan tools.json --format sarif > mcp-guard.sarif
 mcp-guard --offline
 ```
 
-> **Version note**: PyPI serves `mcp-guard-scan` 0.9.6 (published 2026-12-19).
+> **Version note**: PyPI serves `mcp-guard-scan` 0.9.7 (published 2026-12-21).
 > Step 2 (`--discover-live`) and step 4 (`mcp-guard --offline` from any
 > directory) are in that release; `pip install mcp-guard-scan` is enough.
 
