@@ -523,6 +523,15 @@ server**。关掉全部门后判定 **0 处差异**；13455/35120 工具触发�
 均为同形合法编排/文档，无规则改动），MCPTox 保持 392/485。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v32.py`。
 
+**真实语料 v33 扩容（+25 server）**（2026-12-22，`eval/real_tools_v33.json`）：剩余
+npm 候选池 300 个未试包并行 `initialize + tools/list`，捕获 **1282 个工具 / 25 个
+真实 server**（275 个初始化失败——剩余池已多是库与 CLI，记 provenance），合计
+**36402 个工具 / 1260 个 server**。关掉全部门后判定 **0 处差异**；14279/36402 工具
+触发任意字面量门；误报 **19/36402**（仍是十九个 known FP）；唯一新命中（dexmond
+security_review 的 CWE 清单 `shell=True`）经 auth-url-exec 一处零损失收窄清零，
+MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
+`tests/test_real_corpus_v33.py`、`tests/test_rule_narrowings_v33.py`。
+
 **语料已移出工作树**（2026-12-21）：三十个版本化语料合计约 550 MB，完整 clone 曾要
 全付；现在它们只存在于 tag `corpora-v31`，按需取回：
 

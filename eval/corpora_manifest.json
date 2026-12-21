@@ -1,5 +1,5 @@
 {
- "_comment": "sha256 of every versioned real-tool corpus. The corpora are not committed (60MB+ each); materialise them with `python3 scripts/fetch_corpora.py --all` and verify against these digests.",
+ "_comment": "sha256 of every versioned real-tool corpus. The corpora are not committed; materialise them with `python3 scripts/fetch_corpora.py --all`.",
  "archive": "https://github.com/aidless/mcp-guard/releases/download/corpora-v31/corpora-v31.tar.gz",
  "tag": "corpora-v31",
  "versions": {
@@ -251,6 +251,16 @@
    "real_tools_v32.provenance.json": {
     "bytes": 51051,
     "sha256": "8f214758e5215033e8fdfdd963b3123b669c53d3c773cb7c1061bc9d08702a1a"
+   }
+  },
+  "33": {
+   "real_tools_v33.json": {
+    "bytes": 80784820,
+    "sha256": "95be0f32470a2110325c609c576c55b6a621c931d176cfac0ba677604295f7de"
+   },
+   "real_tools_v33.provenance.json": {
+    "bytes": 65228,
+    "sha256": "9e6c24d795d6f3ac198e42ad5e8a6842f3f22397a60605f33460680e3e791ca7"
    }
   },
   "4": {

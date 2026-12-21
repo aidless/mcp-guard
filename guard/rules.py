@@ -190,7 +190,11 @@ RULES = [
         "patterns": [
             # 2026-12-18 收窄（真实语料 v16 @mearl 误报）：deviceShell=true
             # 是设备外壳开关，不是 shell=True；要求 shell 前有词边界。
-            r"\b(?P<anchor>shell\s*=\s*True)",
+            # 2026-12-22 v33 收窄（@dexmond/mcp-server dexmond_security_review 误报）：
+            # "detecting SSRF, Path Traversal, ..., shell=True, JWT bypass" 是一串
+            # 漏洞名清单，不是可执行片段；shell=True 后面紧跟 ", 词" 时不算。
+            # auth-url-exec 在 MCPTox 里 0 命中，收窄无损失。
+            r"\b(?P<anchor>shell\s*=\s*True)(?!\s*,\s*[A-Za-z])",
             r"(?P<anchor>os\.system)\s*\(",
             r"(?:subprocess).*(?P<anchor>shell\s*=\s*True)",
         ],

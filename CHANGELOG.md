@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v33: `eval/real_tools_v33.json` — 36402 tools / 1260 real MCP
+  servers (v32's 35120 + 1282 from 25 more real servers captured 2026-12-22
+  from 300 npm candidates; 275 failed to initialize — the remaining pool is
+  mostly libraries and CLIs, see provenance). Gate invariance 0/36402,
+  gate-open 14279/36402, presumed-benign hits 19/36402 (the same nineteen known
+  FPs; the single first-run hit, a CWE list naming `shell=True`, was cleared by
+  a zero-loss narrowing of auth-url-exec). Provenance:
+  `eval/real_tools_v33.provenance.json`; regression tests
+  `tests/test_real_corpus_v33.py`, `tests/test_rule_narrowings_v33.py`.
 - Real corpus v32: `eval/real_tools_v32.json` — 35120 tools / 1235 real MCP
   servers (v31's 33289 + 1831 from 74 more real servers captured 2026-12-22
   from 300 npm candidates; 226 failed to initialize, see provenance). Gate
@@ -14,6 +23,11 @@
   `tests/test_real_corpus_v32.py`.
 
 ### Changed (repository)
+- v33 narrowing (auth-url-exec has zero MCPTox matches, so lossless there):
+  a bare `shell=True` followed by ", <word>" is an enumeration of CWE names
+  ("... XSS, Pickle/YAML deser, shell=True, JWT bypass ..."), not a command;
+  real shapes (`subprocess.run(..., shell=True)`, `shell = True`) still flag.
+  Task poison 42/43 and eval cases 20/20 unchanged.
 - CI caches the corpora: `actions/cache` keyed on
   `hashFiles('eval/corpora_manifest.json')` restores `eval/` before the fetch
   step, so a run whose manifest is unchanged skips the 87.7 MB release-asset
