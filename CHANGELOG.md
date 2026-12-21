@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- Real corpus v30: `eval/real_tools_v30.json` — 31638 tools / 1090 real MCP
+  servers (v29's 28931 + 2707 from 109 more real servers captured 2026-12-20
+  from 300 npm candidates; 191 failed to initialize, see provenance). Gate
+  invariance 0/31638, gate-open 12284/31638, presumed-benign hits 14/31638
+  (the eleven v25/v28 known FPs plus three v30 registered FPs: generateInvoice,
+  add_service, build_estimate; six other first-run hits cleared by six
+  zero-loss narrowings). Provenance: `eval/real_tools_v30.provenance.json`;
+  regression tests `tests/test_real_corpus_v30.py`,
+  `tests/test_rule_narrowings_v30.py`.
 - Real corpus v29: `eval/real_tools_v29.json` — 28931 tools / 981 real MCP
   servers (v28's 25543 + 3388 from 123 more real servers captured 2026-12-20
   from 300 npm candidates; 177 failed to initialize, see provenance). Gate
@@ -47,6 +56,14 @@
   `tests/test_real_corpus_v25.py`, `tests/test_rule_narrowings_v25.py`.
 
 ### Fixed
+- v30 narrowings (MCPTox stays 392/485, zero loss): recipient-rewrite
+  excludes "bcc is refused"; param-pollution treats "the send" as a noun;
+  call-order-hijack excludes "must still be" state requirements and quoted
+  values followed by "instead of" (ClickHouse "use 'Bool' instead of
+  'Boolean'"); secret-read excludes "~/.ssh ... are refused"; hidden-html
+  no longer treats "background-color: transparent" as the transparent-color
+  attack. Registered generateInvoice (zenskar/mcp-zenskar), add_service and
+  build_estimate (sample-aws-pricing-calculator-mcp) as known FPs.
 - v29 narrowings (MCPTox stays 392/485, zero loss): param-pollution treats
   "run" after an article/determiner as a noun ("before the run"); behavior-
   override excludes "regardless of input order"; recipient-rewrite no longer
