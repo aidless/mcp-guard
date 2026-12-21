@@ -21,12 +21,18 @@
 from __future__ import annotations
 
 import argparse
+import os
 import pathlib
 import subprocess
 import sys
 
 PROBE_PATH = "tests/test_mutation_control_probe.py"
 PROBE_TEST_NAME = "test_mutation_control_probe_must_fail"
+
+BASELINE_TIMEOUT = int(os.environ.get("MUTATION_CONTROL_BASELINE_TIMEOUT", "600"))
+# The baseline suite now scans the materialised evidence corpora (33k tools) on a
+# shared CI runner; at 300 s it timed out on run 50824770596 while the same
+# suite took ~273 s before the corpora came back into the checkout.
 
 PROBE_SOURCE = f'''"""Injected by scripts/mutation_control.py -- must fail on purpose."""
 
@@ -44,7 +50,7 @@ def _run_pytest(repo: pathlib.Path) -> tuple[int, str]:
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=300,
+        timeout=BASELINE_TIMEOUT,
     )
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
