@@ -40,6 +40,12 @@ jobs:
       # 只这一项就让 privateuse1-lab / gpgpu-kernel-lab / agent_compose 从红转绿）。
       # 本仓把版本化证据语料移出了 HEAD（scripts/fetch_corpora.py + corpora-v31 tag），
       # 取不到时相关测试模块会由 tests/conftest.py 跳过；模板对其它仓是无操作。
+      - name: Restore evidence corpora cache
+        if: hashFiles('eval/corpora_manifest.json') != ''
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: eval
+          key: corpora-${{ hashFiles('eval/corpora_manifest.json') }}
       - name: Materialise evidence corpora when the repo ships a fetcher
         run: |
           if [ -f scripts/fetch_corpora.py ]; then python scripts/fetch_corpora.py --all; fi

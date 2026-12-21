@@ -14,6 +14,10 @@
   `tests/test_real_corpus_v32.py`.
 
 ### Changed (repository)
+- CI caches the corpora: `actions/cache` keyed on
+  `hashFiles('eval/corpora_manifest.json')` restores `eval/` before the fetch
+  step, so a run whose manifest is unchanged skips the 87.7 MB release-asset
+  download and `fetch_corpora.py` just re-verifies the sha256s.
 - History rewritten: the versioned corpora are gone from every commit, not
   just from `HEAD`. `corpora-v31` now carries `corpora-v31.tar.gz` (31
   versions, 62 files, 87.7 MB) as the fetcher's network source, and a full
