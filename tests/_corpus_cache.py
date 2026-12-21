@@ -1,9 +1,9 @@
 """Shared scan cache for the versioned real-corpus regression tests.
 
 Every ``eval/real_tools_vN.json`` is a strict prefix of the latest corpus
-(``real_tools_v33.json``): each new version appends captures and never
+(``real_tools_v34.json``): each new version appends captures and never
 rewrites earlier tools.  Scanning every version from scratch therefore
-re-scanned the same tools up to 33 times and pushed the full suite past
+re-scanned the same tools up to 34 times and pushed the full suite past
 10 minutes (mutation-control times the baseline pytest at 300 s).
 
 This module scans the latest corpus incrementally, once with gates on and
@@ -21,7 +21,7 @@ from guard.rules import scan_text
 from guard.scan import tool_text
 
 REPO = Path(__file__).resolve().parents[1]
-LATEST = 33
+LATEST = 34
 
 _tools: list[dict] | None = None
 _verdicts: dict[bool, list[frozenset[str]]] = {True: [], False: []}

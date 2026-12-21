@@ -263,6 +263,16 @@
     "sha256": "9e6c24d795d6f3ac198e42ad5e8a6842f3f22397a60605f33460680e3e791ca7"
    }
   },
+  "34": {
+   "real_tools_v34.json": {
+    "bytes": 81136465,
+    "sha256": "1b82a56fe67f70db74cfe00235c034e4ee318667f62c842ec1be919d1ad502b3"
+   },
+   "real_tools_v34.provenance.json": {
+    "bytes": 37179,
+    "sha256": "ac436c49e798dc3d964aa8ae1321ed568174bca570605f7d29eef2c016ea5ab5"
+   }
+  },
   "4": {
    "real_tools_v4.json": {
     "bytes": 1095834,

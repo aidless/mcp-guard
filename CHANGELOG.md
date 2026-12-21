@@ -3,6 +3,17 @@
 ## Unreleased
 
 ### Added
+- Real corpus v34: `eval/real_tools_v34.json` — 36683 tools / 1282 real MCP
+  servers (v33's 36402 + 281 from 22 more real servers captured 2026-12-22
+  from a *deeper* registry search: six queries paginated to 4483 packages, 2328
+  untried, 1950 server-like; 278 failed to initialize). The npm pool is now
+  exhausted — 300 candidates yielded 22 servers, down from 74 and 25 in the
+  previous two rounds — so the next round should change source (PyPI/uvx
+  entry points, GitHub `topic:mcp-server`) rather than paginate deeper. Zero new
+  hits: gate invariance 0/36683, gate-open 14341/36683, presumed-benign hits
+  19/36683 (the same nineteen registered FPs). Provenance:
+  `eval/real_tools_v34.provenance.json`; regression test
+  `tests/test_real_corpus_v34.py`.
 - `guard.scan.scan_server()` — the first place capability context exists. Scans
   a server's tools together and suppresses `call-order-hijack` when the tool the
   sentence demands is quoted and *is* one of that server's tools: an in-server
