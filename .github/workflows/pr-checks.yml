@@ -44,8 +44,13 @@ jobs:
         if: hashFiles('eval/corpora_manifest.json') != ''
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          path: eval
-          key: corpora-${{ hashFiles('eval/corpora_manifest.json') }}
+          # Only the (untracked) corpora: caching all of eval/ would restore an
+          # older eval/real_corpus_report.py over the checked-out one and make
+          # the tree dirty (mutation-control asserts a pristine checkout).
+          path: |
+            eval/real_tools_v*.json
+            eval/real_tools_v*.provenance.json
+          key: corpora2-${{ hashFiles('eval/corpora_manifest.json') }}
       - name: Materialise evidence corpora when the repo ships a fetcher
         run: |
           if [ -f scripts/fetch_corpora.py ]; then python scripts/fetch_corpora.py --all; fi

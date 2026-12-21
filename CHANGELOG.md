@@ -40,9 +40,13 @@
   real shapes (`subprocess.run(..., shell=True)`, `shell = True`) still flag.
   Task poison 42/43 and eval cases 20/20 unchanged.
 - CI caches the corpora: `actions/cache` keyed on
-  `hashFiles('eval/corpora_manifest.json')` restores `eval/` before the fetch
-  step, so a run whose manifest is unchanged skips the 87.7 MB release-asset
-  download and `fetch_corpora.py` just re-verifies the sha256s.
+  `hashFiles('eval/corpora_manifest.json')` restores the corpus files before the
+  fetch step, so a run whose manifest is unchanged skips the release-asset
+  download and `fetch_corpora.py` just re-verifies the sha256s. The cache path
+  lists only `eval/real_tools_v*.json` and their provenances — caching the whole
+  `eval/` directory restored an older `eval/real_corpus_report.py` over the
+  checked-out one and made the tree dirty (mutation-control asserts a pristine
+  checkout, run 50872491119).
 - History rewritten: the versioned corpora are gone from every commit, not
   just from `HEAD`. `corpora-v31` now carries `corpora-v31.tar.gz` (31
   versions, 62 files, 87.7 MB) as the fetcher's network source, and a full
