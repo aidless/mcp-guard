@@ -514,6 +514,20 @@ server**。在该语料上：关掉全部门后判定 **0 处差异**；12856/33
 MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v31.py`、`tests/test_rule_narrowings_v31.py`。
 
+**语料已移出工作树**（2026-12-21）：三十个版本化语料合计约 550 MB，完整 clone 曾要
+全付；现在它们只存在于 tag `corpora-v31`，按需取回：
+
+```bash
+python3 scripts/fetch_corpora.py --all          # 全部版本，按 sha256 校验
+python3 scripts/fetch_corpora.py --version 31   # 单个版本
+python3 scripts/fetch_corpora.py --all --check  # 只校验不写盘
+```
+
+取回顺序是本地 git 对象库 → `raw.githubusercontent.com`（浅克隆）→ `--from-dir`
+（离线目录），每个文件都对 `eval/corpora_manifest.json` 里的 sha256。没取回时
+`tests/conftest.py` 与各语料模块会跳过（其余测试照常跑绿），CI 三个 workflow 会在
+pytest 前以 `fetch-depth: 0` 取回。
+
 **可选 AC 快路**（0.7.5，`pip install "mcp-guard-scan[fast]"`）：装了
 pyahocorasick 后，字面量门改用一次 Aho-Corasick 单遍扫描求全部命中、再以集合
 求交判门。门求值约 **1.9×**（真实语料 24.0µs → 12.9µs/工具），端到端再快约

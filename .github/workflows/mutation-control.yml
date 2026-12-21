@@ -37,6 +37,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0   # corpora live in the corpora-v31 tag
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -44,6 +45,9 @@ jobs:
           check-latest: false
 
       - run: pip install --require-hashes -r requirements.ci.lock
+
+      - name: Materialise evidence corpora (sha256-checked)
+        run: python scripts/fetch_corpora.py --all
 
       - name: Assert pristine checkout
         run: |
