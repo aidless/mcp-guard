@@ -46,17 +46,35 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+_TAG_FETCHED: set[str] = set()
+
+
+def _fetch_tag_once(tag: str) -> None:
+    """actions/checkout does not fetch tags by default; try once per run."""
+    if tag in _TAG_FETCHED:
+        return
+    _TAG_FETCHED.add(tag)
+    subprocess.run(
+        ["git", "fetch", "--quiet", "origin", f"refs/tags/{tag}:refs/tags/{tag}"],
+        cwd=ROOT,
+        capture_output=True,
+    )
+
+
 def from_git(tag: str, rel: str) -> bytes | None:
-    try:
-        out = subprocess.run(
-            ["git", "show", f"{tag}:{rel}"],
-            cwd=ROOT,
-            capture_output=True,
-            check=True,
-        )
-        return out.stdout
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return None
+    for attempt in (0, 1):
+        try:
+            out = subprocess.run(
+                ["git", "show", f"{tag}:{rel}"],
+                cwd=ROOT,
+                capture_output=True,
+                check=True,
+            )
+            return out.stdout
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            if attempt == 0:
+                _fetch_tag_once(tag)
+    return None
 
 
 def from_network(tag: str, rel: str) -> bytes | None:
