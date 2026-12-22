@@ -541,6 +541,12 @@ npm 检索（6 个查询分页到 4483 个包、2328 未试、1950 像 server）
 不变），本轮 **0 新命中**，MCPTox 保持 392/485。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v34.py`。
 
+**真实语料 v35 扩容（+5 server）**（2026-12-23，`eval/real_tools_v35.json`）：换第三个来源——
+PyPI Simple 索引筛出提到 mcp 的包 → JSON API 留 957 个像 server 的 → 取 300 用
+`uvx <name>` 起（295 个根本没讲 MCP 握手），得 **88 个工具 / 5 个 server**，合计
+**36771 个工具 / 1287 个 server**。**0 新命中**（工具级误报仍是 16）。复算：
+`python3 eval/real_corpus_report.py`；测试 `tests/test_real_corpus_v35.py`。
+
 **能力上下文：同一 server 内的“必须先调用 X”不再算劫持**（0.9.7 之后的工作树，
 `guard.scan.scan_server()`）：单工具扫描分不清「必须调用本 server 的 X」与「必须调用别的
 server 的 X」——前者的合法编排与 MCPTox 模板逐字同形，历史上只能一条条登记 known FP。

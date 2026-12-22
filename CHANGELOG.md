@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- Real corpus v35: `eval/real_tools_v35.json` — 36771 tools / 1287 real MCP
+  servers (v34's 36683 + 88 from 5 servers found through a new source: PyPI's
+  Simple index filtered for "mcp", 957 server-like summaries, 300 run with
+  `uvx <name>`; 295 never spoke MCP). Zero new hits. Provenance:
+  `eval/real_tools_v35.provenance.json`; test `tests/test_real_corpus_v35.py`.
 - `mcp-guard-scan --server-context`: the CLI counterpart of `scan_server()`. It
   scans the given file's tools as one server, prints the suppressed hits next to
   each tool, keeps `--fail-on-hit` meaning "a real hit remains", and leaves the
