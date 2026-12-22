@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.8 — 2026-12-23
 
 ### Added
 - Real corpus v35: `eval/real_tools_v35.json` — 36771 tools / 1287 real MCP
