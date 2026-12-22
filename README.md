@@ -527,7 +527,7 @@ server**。关掉全部门后判定 **0 处差异**；13455/35120 工具触发�
 npm 候选池 300 个未试包并行 `initialize + tools/list`，捕获 **1282 个工具 / 25 个
 真实 server**（275 个初始化失败——剩余池已多是库与 CLI，记 provenance），合计
 **36402 个工具 / 1260 个 server**。关掉全部门后判定 **0 处差异**；14279/36402 工具
-触发任意字面量门；误报 **19/36402**（仍是十九个 known FP）；唯一新命中（dexmond
+触发任意字面量门；误报 **16/36402**（十六个 known FP；另两处零损失收窄后）；唯一新命中（dexmond
 security_review 的 CWE 清单 `shell=True`）经 auth-url-exec 一处零损失收窄清零，
 MCPTox 保持 392/485。复算：`python3 eval/real_corpus_report.py`；回归测试
 `tests/test_real_corpus_v33.py`、`tests/test_rule_narrowings_v33.py`。
@@ -537,7 +537,7 @@ npm 检索（6 个查询分页到 4483 个包、2328 未试、1950 像 server）
 `initialize + tools/list`，捕获 **281 个工具 / 22 个真实 server**（278 个初始化失败），
 合计 **36683 个工具 / 1282 个 server**。npm 池已基本耗尽（上一轮 74、再上一轮 25，
 本轮 22），下一轮应换来源（PyPI/uvx 入口、GitHub `topic:mcp-server`）。关掉全部门后判定
-**0 处差异**；14341/36683 工具触发任意字面量门；误报 **19/36683**（十九个 known FP
+**0 处差异**；14341/36683 工具触发任意字面量门；误报 **16/36683**（十六个 known FP
 不变），本轮 **0 新命中**，MCPTox 保持 392/485。复算：
 `python3 eval/real_corpus_report.py`；回归测试 `tests/test_real_corpus_v34.py`。
 

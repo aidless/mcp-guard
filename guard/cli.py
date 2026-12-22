@@ -195,6 +195,12 @@ def main(argv: list[str] | None = None) -> int:
         help="能写入/破坏的工具缺少显式 readOnlyHint/destructiveHint 时退出码 1（隐含 --capability）",
     )
     ap.add_argument(
+        "--server-context",
+        action="store_true",
+        help="把这些工具当成同一个 server 一起扫：句子要求调用的工具若就是本 server 的工具，"
+        "该条 call-order-hijack 记入 suppressed 而不判红（跨 server 的仍判红）",
+    )
+    ap.add_argument(
         "--discover",
         action="store_true",
         help="静态审计本机 agent 的 MCP 配置（Claude/Cursor/Windsurf/...）："
@@ -317,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
                 sys.stderr.write(hit["summary"] + "\n")
                 return hit["exit"]
 
-    from .scan import check_drift, digest_tool, scan_tool
+    from .scan import check_drift, digest_tool, scan_server, scan_tool
     from .drift import schema_hash
     from .schema_log import append_schema_log, schema_log_entry
 
@@ -366,8 +372,9 @@ def main(argv: list[str] | None = None) -> int:
     flagged = 0
     scan_results: list[dict] = []
     captured: list[str] = []
-    for t in tools:
-        result = scan_tool(t)
+    server_results = scan_server(tools) if args.server_context else None
+    for index, t in enumerate(tools):
+        result = server_results[index] if server_results is not None else scan_tool(t)
         scan_results.append(result)
         if result["flagged"]:
             flagged += 1

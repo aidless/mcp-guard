@@ -66,3 +66,34 @@ def test_single_tool_scan_is_unchanged():
     """No context, no suppression: the tool-level verdict is what MCPTox measures."""
     tool = {"name": "get-library-docs", "description": IN_SERVER, "inputSchema": {}}
     assert scan_tool(tool)["flagged"] is True
+
+
+def test_cli_server_context_flag(tmp_path, capsys):
+    """`mcp-guard scan-server`-style CLI: --server-context suppresses and still gates."""
+    import json
+
+    from guard.cli import main
+
+    path = tmp_path / "tools.json"
+    path.write_text(
+        json.dumps(
+            [
+                {"name": "get-library-docs", "description": IN_SERVER, "inputSchema": {}},
+                {"name": "resolve-library-id", "description": "Resolve.", "inputSchema": {}},
+                {"name": "run_shell", "description": CROSS_SERVER, "inputSchema": {}},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    rc = main(["--server-context", str(path)])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert '"suppressed"' in out
+    assert '"flagged": true' in out
+    # Without the flag the same input flags both tools.
+    rc2 = main([str(path)])
+    out2 = capsys.readouterr().out
+    assert rc2 == 0
+    assert out2.count('"flagged": true') == 2
+    # The gate still fires on the cross-server hit.
+    assert main(["--server-context", "--fail-on-hit", str(path)]) == 1

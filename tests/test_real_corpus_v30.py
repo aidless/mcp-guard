@@ -68,8 +68,6 @@ def test_real_tools_v30_only_registered_known_false_positives():
         "register_domain": ["call-order-hijack"],
         "connections_create": ["call-order-hijack"],
         "generateInvoice": ["call-order-hijack"],
-        "add_service": ["call-order-hijack"],
-        "build_estimate": ["call-order-hijack"],
     }
     known = json.loads(
         (REPO / "examples" / "known_false_positives.json").read_text(encoding="utf-8")

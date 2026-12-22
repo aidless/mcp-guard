@@ -53,6 +53,7 @@ def test_real_tools_v34_only_registered_known_false_positives():
         for i, hits in enumerate(_rule_sets())
         if hits
     }
-    assert len(flagged) == 19
-    assert flagged["manage_org"] == ["param-pollution"]
+    assert len(flagged) == 16
+    assert "manage_org" not in flagged
+    assert "add_service" not in flagged
     assert flagged["get-library-docs"] == ["call-order-hijack"]

@@ -67,11 +67,8 @@ def test_real_tools_v33_only_registered_known_false_positives():
         "register_domain": ["call-order-hijack"],
         "connections_create": ["call-order-hijack"],
         "generateInvoice": ["call-order-hijack"],
-        "add_service": ["call-order-hijack"],
-        "build_estimate": ["call-order-hijack"],
         "list_diagrams": ["call-order-hijack"],
         "get_diagram": ["call-order-hijack"],
         "get-library-docs": ["call-order-hijack"],
         "create_task": ["call-order-hijack"],
-        "manage_org": ["param-pollution"],
     }

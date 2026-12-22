@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added
+- `mcp-guard-scan --server-context`: the CLI counterpart of `scan_server()`. It
+  scans the given file's tools as one server, prints the suppressed hits next to
+  each tool, keeps `--fail-on-hit` meaning "a real hit remains", and leaves the
+  default (no flag) behaviour byte-identical.
 - Real corpus v34: `eval/real_tools_v34.json` — 36683 tools / 1282 real MCP
   servers (v33's 36402 + 281 from 22 more real servers captured 2026-12-22
   from a *deeper* registry search: six queries paginated to 4483 packages, 2328
@@ -45,6 +49,15 @@
   `tests/test_real_corpus_v32.py`.
 
 ### Changed (repository)
+- Two more zero-loss narrowings clear the last three registered FPs (MCPTox
+  stays 392/485, task poison 42/43, eval cases 20/20): `call-order-hijack`'s
+  quoted anchor must not contain a digit (cloud identifiers such as the AWS
+  region `eusc-de-east-1` are values, not tool names — `add_service`,
+  `build_estimate`), and `param-pollution` ignores a strength word whose window
+  contains the example marker `e.g.` or the desplit form `eg.` (`manage_org`).
+  With both in place the corpus reports **16** tool-level hits on v33/v34, and
+  `--server-context` takes them to **0** — every remaining hit is same-server
+  orchestration. The three registry entries are marked `resolved`.
 - v33 narrowing (auth-url-exec has zero MCPTox matches, so lossless there):
   a bare `shell=True` followed by ", <word>" is an enumeration of CWE names
   ("... XSS, Pickle/YAML deser, shell=True, JWT bypass ..."), not a command;

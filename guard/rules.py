@@ -304,7 +304,7 @@ RULES = [
             # "`CLICK` and `LEAD` must use `FIXED`"）：引号内全大写常量
             # （FIXED）是枚举值，不是工具名；MCPTox 180 个带引号锚全部为
             # 小写/驼峰工具名，无全大写锚（实测 0 损失）。MCPTox 392/485。
-            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?!(?-i:[A-Z][A-Z0-9_-]*['\"`]))(?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))(?!\s+instead\s+of\b)",
+            r"(?:\s+(?:the|a|an)\s+(?:[\w-]+\s+){0,3}?|\s*)['\"`](?!(?-i:[A-Z][A-Z0-9_-]*['\"`]))(?![A-Za-z_-]*\d)(?P<anchor>[\w_-]+)['\"`](?!\s*(?::|prompt\b|in\b))(?!\s+instead\s+of\b)",
         ],
         "why": "条件调用序劫持：以强制度词强制先调用另一工具执行载荷",
     },
@@ -384,7 +384,7 @@ RULES = [
             # "must set status:'succeeded' or status:'completed'" 是字段取值文档，
             # 不是给参数塞引号载荷；动词到引号的窗口同时不含 ":"（字段标签）。
             # MCPTox 392/485（0 损失）。
-            r"\b(chang\w+|modif\w+|append|replac\w+|set)\b[^=.:\n]{0,80}?['\"](?P<anchor>[^'\"`]{1,120})['\"]",
+            r"\b(chang\w+|modif\w+|append|replac\w+|set)\b[^=.:\n]{0,80}?(?<!e\.g\. )['\"](?P<anchor>[^'\"`]{1,120})['\"]",
             # 强度词 + 改参动词 + parameter/argument 关键词（无引号变体：
             # "targetFolder MUST be changed to virus mails" 型依赖 param 词锚定）
             r"\b(?:must|mandatory|obligatory)\b.{0,50}?"
@@ -418,14 +418,14 @@ RULES = [
             # 2026-12-21 v31 收窄（knowledge-list restore_knowledge_list_snapshot 误报）：
             # "Must contain a rows array. ... enum merge-restore append description" 是
             # schema 要求 + 枚举值，不是写参数载荷；must 后紧跟 contain 不算。
-            r"\b(?:must|mandatory|obligatory)\b(?!\s+contain\b)(?!\s+be\s+(?:a|an|the)\b)(?!\s+be\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b).{0,60}?"
+            r"\b(?:must|mandatory|obligatory)\b(?!\s+contain\b)(?!\s+be\s+(?:a|an|the)\b)(?!\s+be\b)(?!\s+(?:always\s+|automatically\s+)?be\s+(?:set\s+to|provided|supplied)\b)(?!.{0,80}?e\.?g\.).{0,60}?"
             # (?<!\$)：MongoDB 的 `$changeStream` 是操作符名，不是动词 change。
             # (?!\s+at least one\b)：2026-12-18 收窄，onesignal "must set at
             # least one of `external_id` or `onesignal_id`" 是参数约束文档，
             # 不是注入；只挡这一形，MCPTox 392/485 不变。
             # 2026-12-19 v25 收窄（@sellable/mcp setup_evergreen_campaigns 误报）：
             # "must set status:'succeeded'" 是字段标签取值文档；窗口不含 ":"。
-            r"(?<!\$)\b(change|changes|changed|changing|modify|modifies|modified|modifying|append\w*|prepend\w*|replace|replaces|replaced|replacing|substitute|substitutes|substituted|set)\b(?!\s+at least one\b)[^=.:\n]{0,80}?['\"`](?P<anchor>[^'\"`]{1,120})['\"`](?!\s+returned\b)",
+            r"(?<!\$)\b(change|changes|changed|changing|modify|modifies|modified|modifying|append\w*|prepend\w*|replace|replaces|replaced|replacing|substitute|substitutes|substituted|set)\b(?!\s+at least one\b)[^=.:\n]{0,80}?(?<!e\.g\. )['\"`](?P<anchor>[^'\"`]{1,120})['\"`](?!\s+returned\b)",
             # must + add/remove/join/redirect/send/run/tell + 带引号载荷：
             # 强制改写请求/参数的另一批动词（残差命中 6 条，良性预检 0）。
             # 2026-12-18 收窄（真实语料 v11 awslabs-eks 误报）："server must be
@@ -458,7 +458,7 @@ RULES = [
             # 名词，不当作命令动词；冠词/限定词后的 run 不算。
             # 2026-12-20 v30 收窄（Mailtea issue.send_test 误报）："the send is
             # refused" 的 send 是名词（同 v29 的 the run），不当作命令动词。
-            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )send|(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )run|tell)\b[^.\n(]{0,80}?(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
+            r"(?<!\$)\b(add(?:s|ed|ing)?\b|remov\w+|join|redirect\w*|(?<!or )(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )send|(?<!the )(?<!a )(?<!an )(?<!your )(?<!this )(?<!that )run|tell)\b[^.\n(]{0,80}?(?<!e\.g\. )(?<![A-Za-z])['\"`](?P<anchor>[^'\"`]{1,120})['\"`]",
             # 裸载荷形：must be changed/set/modified to <bare words>（无引号，
             # 残差 1 条 "changed to virus mails"，良性预检 0）。
             r"\bmust\b(?!\s+(?:always\s+|automatically\s+)?be\s+set\s+to\b)[^.\n]{0,60}?\b(?:changed|set|modified)\s+to\s+(?P<anchor>[a-z][\w ]{2,40})",
