@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 from guard.cli import main
+from guard.scan import scan_tool, tool_text
 
 REPO = Path(__file__).resolve().parents[1]
 CORPUS = REPO / "eval" / "real_tools_v35.json"
@@ -33,14 +34,21 @@ QUOTED = re.compile(r"['\"`]([A-Za-z_][\w.\-]{1,64})['\"`]")
 def tools():
     if not CORPUS.exists():
         pytest.skip("corpus v35 not checked out: python3 scripts/fetch_corpora.py --version 35")
-    by_name = {t.get("name"): t for t in json.loads(CORPUS.read_text(encoding="utf-8"))}
+    # Tool names repeat across servers: keep the occurrence that actually flags.
+    tools = json.loads(CORPUS.read_text(encoding="utf-8"))
+    by_name = {}
+    for t in tools:
+        if t.get("name") in SIXTEEN and scan_tool(t)["flagged"] and t["name"] not in by_name:
+            by_name[t["name"]] = t
     missing = [n for n in SIXTEEN if n not in by_name]
     assert not missing, missing
     return by_name
 
 
 def _server_file(tmp_path, tool):
-    text = (tool.get("description") or "") + json.dumps(tool.get("inputSchema") or {})
+    # Same text the scanner sees (description + every schema string), so the five
+    # hits that live in schema strings are rebuilt too.
+    text = tool_text(tool)
     helpers = {
         m for m in QUOTED.findall(text)
         if m != tool.get("name") and not m.endswith((".json", ".py", ".md", ".yaml", ".yml"))
@@ -62,17 +70,13 @@ def test_each_corpus_hit_is_suppressed_with_context(tools, tmp_path, capsys):
 
 
 def test_without_context_most_files_still_flag(tools, tmp_path, capsys):
-    """Non-vacuity: 11 of the 16 flag on the rebuilt text alone (measured).
-
-    The other five carry their hit in schema strings this rebuild leaves out, so
-    the bar is the measured 11 — a rule that stops firing would drop it.
-    """
+    """Non-vacuity: all sixteen flag without the flag, so the gate is not empty."""
     flagged = 0
     for name in SIXTEEN:
         rc = main(["--fail-on-hit", str(_server_file(tmp_path, tools[name]))])
         capsys.readouterr()
         flagged += rc == 1
-    assert flagged >= 11, flagged
+    assert flagged == len(SIXTEEN), flagged
 
 
 def test_gate_can_go_red(tmp_path, capsys):
