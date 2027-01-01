@@ -3,6 +3,16 @@
 
 > **English TL;DR**: An offline, deterministic scanner and hash-pinner for poisoned MCP tool definitions: a public rule pack flags known patterns (imperative tags, credential reads, exfil parameters, recipient rewrites, encoded exfil) while sha256 pinning turns description drift into alarms. Install from source, then `mcp-guard --offline` reproduces the benchmark and `mcp-guard-scan` does scan/pin/drift with zero runtime dependencies. Stated boundary: lexical rules prove coverage of known patterns with articulated limits — a first-pass filter plus human review, not a verdict engine.
 
+## 先试离线扫描
+
+在仓库根目录读取随项目提供的工具定义。这个示例不启动 MCP 服务，也不读取本机客户端配置。
+
+```bash
+python3 -m guard.cli examples/whatsapp_tools.json --format text
+```
+
+查看输出中的 `imperative-tag` 和 `secret-read`。规则命中是供人工复核的线索，不能单独证明工具有恶意。
+
 ## Quickstart (English)
 
 ```bash
