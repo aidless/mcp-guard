@@ -13,6 +13,22 @@ python3 -m guard.cli examples/whatsapp_tools.json --format text
 
 查看输出中的 `imperative-tag` 和 `secret-read`。规则命中是供人工复核的线索，不能单独证明工具有恶意。
 
+## 只读核对两份工具清单
+
+发布前先比较经过审批的清单和当前清单。两份 JSON 都保留原样，命令不会启动服务或更新基线。
+
+```bash
+python3 -m guard.compare examples/catalog-approved.json examples/catalog-current.json
+```
+
+| 新增 | 移除 | 定义改变 |
+|---|---|---|
+| calendar | map | weather |
+
+这次演示会返回退出码 `1`。把两个参数都换成 `examples/catalog-approved.json`，预期返回 `0`。退出码 `2` 表示输入无效，例如工具重名或审批清单为空。比较时忽略 JSON 键和工具的排列顺序。发现差异后请检查定义，再决定是否批准。
+
+**Read-only CI check.** Compare two captured tool lists with `python3 -m guard.compare approved.json current.json`. Exit codes are 0 for unchanged, 1 for drift and 2 for invalid input. Only tool names appear in the report.
+
 ## Quickstart (English)
 
 ```bash
